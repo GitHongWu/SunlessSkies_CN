@@ -6,6 +6,12 @@
 
 ## 版本更新说明
 
+### 2026-12-05 — 0.3.7：修正分辨率选项译文
+
+版本标签：[`0.3.7`](https://github.com/GitHongWu/SunlessSkies_CN/tree/0.3.7)。适用于 Steam / Epic，两版插件均为 0.3.7。
+
+- **图像选项**：复用 ParaTranz 2026-11-29 快照中的译法，将图像选项的「决议」修正为「分辨率」。仅修正设置选项标签，剧情词条继续使用原来的匹配规则。
+
 ### 2026-12-01 — 0.3.6：更新 ParaTranz 译文
 
 版本标签：[`0.3.6`](https://github.com/GitHongWu/SunlessSkies_CN/tree/0.3.6)。适用于 Steam / Epic，两版插件均为 0.3.6。

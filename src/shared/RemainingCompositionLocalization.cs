@@ -89,6 +89,10 @@ namespace SunlessSkiesCN.Shared
                 var setter = tmp == null ? null : AccessTools.PropertySetter(tmp, "text");
                 if (setter == null) throw new MissingMethodException("TMP_Text.text");
                 harmony.Patch(setter, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "TextPrefix"));
+                var cycler = game.GetType("Skyless.Assets.Code.Skyless.UI.Presenters.Generic.Forms.TMPCyclerField", true);
+                var initCycler = cycler.GetMethods().Single(m => m.Name == "Init" && m.ReturnType == typeof(void) &&
+                    m.GetParameters().Length == 4 && m.GetParameters()[0].ParameterType == typeof(string));
+                harmony.Patch(initCycler, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "CyclerLabelPrefix"));
                 foreach (string name in new[] { "QualityCategoryPresenter", "StatusQualityCategoryPresenter" })
                 {
                     var init = AccessTools.Method(game.GetType("Skyless.Assets.Code.Skyless.UI.Presenters.Generic." + name, true), "Init");
@@ -124,6 +128,11 @@ namespace SunlessSkiesCN.Shared
 
         static void Enter(out bool __state) { __state = enabled(); if (__state) displayDepth++; }
         static Exception Leave(Exception __exception, bool __state) { if (__state) displayDepth--; return __exception; }
+        // The same English title is also used by story events.
+        static void CyclerLabelPrefix(ref string __0)
+        {
+            if (__0 == "Resolution" && enabled()) __0 = "分辨率";
+        }
         // Translate only the title write; Init also stores the original name for game logic.
         static void CategoryEnter(out bool __state) { __state = enabled(); if (__state) categoryDepth++; }
         static Exception CategoryLeave(Exception __exception, bool __state) { if (__state) categoryDepth--; return __exception; }
