@@ -13,7 +13,8 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | Epic 2.0.7.0 | [patch-epic/](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已有游戏内使用反馈，交易事件正文与动态方向已确认；不代表全部内容经过测试 |
 | Steam 资源版本 2.0.6.454aad8，Build ID 20365930 | [patch-steam/](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 加载器、翻译插件及字体已初始化；专用模板插件已成功加载 1,236 个模板，实际界面与交互待复测 |
 
-**只安装对应版本，不要混用两个补丁目录中的 DLL、配置和运行库。** 其他游戏构建尚未验证。
+> [!IMPORTANT]
+> **只安装对应版本，不要混用两个补丁目录中的 DLL、配置和运行库。**
 
 ## 安装
 
@@ -64,6 +65,11 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | [src/epic/](src/epic/README.md) | Epic 自有插件源码 |
 | [src/steam/](src/steam/README.md) | Steam 自有插件源码 |
 | [translation-source/](translation-source/README.md) | 译文来源地址与日期、审核统计及旧版补充资料 |
+
+## TODO
+
+- [ ] 迁移旧仓库词典
+- [ ] 适配 macOS
 
 ## 来源与许可
 

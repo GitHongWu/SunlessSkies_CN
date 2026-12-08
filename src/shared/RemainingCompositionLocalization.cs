@@ -29,7 +29,12 @@ namespace SunlessSkiesCN.Shared
         static int questTraces;
         [ThreadStatic] static int displayDepth;
         [ThreadStatic] static int categoryDepth;
+        [ThreadStatic] static int saveCardDepth;
+        [ThreadStatic] static int saveButtonsDepth;
         [ThreadStatic] static int questDepth;
+        const string LoadButtonTranslation = "载入";
+        static readonly HashSet<int> TranslatedLoadButtons = new HashSet<int>();
+        static readonly string[] SaveModeSuffixes = { "   (Legacy Mode)", "   (Merciful Mode)" };
         static readonly Regex Slots = new Regex(@"\{value([0-9]+)\}");
         // Bracketed prose is translatable; markup names and control expressions must remain intact.
         static readonly Regex Tags = new Regex(@"<[^>]*>|\[(?:/?[A-Za-z][A-Za-z0-9_-]*(?:[=:][^\]\r\n]*)?|#[A-Fa-f0-9]+)\]");
@@ -52,7 +57,8 @@ namespace SunlessSkiesCN.Shared
                     pattern += Regex.Escape(template.Substring(end, slot.Index - end));
                     char kind = kinds[index];
                     string capture = kind == 'N' ? @"[+-]?[0-9]+(?:[.,][0-9]+)?" : kind == 'C' ? @"[A-Fa-f0-9]{6,8}" :
-                        kind == 'B' ? @"[\s\S]{0,8192}?" : kind == 'K' ? @"[^\r\n]{1,256}?" : kind == 'T' ? @"(?:-?[0-9]+ - )?(?:\[(?i:COMPLETE)\])?[^<>\[\]{}\r\n]{1,512}?" : @"[^<>\[\]{}\r\n]{1,512}?";
+                        kind == 'B' ? @"[\s\S]{0,8192}?" : kind == 'S' || kind == 'D' ? @"[^\r\n]{0,512}?" :
+                        kind == 'K' ? @"[^\r\n]{1,256}?" : kind == 'T' ? @"(?:-?[0-9]+ - )?(?:\[(?i:COMPLETE)\])?[^<>\[\]{}\r\n]{1,512}?" : @"[^<>\[\]{}\r\n]{1,512}?";
                     pattern += "(?<v" + (++index) + ">" + capture + ")";
                     end = slot.Index + slot.Length;
                 }
@@ -99,6 +105,23 @@ namespace SunlessSkiesCN.Shared
                     if (init == null) throw new MissingMethodException(name + ".Init");
                     harmony.Patch(init, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "CategoryEnter"), finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "CategoryLeave"));
                 }
+                var saveCard = game.GetType("Skyless.Assets.Code.Skyless.UI.Presenters.TitleScreen.SaveGamePresenter", true);
+                var initSaveCard = AccessTools.Method(saveCard, "InitSaveGameProperties",
+                    new[] { typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool) });
+                if (initSaveCard == null) throw new MissingMethodException(saveCard.FullName, "InitSaveGameProperties");
+                harmony.Patch(initSaveCard, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "SaveCardEnter"),
+                    finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "SaveCardLeave"));
+                var titleScreen = game.GetType("Skyless.Assets.Code.Skyless.UI.Controllers.TitleScreenController", true);
+                var createSaveButtons = AccessTools.Method(titleScreen, "CreateSnippetButtons");
+                var menuButton = game.GetType("Skyless.Assets.Code.Skyless.UI.Presenters.TitleScreen.MenuButtonPresenter", true);
+                harmony.Patch(createSaveButtons, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "SaveButtonsEnter"),
+                    finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "SaveButtonsLeave"));
+                harmony.Patch(AccessTools.PropertySetter(menuButton, "ButtonText"),
+                    prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "MenuButtonTextPrefix"));
+                harmony.Patch(AccessTools.PropertyGetter(menuButton, "ButtonText"),
+                    postfix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "MenuButtonTextPostfix"));
+                harmony.Patch(AccessTools.DeclaredMethod(menuButton, "Dispose"),
+                    prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "MenuButtonDispose"));
                 var tooltip = game.GetType("Skyless.Assets.Code.Skyless.UI.Tooltips.Tooltip", true);
                 foreach (var bind in tooltip.GetMethods().Where(m => m.Name.StartsWith("Bind", StringComparison.Ordinal) && m.GetParameters().Length >= 3 && m.GetParameters()[1].ParameterType == typeof(string) && m.GetParameters()[2].ParameterType == typeof(string)))
                     harmony.Patch(bind, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "TooltipPrefix"));
@@ -136,6 +159,35 @@ namespace SunlessSkiesCN.Shared
         // Translate only the title write; Init also stores the original name for game logic.
         static void CategoryEnter(out bool __state) { __state = enabled(); if (__state) categoryDepth++; }
         static Exception CategoryLeave(Exception __exception, bool __state) { if (__state) categoryDepth--; return __exception; }
+        static void SaveCardEnter(out bool __state) { __state = enabled(); if (__state) saveCardDepth++; }
+        static Exception SaveCardLeave(Exception __exception, bool __state) { if (__state) saveCardDepth--; return __exception; }
+        static void SaveButtonsEnter(out bool __state) { __state = enabled(); if (__state) saveButtonsDepth++; }
+        static Exception SaveButtonsLeave(Exception __exception, bool __state) { if (__state) saveButtonsDepth--; return __exception; }
+        static void MenuButtonTextPrefix(UnityEngine.Object __instance, ref string __0)
+        {
+            if (saveButtonsDepth > 0 || TranslatedLoadButtons.Count > 0)
+                __0 = SetMenuButtonLabel(__instance.GetInstanceID(), __0);
+        }
+        static string SetMenuButtonLabel(int id, string text)
+        {
+            if (saveButtonsDepth > 0 && text == "Load")
+            {
+                TranslatedLoadButtons.Add(id);
+                return LoadButtonTranslation;
+            }
+            TranslatedLoadButtons.Remove(id);
+            return text;
+        }
+        // The scroll view reads ButtonText to identify a load action.
+        static void MenuButtonTextPostfix(UnityEngine.Object __instance, ref string __result)
+        {
+            if (__result == LoadButtonTranslation && TranslatedLoadButtons.Count > 0 && TranslatedLoadButtons.Contains(__instance.GetInstanceID()))
+                __result = "Load";
+        }
+        static void MenuButtonDispose(UnityEngine.Object __instance)
+        {
+            if (TranslatedLoadButtons.Count > 0) TranslatedLoadButtons.Remove(__instance.GetInstanceID());
+        }
         static void Error(Exception e) { if (errors++ < 4) log("Composition fallback: " + e.Message); }
         static void ResultPostfix(ref string __result)
         {
@@ -147,6 +199,11 @@ namespace SunlessSkiesCN.Shared
             try
             {
                 if (!enabled()) return;
+                if (saveCardDepth > 0)
+                {
+                    __0 = LocalizeSaveCard(__0, lookup);
+                    return;
+                }
                 if (categoryDepth > 0 && !String.IsNullOrEmpty(__0))
                 {
                     string direct = Safe(__0, lookup);
@@ -174,6 +231,24 @@ namespace SunlessSkiesCN.Shared
                 if (displayDepth > 0) __0 = Localize(__0, lookup, variables);
             }
             catch (Exception e) { Error(e); }
+        }
+        static string LocalizeSaveCard(string text, Func<string,string> translate)
+        {
+            if (String.IsNullOrEmpty(text)) return text;
+            foreach (string suffix in SaveModeSuffixes)
+                if (text.EndsWith(suffix, StringComparison.Ordinal))
+                    return text.Substring(0, text.Length - suffix.Length) + Safe(suffix, translate);
+            return text.StartsWith("<b>Location:</b> ", StringComparison.Ordinal) ? Localize(text, translate, translate) : text;
+        }
+        static string LocalizeSaveLocation(string location, Func<string,string> translate)
+        {
+            string direct = Safe(location, translate);
+            if (direct != location) return direct;
+            int split = location.LastIndexOf(", ", StringComparison.Ordinal);
+            if (split < 0) return location;
+            string place = location.Substring(0, split), region = location.Substring(split + 2);
+            string translatedPlace = Safe(place, translate), translatedRegion = Safe(region, translate);
+            return translatedPlace + (place == translatedPlace && region == translatedRegion ? ", " : "，") + translatedRegion;
         }
         static void TooltipPrefix(ref string __1, ref string __2)
         {
@@ -303,8 +378,11 @@ namespace SunlessSkiesCN.Shared
                 for (int i = 0; i < values.Length; i++)
                 {
                     string value = match.Groups["v" + (i + 1)].Value;
+                    char kind = rule.Kinds[i];
                     bool numeric = Regex.IsMatch(value, @"\A[+-]?[0-9]+(?:[.,][0-9]+)?\z");
-                    values[i] = rule.Kinds[i] == 'T' && !numeric ? Safe(value, variableTranslate) : rule.Kinds[i] == 'B' ? Localize(value, translate, variableTranslate, depth + 1) : value;
+                    values[i] = kind == 'T' && !numeric ? Safe(value, variableTranslate) : kind == 'B' ? Localize(value, translate, variableTranslate, depth + 1) : value;
+                    if (kind == 'S') values[i] = LocalizeSaveLocation(value, translate);
+                    if (kind == 'D') values[i] = Regex.Replace(value, @"(?<=[0-9]) (AM|PM)\z", m => m.Groups[1].Value == "AM" ? " 上午" : " 下午");
                     // Only the trailing locomotive model is a dictionary name; the prefix belongs to the player.
                     if (rule.Kinds[i] == 'L' && value.EndsWith(")", StringComparison.Ordinal))
                     {

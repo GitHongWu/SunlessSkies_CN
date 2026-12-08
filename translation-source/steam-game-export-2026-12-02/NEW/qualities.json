@@ -1,0 +1,382 @@
+[
+  {
+    "key": "137376$Tag",
+    "original": "Heirloom",
+    "translation": "传家宝"
+  },
+  {
+    "key": "legacy_b3ef45431e4fc5aff87f",
+    "original": "Blue Kingdom",
+    "translation": "蓝色王国"
+  },
+  {
+    "key": "legacy_c20c929131d710b362aa",
+    "original": "Port Reports",
+    "translation": "港口报告"
+  },
+  {
+    "key": "legacy_422afca7ec1dd622823b",
+    "original": "Reach: Carillon",
+    "translation": "抵达。卡里昂公司"
+  },
+  {
+    "key": "legacy_c8e8596ce514a3bcf078",
+    "original": "Eleutheria: Caduceus",
+    "translation": "埃卢瑟亚 Caduceus"
+  },
+  {
+    "key": "legacy_3982e1670ae9fdffa33f",
+    "original": "Albion: Avid Horizon",
+    "translation": "阿尔比恩。渴求之地平线"
+  },
+  {
+    "key": "legacy_5cb0b42660589925c804",
+    "original": "Miscellaneous",
+    "translation": "杂项"
+  },
+  {
+    "key": "legacy_099f91187d04c8058fd6",
+    "original": "Discovery: Well of Wonders",
+    "translation": "发现。奇迹之井"
+  },
+  {
+    "key": "legacy_00ca797d15a809544b6c",
+    "original": "Locomotive Stats",
+    "translation": "机车统计表"
+  },
+  {
+    "key": "legacy_47d5797b058a60f10fa2",
+    "original": "Officer: Incautious Driver",
+    "translation": "官员。谨慎的驾驶者"
+  },
+  {
+    "key": "legacy_040ec73df21592c5b5a2",
+    "original": "Reach: Port Avon",
+    "translation": "到达。埃文港"
+  },
+  {
+    "key": "legacy_62a1d97f3f25fd5297d9",
+    "original": "Discovery: Wells",
+    "translation": "发现。水井"
+  },
+  {
+    "key": "legacy_2cefb64ab9d880ceffb1",
+    "original": "Albion: Worlebury-juxta-Mare",
+    "translation": "阿尔比恩。沃尔伯里-朱克斯塔-马雷"
+  },
+  {
+    "key": "legacy_18c3a0302e4c895f658e",
+    "original": "Officer: The Clay Conductor",
+    "translation": "官员。粘土指挥家"
+  },
+  {
+    "key": "legacy_08ba596818587c955db9",
+    "original": "Quest: Fastidious Inspector",
+    "translation": "任务。精明的视察员"
+  },
+  {
+    "key": "legacy_16c2a5306b8a4d510d0b",
+    "original": "Reach: Lustrum",
+    "translation": "抵达。勒斯图姆"
+  },
+  {
+    "key": "legacy_0bb1e8b0a7e56a26a4e9",
+    "original": "Correspondence Sigils  Once Lost, Now Found",
+    "translation": "对应的圣痕 曾经丢失，现在找到了"
+  },
+  {
+    "key": "legacy_980df04243372cc6882f",
+    "original": "Reach Quests",
+    "translation": "达成任务"
+  },
+  {
+    "key": "legacy_e16c206f617c3ee537de",
+    "original": "Passenger",
+    "translation": "乘客"
+  },
+  {
+    "key": "legacy_841d7efeb8fc3d35b0e9",
+    "original": "Officer Secondment",
+    "translation": "借调人员"
+  },
+  {
+    "key": "legacy_d90698c748e276d93323",
+    "original": "Opening Narrative",
+    "translation": "背景故事"
+  },
+  {
+    "key": "legacy_dc71144ec9937bfab93b",
+    "original": "Blue Kingdom: Death's Door",
+    "translation": "蓝色王国。死亡之门"
+  },
+  {
+    "key": "legacy_65be4d815ed4ade914ec",
+    "original": "Interactables",
+    "translation": "可交互的东西"
+  },
+  {
+    "key": "legacy_0427c25b4ff06e807ae5",
+    "original": "Reach: Magdalene's",
+    "translation": "抵达。玛格达伦的"
+  },
+  {
+    "key": "legacy_1ad554a685e583d1c73c",
+    "original": "Albion: The Floating Parliament",
+    "translation": "阿尔比恩。浮空议院"
+  },
+  {
+    "key": "legacy_46e52432c9005a72d807",
+    "original": "Pan: Brazen Brigade",
+    "translation": "磐石。勇敢的大队"
+  },
+  {
+    "key": "legacy_d21fcdeffa74f0a3dfda",
+    "original": "Winchester War",
+    "translation": "温彻斯特战争"
+  },
+  {
+    "key": "legacy_23805e5b7f27a7b09198",
+    "original": "Officer: Forged Companion",
+    "translation": "官员。锻造的同伴"
+  },
+  {
+    "key": "legacy_257956049e10220348ab",
+    "original": "Reach: Hybras",
+    "translation": "抵达。Hybras"
+  },
+  {
+    "key": "legacy_1aa6b493f43b4587c138",
+    "original": "Character Progression",
+    "translation": "性格的进步"
+  },
+  {
+    "key": "legacy_3bb4537781b1cfbfd884",
+    "original": "Albion: London",
+    "translation": "阿尔比恩。伦敦"
+  },
+  {
+    "key": "legacy_389dc1d1e1a089d42220",
+    "original": "Albion: Royal Society",
+    "translation": "阿尔比恩。皇家协会"
+  },
+  {
+    "key": "legacy_d6c757e26ee351d75a15",
+    "original": "Albion: Perdurance",
+    "translation": "阿尔比恩。珀杜耐尔"
+  },
+  {
+    "key": "legacy_08afea9e0e8dabc5656d",
+    "original": "Only the well-armed, the desperate and the foolhardy travel the skies. As a result, there is money to be made transporting goods. Visit the Promise of Days at New Winchester to learn of a profitable trading prospect.",
+    "translation": "只有武器精良的人、绝望的人和愚蠢的人在天空中旅行。因此，运输货物是可以赚钱的。访问新温彻斯特的天之承诺，了解一个有利可图的贸易前景。"
+  },
+  {
+    "key": "legacy_6002b87e6d11eecf2a26",
+    "original": "Reach: New Winchester",
+    "translation": "抵达。新温彻斯特"
+  },
+  {
+    "key": "legacy_d8700daea9919df9f763",
+    "original": "Blue Kingdom: The White Well",
+    "translation": "蓝色王国。The White Well"
+  },
+  {
+    "key": "legacy_29f886e97da152df02ae",
+    "original": "Albion: Brabazon Workworld",
+    "translation": "阿尔比恩。布拉巴宗工作世界"
+  },
+  {
+    "key": "legacy_5a436c42b86097d86d62",
+    "original": "Favour",
+    "translation": "喜爱"
+  },
+  {
+    "key": "legacy_bdcde3fe8aea1407a4cc",
+    "original": "Blue Kingdom: Sky Barnet",
+    "translation": "蓝色王国。天空巴尼特"
+  },
+  {
+    "key": "legacy_8d16c8cbeea002e491a6",
+    "original": "Locomotive Equipment",
+    "translation": "机车设备"
+  },
+  {
+    "key": "legacy_2aea425470745de2172f",
+    "original": "Enemy Loot",
+    "translation": "敌人的战利品"
+  },
+  {
+    "key": "legacy_1e6e878c9dc923dd4264",
+    "original": "Opportunities",
+    "translation": "机会"
+  },
+  {
+    "key": "legacy_4efd956ad8a71906ea75",
+    "original": "Officer: Fortunate Navigator",
+    "translation": "官员。幸运的领航者"
+  },
+  {
+    "key": "legacy_b04530dfe9cabc5fed60",
+    "original": "Accrue a substantial fortune, so that you may enjoy your retirement in the manner to which you mean to become accustomed. Raise enough capital to purchase property in London, Pan or New Winchester.",
+    "translation": "积累一笔可观的财富，这样你就可以按照你希望的方式享受你的退休生活。筹集足够的资金，在伦敦、潘或新温州购买房产。"
+  },
+  {
+    "key": "legacy_a0f63e36745df5fcf419",
+    "original": "Officer: Felined Eccentric",
+    "translation": "官员。聪明伶俐的人"
+  },
+  {
+    "key": "legacy_1d8285464128648a4188",
+    "original": "Legendary Wrecks",
+    "translation": "传说中的残骸"
+  },
+  {
+    "key": "legacy_3a51a58e347a1cf9d6ff",
+    "original": "Locomotive Equipment Qualities",
+    "translation": "机车设备资质"
+  },
+  {
+    "key": "legacy_287968590a3cc6e62b1b",
+    "original": "Vessel Slot",
+    "translation": "船只位置"
+  },
+  {
+    "key": "legacy_26c36b93db55d95f4272",
+    "original": "Spectacles",
+    "translation": "眼镜"
+  },
+  {
+    "key": "legacy_d5655cf1a3cc19f66644",
+    "original": "Officer: Inconvenient Aunt",
+    "translation": "官员。不方便的姨妈"
+  },
+  {
+    "key": "legacy_089aaceea5ca956e6c7e",
+    "original": "Officer: Amiable Vagabond",
+    "translation": "官员。和蔼可亲的流浪者"
+  },
+  {
+    "key": "legacy_0675c4d166d1c2b12d4b",
+    "original": "Your lineage inherited a large black box from Captain Amelia Whitlock. She requested that it be delivered to an address in London, unlocked, then left there. You can investigate the box at New Winchester.",
+    "translation": "你的血统继承了阿米莉亚-惠特洛克船长的一个大黑盒子。她要求把它送到伦敦的一个地址，打开锁，然后留在那里。你可以在新温彻斯特调查这个盒子。"
+  },
+  {
+    "key": "legacy_e3f078fe11a9f14fa6e9",
+    "original": "Officer Slot",
+    "translation": "官员名额"
+  },
+  {
+    "key": "legacy_2005ce19be9bea140324",
+    "original": "Your Soul",
+    "translation": "你的灵魂"
+  },
+  {
+    "key": "legacy_627b9dce607cba131d4a",
+    "original": "Reach: Port Prosper",
+    "translation": "到达。普洛斯裴港"
+  },
+  {
+    "key": "legacy_8d2e71d65bedae75a05f",
+    "original": "Discovery: Signal Boxes",
+    "translation": "发现。信号箱"
+  },
+  {
+    "key": "legacy_e6ee97ec4545d30ead20",
+    "original": "Officer: Repentant Devil",
+    "translation": "官员。忏悔的魔鬼"
+  },
+  {
+    "key": "legacy_293523c3bf5bf430b2ff",
+    "original": "Achievement",
+    "translation": "成就"
+  },
+  {
+    "key": "legacy_0fb0a53c49862b7c557c",
+    "original": "Officer: Fatalistic Signaller",
+    "translation": "警官。致命信号员"
+  },
+  {
+    "key": "legacy_730618c9505429a3e40e",
+    "original": "Captain Whitlock left it to you in the hold of the Orphean.",
+    "translation": "惠特洛克车长在俄耳甫斯号的车厢里把它交给了你。"
+  },
+  {
+    "key": "legacy_15245eae8b89105ce785",
+    "original": "Captain Whitlock left it to you in the hold of the Orphean. Her will described it only as a 'black box,' a description you consider to be an unhelpful understatement.\r\n\r\nIt is a casket of black basalt, longer than you are tall, unadorned, with a single small recess that contains a keyhole. The thing must weigh most of a ton. \r\n\r\nIt stands upright in a corner of the hold, where the crew have pushed it out of the way.",
+    "translation": "惠特洛克车长在俄耳甫斯号的车厢里把它交给了你。她的遗嘱只把它称作一个'黑盒子'，你认为这种称呼过于轻描淡写且对情况无益。\r\n\r\n它是一个黑色玄武岩的匣子，比你的身高还长，没有任何装饰，只有一个小凹槽，里面有一个钥匙孔。这东西肯定有一吨重。\r\n\r\n它直立在车厢的一个角落里，船员们已经把它推开了。"
+  },
+  {
+    "key": "legacy_01052d4d99b52bd1d006",
+    "original": "Officer: Incognito Princess",
+    "translation": "官员。隐姓埋名的公主"
+  },
+  {
+    "key": "legacy_1ec19d9b5e6c464ea016",
+    "original": "Officer: Rat Brigade",
+    "translation": "官员。老鼠大队"
+  },
+  {
+    "key": "legacy_8302496de0ace1609784",
+    "original": "Survival",
+    "translation": "生存"
+  },
+  {
+    "key": "legacy_5c20584102dbaa8f23a8",
+    "original": "Ship Conditions",
+    "translation": "船舶状况"
+  },
+  {
+    "key": "legacy_4afff87c5a1f2e760056",
+    "original": "Officer: Chiropterous Hoarder",
+    "translation": "官员。贪婪的囤积者"
+  },
+  {
+    "key": "legacy_23a415686a292bc2c6ab",
+    "original": "Your name does not appear in any of the Tackety-focused reporting on the war. Apparently you are not considered worthy of comment.\r\n\r\nThere's no mention of you among the stories about the Stovepipes' recent fortunes. You are not of interest to them.\n",
+    "translation": "你的名字没有出现在任何以Tackety为重点的关于战争的报道中。显然，你被认为是不值得评论的。\r\n\r\n在有关 \"炉子 \"最近命运的报道中也没有提到你。他们对你不感兴趣。\n"
+  },
+  {
+    "key": "legacy_817cb90f26bb739c1ca5",
+    "original": "Discovery: Wefts",
+    "translation": "发现。纬线"
+  },
+  {
+    "key": "legacy_81932b99d9d932d998aa",
+    "original": "Abilities",
+    "translation": "能力"
+  },
+  {
+    "key": "legacy_a92cecd54ebf9d749f91",
+    "original": "Eleutheria: Achlys",
+    "translation": "Eleutheria。阿克丽斯"
+  },
+  {
+    "key": "legacy_5f4377c64c95c489d850",
+    "original": "Eleutheria: Pan",
+    "translation": "Eleutheria: 潘"
+  },
+  {
+    "key": "legacy_7cc1d10e8e9f683015f1",
+    "original": "Eleutheria: Eagle's Empyrean",
+    "translation": "Eleutheria: 鹰之帝王"
+  },
+  {
+    "key": "legacy_906b0409a64b0af5b68b",
+    "original": "Eleutheria: Langley Hall",
+    "translation": "Eleutheria。兰利厅"
+  },
+  {
+    "key": "legacy_7169a605981fb3a77f4f",
+    "original": "Eleutheria: House of Rods and Chains",
+    "translation": "Eleutheria。棒子和链子之家"
+  },
+  {
+    "key": "legacy_a84280974c42feefc0d7",
+    "original": "Eleutheria: Piranesi",
+    "translation": "Eleutheria: 皮拉内西"
+  },
+  {
+    "key": "legacy_e1a6254cf5221a9ef826",
+    "original": "BUFFS AND DEBUFFS",
+    "translation": "buffs and debuffs"
+  }
+]
