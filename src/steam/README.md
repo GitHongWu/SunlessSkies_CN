@@ -1,8 +1,12 @@
 # Steam IL2CPP 模板适配
 
-TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.3.8。
+TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.3.9。
 
 沿用 Epic 的模板词典、占位符校验和方向处理，入口改为 BepInEx.Unity.IL2CPP.BasePlugin.Load。使用 .NET 6 编译，引用 Steam 包中的 BepInEx.Core.dll、BepInEx.Unity.IL2CPP.dll、0Harmony.dll；不引用 Epic 的 Mono 插件。
+
+编译加载画面和开场日志的汉化时，将 `../shared/LoadingLabel.png` 和 `../shared/OpeningLog.png` 编入插件，内嵌资源名分别为 `SunlessSkiesCN.LoadingLabel.png` 和 `SunlessSkiesCN.OpeningLog.png`，并引用本平台的 Unity 视频和图片转换模块。Epic 插件使用相同的源图和资源名。
+
+主菜单的 `../shared/TitleSovereign.png` 和 `../shared/TitleClassic.png` 也编入两版插件，内嵌资源名为 `SunlessSkiesCN.TitleSovereign.png` 和 `SunlessSkiesCN.TitleClassic.png`。
 
 运行时读取相邻的 BepInEx/Translation/zh/Text/ui.txt，启动前检查五个游戏方法签名。编译及游戏启动挂钩验证通过，实际游玩验证状态见 [Steam 补丁说明](../../patch-steam/README.md)。
 

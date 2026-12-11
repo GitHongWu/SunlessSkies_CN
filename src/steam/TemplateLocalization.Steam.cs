@@ -107,7 +107,7 @@ namespace SunlessSkiesCNSteam
         }
     }
 
-    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", "0.3.8")]
+    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", "0.3.9")]
     [BepInDependency("gravydevsupreme.xunity.autotranslator")]
     public sealed class TemplateLocalization : BasePlugin
     {
@@ -170,6 +170,10 @@ namespace SunlessSkiesCNSteam
                     if (pair != null && pair.Length == 2) loaded.AddVariable(pair[0], pair[1]);
                 }
                 var game = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Assembly-CSharp");
+                try { SunlessSkiesCN.Shared.TitleScreenLocalization.Install(game, Enabled, message => Log.LogInfo(message)); }
+                catch (Exception e) { Log.LogWarning("Title screen localization unavailable: " + e.Message); }
+                try { SunlessSkiesCN.Shared.OpeningLogLocalization.Install(game, Enabled, message => Log.LogWarning(message)); }
+                catch (Exception e) { Log.LogWarning("Opening log localization unavailable: " + e.Message); }
                 try { SunlessSkiesCN.Shared.ShopNumericGuard.Install(core, game, message => Log.LogInfo(message)); }
                 catch (Exception guardError) { Log.LogError("Shop numeric guard disabled: " + guardError); }
                 var formatter = game.GetType("Failbetter.Presentation.Formatters.BaseStoryFormatter", true);
