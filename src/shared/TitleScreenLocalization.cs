@@ -3,13 +3,19 @@ using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SunlessSkiesCN.Shared
 {
     public static class TitleScreenLocalization
     {
         const string TitlePresenter = "Skyless.Assets.Code.Skyless.UI.Presenters.TitleScreen.TitleMenuPresenter";
+        const string NoticeName = "Chinese localization notice";
+        const string NoticeText = "<size=18><b><color=#F5D9AA>汉化说明</color></b></size>\n" +
+            "本补丁由玩家制作，仅供学习交流，\n请勿商用，并请于下载后 24 小时内\n删除补丁文件。\n" +
+            "如遇错译、漏译或安装问题，欢迎加入\n《无光之空》QQ 交流群 <b><color=#F5D9AA>741633963</color></b> 反馈。";
         static Func<bool> active;
         static Action<string> log;
         static Sprite sovereign, classic;
@@ -30,6 +36,8 @@ namespace SunlessSkiesCN.Shared
         static void AfterInitialise()
         {
             if (!active()) return;
+            try { AddTranslationNotice(); }
+            catch (Exception error) { log("Title localization notice unavailable: " + error.Message); }
             try
             {
                 var renderer = FindLogoRenderer();
@@ -86,6 +94,50 @@ namespace SunlessSkiesCN.Shared
             catch (Exception error)
             {
                 log("Title logo localization unavailable: " + error.Message);
+            }
+        }
+
+        static void AddTranslationNotice()
+        {
+            foreach (var support in Resources.FindObjectsOfTypeAll<Image>())
+            {
+                if (support == null || support.name != "AlphaNotes" || support.gameObject.scene.buildIndex != 0)
+                    continue;
+                var content = support.transform.Find("Content");
+                var supportLabel = content == null ? null : content.GetComponent<TextMeshProUGUI>();
+                if (supportLabel == null || support.transform.Find(NoticeName) != null) return;
+
+                var notice = OpeningLogLocalization.NewLayer(NoticeName, support.transform);
+                try
+                {
+                    var background = notice.AddComponent<Image>();
+                    background.color = new Color(.055f, .04f, .046f, .82f);
+                    background.raycastTarget = false;
+                    var rect = background.rectTransform;
+                    // Stretch to the support panel's width and follow its top edge.
+                    rect.anchorMin = new Vector2(0, 1);
+                    rect.anchorMax = Vector2.one;
+                    rect.pivot = new Vector2(.5f, 0);
+                    rect.anchoredPosition = new Vector2(0, 10);
+                    // Reserve space for the wrapped Chinese text before TMP finishes loading fallback glyphs.
+                    rect.sizeDelta = new Vector2(0, 156);
+
+                    var label = OpeningLogLocalization.NewLayer("Text", notice.transform).AddComponent<TextMeshProUGUI>();
+                    label.font = supportLabel.font;
+                    label.fontSize = 16;
+                    label.enableWordWrapping = true;
+                    label.alignment = TextAlignmentOptions.TopLeft;
+                    label.color = new Color(.93f, .88f, .83f);
+                    label.raycastTarget = false;
+                    label.margin = new Vector4(11, 9, 11, 9);
+                    label.text = NoticeText;
+                }
+                catch
+                {
+                    UnityEngine.Object.Destroy(notice);
+                    throw;
+                }
+                return;
             }
         }
 

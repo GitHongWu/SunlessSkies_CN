@@ -186,7 +186,7 @@ namespace SunlessSkiesCN.Shared
             }
         }
 
-        static GameObject NewLayer(string name, Transform parent)
+        internal static GameObject NewLayer(string name, Transform parent)
         {
 #if STEAM
             var layer = new GameObject(name, Il2CppType.Of<RectTransform>());

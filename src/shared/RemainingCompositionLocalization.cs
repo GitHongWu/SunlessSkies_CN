@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using HarmonyLib;
+using XUnity.AutoTranslator.Plugin.Core;
 
 namespace SunlessSkiesCN.Shared
 {
@@ -144,9 +145,40 @@ namespace SunlessSkiesCN.Shared
                         postfix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "QuestFactoryPostfix"),
                         finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "QuestFinalizer"));
                 }
+                if (AutoTranslator.Default != null)
+                    RegisterReportSubmitButton();
+                else
+                {
+                    // On Steam the core is loaded before the translator instance finishes initializing.
+                    var translator = typeof(AutoTranslator).Assembly.GetType("XUnity.AutoTranslator.Plugin.Core.AutoTranslationPlugin", true);
+                    var initialize = AccessTools.DeclaredMethod(translator, "Initialize", Type.EmptyTypes);
+                    harmony.Patch(initialize, postfix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "RegisterReportSubmitButton"));
+                }
             }
             catch { harmony.UnpatchSelf(); throw; }
             log("Remaining composition localization ready: " + count + " formatter/display methods; scoped TMP and tooltip inputs.");
+        }
+
+        static void RegisterReportSubmitButton()
+        {
+            AutoTranslator.Default.RegisterOnTranslatingCallback(TranslateReportSubmitButton);
+            log("User report submit button localization ready.");
+        }
+
+        static void TranslateReportSubmitButton(ComponentTranslationContext context)
+        {
+            if (context.OriginalText != "Submit") return;
+            var label = context.Component as UnityEngine.Component;
+#if STEAM
+            if (label == null && context.Component is Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase native)
+                label = native.TryCast<UnityEngine.Component>();
+#endif
+            var button = label == null ? null : label.transform.parent;
+            if (button == null || button.name != "Submit Button") return;
+            var report = button.parent?.parent?.parent;
+            if (report == null || (report.name != "User Report Form" && report.name != "User Report Form(Clone)")) return;
+            if (report.Find("Main Panel/Form/Submit Button/Text") == label.transform)
+                context.OverrideTranslatedText("提交");
         }
 
         static void Enter(out bool __state) { __state = enabled(); if (__state) displayDepth++; }
