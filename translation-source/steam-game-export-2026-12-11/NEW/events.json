@@ -1,0 +1,232 @@
+[
+  {
+    "key": "legacy_0414fd46eed63c3a5d10",
+    "original": "[qvd:139885(Find)]\\r\\n\\r\\nThe Guests are drawn to glimmers of sentiment in the broad, hard skies.",
+    "translation": "[qvd:139885(Find)]\\r\\n\\r\\n客人们被广阔而坚硬的天空中的情感闪光所吸引。"
+  },
+  {
+    "key": "legacy_86e8d395d408261a46d6",
+    "original": "[qvd:139393(Box)]\\r\\n\\r\\nIt is a casket of black basalt, longer than you are tall, unadorned, with a single small recess that contains a keyhole.",
+    "translation": "[qvd:139393(Box)]\\r\\n\\r\\n它是一个黑色玄武岩材质的箱子，竖起来比你还高，没有任何装饰，只有一个小的凹槽，里面有一个钥匙孔。"
+  },
+  {
+    "key": "legacy_eefab56b51da50bc444c",
+    "original": "[qvd:138884(embassy_description)]\\r\\n\\r\\nWhen the Orator has finished his speeches for the day, he meets you in his office.",
+    "translation": "[qvd:138884(embassy_description)]\\r\\n\\r\\n当演讲者完成当天的演讲后，他在他的办公室与你见面。"
+  },
+  {
+    "key": "legacy_292842cc590dca83c73c",
+    "original": "[qvd:135465(chaplain_description_follow)]\\r\\n\\r\\nYou become gradually aware of cold breath on the back of your neck.",
+    "translation": "[qvd:135465(chaplain_description_follow)]\\r\\n\\r\\n你逐渐意识到你脖子后面的冷气。"
+  },
+  {
+    "key": "legacy_031855105d1d180b8a15",
+    "original": "[qvd:137035(Description)]\\r\\n\\r\\nInside, beneath a desk covered with rusted levers, is a luggage trunk.",
+    "translation": "[qvd:137035(Description)]里面，在一张布满生锈的杠杆的桌子下面，有一个行李箱。"
+  },
+  {
+    "key": "277999$Teaser",
+    "original": "\"A Tackety engine's gone down in the fungal jungle of Hybras, being a remote and mysterious colony on the very edge of the Reach!\"",
+    "translation": "“一辆钉鞋党机车在海波拉的真菌丛林里坠毁了！海波拉是外野最边缘一处偏远而神秘的殖民地！”"
+  },
+  {
+    "key": "285311$Teaser",
+    "original": "\"I represent Hallidges, the banking-house.\"",
+    "translation": "“我是哈利吉银行的代表。”"
+  },
+  {
+    "key": "306832$Teaser",
+    "original": "The Inhabitor is one (or two) of the dead, and so forbidden to speak.",
+    "translation": "门槛住民是亡者之一（或之二），因而不得开口。"
+  },
+  {
+    "key": "319631$Teaser",
+    "original": "Lustrum is home to a single raucous, rancorous auction house, held in the back room of the Hanged Man on the occasional Wednesday.",
+    "translation": "伍载镇只有一间吵吵嚷嚷、争执不断的拍卖行。拍卖偶尔在周三举行，地点是吊死鬼酒馆的后屋。"
+  },
+  {
+    "key": "319694$Teaser",
+    "original": "Lustrum is home to a single raucous, rancorous auction house, held in the back room of the Hanged Man on the occasional Wednesday.",
+    "translation": "伍载镇只有一间吵吵嚷嚷、争执不断的拍卖行。拍卖偶尔在周三举行，地点是吊死鬼酒馆的后屋。"
+  },
+  {
+    "key": "281891$Teaser",
+    "original": "The tour leader hands out thick cloaks.",
+    "translation": "导游递上厚厚的斗篷。"
+  },
+  {
+    "key": "287463$Teaser",
+    "original": "A sign on the door in neat copperplate reads \"Nell's Tower closed for the Thirteenth Annual Airy Dinner.\"",
+    "translation": "门上贴着一张告示，用工整的铜版体写着：“内尔塔因举办第十三届年度空中晚宴而关闭。”"
+  },
+  {
+    "key": "303460$Teaser",
+    "original": "[qvd:138480(relict_approval2)]\r\n\r\nOne of the Widows pours you a warm-ish tea, then kneels at the Relict's side with her head bowed.]",
+    "translation": "[qvd:138480(relict_approval2)]\r\n\r\n一位寡妇给你倒了一杯温热的茶，然后低着头跪在遗族的身边。"
+  },
+  {
+    "key": "287984$Teaser",
+    "original": "She sits atop a stone idol where four paths cross, her legs crossed beneath her long brown coat.",
+    "translation": "四条小径交汇之处，她坐在一尊石像上，双腿交叠，藏在棕色长外套之下。"
+  },
+  {
+    "key": "300648$Teaser",
+    "original": "Three figures, draped in scholar's robes, huddle around a campfire.",
+    "translation": "三个身穿学者长袍的人挤在篝火旁。"
+  },
+  {
+    "key": "306700$Teaser",
+    "original": "The village sprawls, silent and abandoned and overrun with rapacious fungi.",
+    "translation": "村庄静静地铺展在你眼前，早已荒废，任贪婪的真菌肆意蔓生。"
+  },
+  {
+    "key": "307032$Teaser",
+    "original": "The body on the slab is identical to the Clay Conductor, except in three details.",
+    "translation": "石板上的身体与粘土人列车主管一模一样，唯有三个细节不同。"
+  },
+  {
+    "key": "303424$Teaser",
+    "original": "\"Yes, I have an invitation to the Machabaeorum...\"",
+    "translation": "“是的，我有一份去死亡之舞的邀请……”"
+  },
+  {
+    "key": "275502$Teaser",
+    "original": "The Amenable Host closes his hands around his returned locket.",
+    "translation": "随和的主管双手合拢，握住还到他手里的挂坠盒。"
+  },
+  {
+    "key": "275552$Teaser",
+    "original": "\"We are not concerned with crimes you may have committed, or temptations you wrestle with...\"",
+    "translation": "“我们并不关心你已犯下的罪行，也不关心你奋力抵御的诱惑……”"
+  },
+  {
+    "key": "279902$Teaser",
+    "original": "The First Secretary stares out at Albion.",
+    "translation": "首席秘书向外凝视着阿尔比恩。"
+  },
+  {
+    "key": "280531$Teaser",
+    "original": "\"Excuse me!\"",
+    "translation": "“不好意思！”"
+  },
+  {
+    "key": "281893$Teaser",
+    "original": "The Overseer who takes your spent carriage clock draws you aside.",
+    "translation": "监督者收走你用过的旅行钟，把你拉到一旁。"
+  },
+  {
+    "key": "286393$Teaser",
+    "original": "\"Ah...\"",
+    "translation": "“啊……”"
+  },
+  {
+    "key": "287496$Teaser",
+    "original": "\"Hello Captain!\"",
+    "translation": "“车长，你好！”"
+  },
+  {
+    "key": "287508$Teaser",
+    "original": "The Inscribed Tinkerer likes her workbench tidy and her tea \"as strong as the Devil’s opinion...\"",
+    "translation": "铭文工匠喜欢工作台整洁有序，茶要“像魔鬼的意见一样浓烈……”"
+  },
+  {
+    "key": "287881$Teaser",
+    "original": "[qvd:135465(chaplain_description)]\r\n\r\nAfter a few minutes, you are halted by some toppled scaffolding.",
+    "translation": "[qvd:135465(chaplain_description)]\r\n\r\n几分钟后，一些倒塌的脚手架挡住了你的去路。"
+  },
+  {
+    "key": "288052$Teaser",
+    "original": "\"Giss a hand...\"",
+    "translation": "“帮我一把……”"
+  },
+  {
+    "key": "288060$Teaser",
+    "original": "[qvd:135465(chaplain_description_follow)]\r\n\r\nYou pass a squalling thing clinging to the wall.",
+    "translation": "[qvd:135465(chaplain_description_follow)]\r\n\r\n你经过一个贴在墙上、发出尖叫的东西。"
+  },
+  {
+    "key": "289606$Teaser",
+    "original": "\"Follow me.\"",
+    "translation": "“跟我来。”"
+  },
+  {
+    "key": "297190$Teaser",
+    "original": "You hear a disturbance and—",
+    "translation": "你听到一阵骚动，然后——"
+  },
+  {
+    "key": "302113$Teaser",
+    "original": "\"He must have a sky burial.\"",
+    "translation": "“他必须进行天葬。”"
+  },
+  {
+    "key": "302497$Teaser",
+    "original": "Thankfully, a passing [qvd:135650(AdriftFriendly)][qvd:135652(AdriftFriendly)][qvd:135651(AdriftFriendly)][qvd:135653(AdriftFriendly)] received your S.",
+    "translation": "幸运的是，一个路过的[qvd:135650(AdriftFriendly)][qvd:135652(AdriftFriendly)][qvd:135651(AdriftFriendly)][qvd:135653(AdriftFriendly)]收到了你的求救信号。"
+  },
+  {
+    "key": "302923$Teaser",
+    "original": "\"I believe you'll find me a very safe pair of hands.\"",
+    "translation": "“你会发现我的手非常稳。”"
+  },
+  {
+    "key": "302927$Teaser",
+    "original": "\"Oi!\"",
+    "translation": "“喂！”"
+  },
+  {
+    "key": "302945$Teaser",
+    "original": "\"Oi!\"",
+    "translation": "“喂！”"
+  },
+  {
+    "key": "302968$Teaser",
+    "original": "\"I believe you'll find me a very safe pair of hands.\"",
+    "translation": "“你会发现我的手非常稳。”"
+  },
+  {
+    "key": "303400$Teaser",
+    "original": "\"Before I can declare you Antedeceased I must be satisfied you're committed to being dead one day...\"",
+    "translation": "“在我宣布你是质亡灵之前，我必须确信你终将死去……”"
+  },
+  {
+    "key": "303688$Teaser",
+    "original": "A nervous face whispers to you from behind a bulkhead.",
+    "translation": "舱壁后，一张神情紧张的脸低声对你说话。"
+  },
+  {
+    "key": "303694$Teaser",
+    "original": "A Short-Sighted Professor runs up to you at the docks.",
+    "translation": "近视的教授在码头跑向你。"
+  },
+  {
+    "key": "306028$Teaser",
+    "original": "\"Your eyes must be replaced by gemstones...\"",
+    "translation": "“你的眼睛必须换成宝石……”"
+  },
+  {
+    "key": "306608$Teaser",
+    "original": "\"If a spirit leaves my father's kingdom without my blessing, she will be rendered to salt.\"",
+    "translation": "“如果一个鬼魂没有得到我的祝福就离开我父亲的国度，她将被变成盐柱。”"
+  },
+  {
+    "key": "306695$Teaser",
+    "original": "\"I can perform miracles, traveller...\"",
+    "translation": "“我可以行使奇迹，旅行者……”"
+  },
+  {
+    "key": "306980$Teaser",
+    "original": "\"Don't read it until you arrive at your destination...\"",
+    "translation": "“在你到达目的地之前不要读它……”"
+  },
+  {
+    "key": "307020$Teaser",
+    "original": "\"Out of my way...\"",
+    "translation": "“滚开……”"
+  },
+  {
+    "key": "307088$Teaser",
+    "original": "\"A good illusionist is adept at reading an audience...\"",
+    "translation": "“一个优秀的幻术师善于读懂观众……”"
+  }
+]
