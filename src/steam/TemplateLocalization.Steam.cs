@@ -107,7 +107,7 @@ namespace SunlessSkiesCNSteam
         }
     }
 
-    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", "0.3.10")]
+    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", "0.3.11")]
     [BepInDependency("gravydevsupreme.xunity.autotranslator")]
     public sealed class TemplateLocalization : BasePlugin
     {
@@ -186,7 +186,7 @@ namespace SunlessSkiesCNSteam
                 var variable = AccessTools.Method(dynamic, "GetQualityVariableForToken", new[] { character, typeof(string) });
                 if (new[] { all, format, expand, direction, variable }.Any(m => m == null || m.ReturnType != typeof(string))) throw new MissingMethodException("Unsupported game formatter signatures");
                 catalog = loaded;
-                if (Config.Bind("Diagnostics", "RecordSuspectedMissingTranslations", true, "Record stable visible English locally; restart after changing. Reports may contain player names.").Value)
+                if (Config.Bind("Diagnostics", "RecordSuspectedMissingTranslations", false, "Record stable visible English locally; restart after changing. Reports may contain player names.").Value)
                 {
                     try
                     {

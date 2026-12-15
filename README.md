@@ -42,11 +42,13 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 漏译报告与反馈
 
-安装补丁后正常游玩即可；本汉化补丁带有插件默认自动记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录打开 `BepInEx/reports/MissingTranslations/`，进入最新子目录查看 `missing-translations.md`；需要详细信息时可查看同目录的 `missing-translations.json`。报告不会自动上传，图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
+漏译诊断默认关闭。首次启动生成配置后，退出游戏，在 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg` 的 `[Diagnostics]` 中将 `RecordSuspectedMissingTranslations` 设为 `true`，再重启游戏。已有配置继续使用之前保存的值。
+
+开启后，插件会记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录的 `BepInEx/reports/MissingTranslations/` 下打开最新子目录中的 `missing-translations.md`，同目录的 `missing-translations.json` 提供详细信息。报告仅保存在本机。图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
 
 发现漏译时，请在 [GitHub 提交 Issue](https://github.com/GitHongWu/SunlessSkies_CN/issues/new)，注明 Steam 或 Epic、补丁版本和发生场景，并附截图及相关报告片段；插件异常时可附 `BepInEx/LogOutput.log`。报告可能包含玩家名称，请先检查再分享。
 
-如需关闭报告，退出游戏后，在 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg` 的 `[Diagnostics]` 中设置 `RecordSuspectedMissingTranslations = false`，再重启游戏。
+如需停用诊断，把该设置改回 `false`，再重启游戏。
 
 ## 停用与卸载
 
@@ -70,6 +72,8 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 - [ ] 迁移旧仓库词典
 - [ ] 适配 macOS
+- [ ] 合并Paratranz文件夹，移除现有补丁文件夹读取顺序逻辑
+- [ ] 自动化更新译文
 
 ## 来源与许可
 

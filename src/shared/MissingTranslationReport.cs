@@ -2,14 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+#if STEAM
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
+#else
+using Newtonsoft.Json;
+using DataMember = Newtonsoft.Json.JsonPropertyAttribute;
+#endif
 using System.Text;
 using System.Text.RegularExpressions;
 
 namespace SunlessSkiesCN.Shared
 {
+#if STEAM
     [DataContract]
+#endif
     public sealed class MissingTextEntry
     {
         [DataMember] public string Text, DisplaySample, FirstSeenUtc, LastSeenUtc, Kind, Classification;
@@ -19,7 +26,9 @@ namespace SunlessSkiesCN.Shared
         [DataMember] public List<string> Sources = new List<string>();
     }
 
+#if STEAM
     [DataContract]
+#endif
     public sealed class MissingTextDocument
     {
         [DataMember] public int Schema = 1;
@@ -163,7 +172,12 @@ namespace SunlessSkiesCN.Shared
 
         public static MissingTextDocument Read(string path)
         {
+#if STEAM
             using (var stream = File.OpenRead(path)) return (MissingTextDocument)new DataContractJsonSerializer(typeof(MissingTextDocument)).ReadObject(stream);
+#else
+            using (var reader = new JsonTextReader(File.OpenText(path)) { DateParseHandling = DateParseHandling.None })
+                return new JsonSerializer().Deserialize<MissingTextDocument>(reader);
+#endif
         }
 
         static void Replace(string temporary, string path)
@@ -181,7 +195,13 @@ namespace SunlessSkiesCN.Shared
             Directory.CreateDirectory(directory);
             Document.GeneratedUtc = DateTime.UtcNow.ToString("o");
             string path = Path.Combine(directory, "missing-translations.json");
+#if STEAM
             using (var stream = File.Create(path + ".tmp")) new DataContractJsonSerializer(typeof(MissingTextDocument)).WriteObject(stream, Document);
+#else
+            // Epic's Unity Mono cannot load DataContractJsonSerializer's XmlJsonWriter.
+            using (var writer = new JsonTextWriter(new StreamWriter(path + ".tmp", false, new UTF8Encoding(false))))
+                new JsonSerializer().Serialize(writer, Document);
+#endif
             Replace(path + ".tmp", path);
             var md = new StringBuilder("# 疑似漏译（待审核）\n\n");
             md.AppendLine("平台：" + Document.Platform + "；游戏：" + Document.GameVersion + "；自定义插件：" + Document.PluginVersion + "（不是发布 tag）。");

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -7,10 +8,14 @@ using HarmonyLib;
 
 namespace SunlessSkiesCN.Shared
 {
-    // Display cards and presentation GenerateTeaser calls only; Event.Teaser is serialized.
+    // Translate display summaries without patching the event's own teaser or description.
     public static class EventSummaryLocalization
     {
-        static PropertyInfo rootEvent, description;
+        static PropertyInfo rootEvent, eventId, description, eventTeaser, presentationTeaser, previewDescription;
+        static MethodInfo format;
+#if STEAM
+        static MethodInfo castFormatter;
+#endif
         static Func<string, string> translate;
         static Func<bool> enabled;
         static Action<string> log;
@@ -20,19 +25,45 @@ namespace SunlessSkiesCN.Shared
         public static void Install(Assembly game, Func<string,string> lookup, Func<bool> active, Action<string> logger)
         {
             var card = game.GetType("Failbetter.Core.StoryletCard", true);
+            var eventType = game.GetType("Failbetter.Core.Event", true);
+            var character = game.GetType("Failbetter.Core.Character", true);
+            var formatter = game.GetType("Failbetter.Presentation.Interfaces.IStoryFormatter", true);
+            var tokenFormatter = game.GetType("Failbetter.Presentation.Interfaces.IReplacesTokens", true);
+            var presentation = game.GetType("Failbetter.Presentation.PresentationData.EventPresentation", true);
+            var preview = game.GetType("Failbetter.Presentation.PresentationData.EventPreviewPresentation", true);
+            var overrideCharacter = game.GetType("Skyless.Game.Data.SkylessCharacter", true);
             rootEvent = card.GetProperty("RootEvent");
-            description = game.GetType("Failbetter.Core.Event", true).GetProperty("Description");
-            var getter = card.GetProperty("Teaser").GetGetMethod();
-            var generate = game.GetType("Failbetter.Core.Event", true).GetMethod("GenerateTeaser", new[] { typeof(string) });
-            if (rootEvent == null || description == null || getter.ReturnType != typeof(string) || generate == null || generate.ReturnType != typeof(string)) throw new MissingMemberException("Unsupported event summary API");
+            eventId = eventType.GetProperty("Id");
+            description = eventType.GetProperty("Description");
+            eventTeaser = eventType.GetProperty("Teaser");
+            presentationTeaser = presentation.GetProperty("Teaser");
+            previewDescription = preview.GetProperty("Description");
+            format = tokenFormatter.GetMethod("ReplaceAllTokens", new[] { typeof(string), character });
+#if STEAM
+            castFormatter = typeof(Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase)
+                .GetMethod("TryCast").MakeGenericMethod(tokenFormatter);
+#endif
+            var getter = card.GetProperty("Teaser")?.GetGetMethod();
+            var generate = eventType.GetMethod("GenerateTeaser", new[] { typeof(string) });
+            var present = presentation.GetConstructor(new[] { eventType, character, formatter, typeof(bool), typeof(bool), overrideCharacter });
+            var previewEvent = preview.GetConstructor(new[] { eventType, character, formatter });
+            if (rootEvent?.PropertyType != eventType || eventId?.PropertyType != typeof(int) ||
+                description?.PropertyType != typeof(string) ||
+                eventTeaser?.PropertyType != typeof(string) || getter?.ReturnType != typeof(string) ||
+                generate?.ReturnType != typeof(string) || format?.ReturnType != typeof(string) ||
+                presentationTeaser?.GetSetMethod(true) == null || previewDescription?.GetSetMethod(true) == null ||
+                present == null || previewEvent == null)
+                throw new MissingMemberException("Unsupported event summary API");
             translate = lookup; enabled = active; log = logger;
             var harmony = new Harmony("githongwu.sunlessskies.event-summary");
             try {
                 harmony.Patch(getter, prefix: new HarmonyMethod(typeof(EventSummaryLocalization), "Prefix"));
                 harmony.Patch(generate, prefix: new HarmonyMethod(typeof(EventSummaryLocalization), "GeneratePrefix"));
+                harmony.Patch(present, postfix: new HarmonyMethod(typeof(EventSummaryLocalization), "PresentationPostfix"));
+                harmony.Patch(previewEvent, postfix: new HarmonyMethod(typeof(EventSummaryLocalization), "PreviewPostfix"));
             }
             catch { harmony.UnpatchSelf(); throw; }
-            log("Event summary localization ready: StoryletCard.Teaser + Event.GenerateTeaser(string).");
+            log("Event summary localization ready: explicit teasers and translated body fallback.");
         }
         static bool GeneratePrefix(string __0, ref string __result)
         {
@@ -57,9 +88,10 @@ namespace SunlessSkiesCN.Shared
                 if (!enabled()) return true;
                 var ev = rootEvent.GetValue(__instance, null);
                 if (ev == null) return true;
-                var original = description.GetValue(ev, null) as string;
-                if (String.IsNullOrEmpty(original)) return true;
-                return Localize(original, ref __result);
+                var teaser = ExplicitTeaser(ev);
+                if (teaser == null) return Localize(description.GetValue(ev, null) as string, ref __result);
+                __result = teaser;
+                return false;
             }
             catch (Exception e)
             {
@@ -67,6 +99,56 @@ namespace SunlessSkiesCN.Shared
                 return true;
             }
         }
+        static void PresentationPostfix(object __instance, object __0, object __1, object __2)
+        {
+            SetPresentationTeaser(presentationTeaser, __instance, __0, __1, __2);
+        }
+
+        static void PreviewPostfix(object __instance, object __0, object __1, object __2)
+        {
+            SetPresentationTeaser(previewDescription, __instance, __0, __1, __2);
+        }
+
+        static void SetPresentationTeaser(PropertyInfo field, object presentation, object ev, object character, object formatter)
+        {
+            try
+            {
+                if (!enabled() || ev == null) return;
+                var teaser = ExplicitTeaser(ev);
+                if (teaser == null) return;
+                if (teaser.IndexOf('[') >= 0)
+                {
+                    // Use the same character and formatter as the presentation for dynamic tokens.
+                    if (formatter == null) return;
+#if STEAM
+                    formatter = castFormatter.Invoke(formatter, null);
+                    if (formatter == null) return;
+#endif
+                    teaser = format.Invoke(formatter, new[] { teaser, character }) as string;
+                }
+                if (!String.IsNullOrWhiteSpace(teaser)) field.SetValue(presentation, teaser, null);
+            }
+            catch (Exception e) { if (traces++ < 6) log("Explicit event summary fallback: " + e.Message); }
+        }
+
+        static string ExplicitTeaser(object ev)
+        {
+            var original = eventTeaser.GetValue(ev, null) as string;
+            if (String.IsNullOrWhiteSpace(original)) return null;
+            return TranslateTeaser((int)eventId.GetValue(ev, null), original);
+        }
+
+        static string TranslateTeaser(int id, string original)
+        {
+            // Scope shared teaser text by event ID while retaining the exact English text.
+            var key = id.ToString(CultureInfo.InvariantCulture) + "$Teaser:" + original;
+            var translated = translate(key);
+            if (String.IsNullOrWhiteSpace(translated) || translated == key) translated = translate(original);
+            if (String.IsNullOrWhiteSpace(translated) || translated == original || !HasChinese(translated)) return null;
+            string result;
+            return TryReadSummary(translated, Int32.MaxValue, true, out result) ? result : null;
+        }
+
         static bool HasChinese(string value)
         {
             foreach (char c in value) if (c >= '\u3400' && c <= '\u9fff') return true;
@@ -75,6 +157,11 @@ namespace SunlessSkiesCN.Shared
         // Tags and bracket expressions are atomic. Only visible prose marks a sentence.
         // Unknown/malformed markup falls back instead of emitting a broken tag.
         public static bool TrySummarize(string text, int maxVisible, out string result)
+        {
+            return TryReadSummary(text, maxVisible, false, out result);
+        }
+
+        static bool TryReadSummary(string text, int maxVisible, bool whole, out string result)
         {
             result = null;
             if (String.IsNullOrEmpty(text) || maxVisible <= 0) return false;
@@ -115,14 +202,17 @@ namespace SunlessSkiesCN.Shared
                 }
                 if (c == '\r' || c == '\n')
                 {
-                    if (visible > 0) break;
+                    if (whole) output.Append(c);
+                    else if (visible > 0) break;
                     i++; continue;
                 }
                 int size = Char.IsHighSurrogate(c) && i + 1 < text.Length && Char.IsLowSurrogate(text[i + 1]) ? 2 : 1;
                 output.Append(text, i, size); i += size; visible++;
-                sentence = sentence || "。！？!?".IndexOf(c) >= 0 || (c == '.' && (i == text.Length || Char.IsWhiteSpace(text[i]) || text[i] == '<' || text[i] == '"'));
+                if (!whole)
+                    sentence = sentence || "。！？!?".IndexOf(c) >= 0 || (c == '.' && (i == text.Length || Char.IsWhiteSpace(text[i]) || text[i] == '<' || text[i] == '"'));
             }
             if (clipped) output.Append('…');
+            if (whole && stack.Count > 0) return false;
             while (stack.Count > 0) output.Append("</").Append(stack.Pop()).Append('>');
             result = output.ToString();
             return visible > 0;
