@@ -27,14 +27,15 @@ namespace SunlessSkiesCN.Shared
         int scan;
         bool ready;
 
-        public static void Initialize(string platform, string pluginVersion, Func<bool> translatedMode, MethodInfo decode, Action<string> logger)
+        public static void Initialize(string platform, string pluginVersion, Assembly core, Assembly patch, Action<string> logger)
         {
             if (report != null) return;
             log = logger;
-            var core = decode.DeclaringType.Assembly;
             const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
+            var decode = core.GetType("XUnity.AutoTranslator.Plugin.Core.Utilities.TextHelper", true).GetMethod("ReadTranslationLineAndDecode", flags);
             var translator = core.GetType("XUnity.AutoTranslator.Plugin.Core.AutoTranslationPlugin", true);
             var current = translator.GetField("Current", flags);
+            var translatedMode = translator.GetField("_isInTranslatedMode", flags);
             var managerField = translator.GetField("TranslationManager", flags);
             var managerType = core.GetType("XUnity.AutoTranslator.Plugin.Core.TranslationManager", true);
             var ongoing = managerType.GetProperty("OngoingTranslations", flags);
@@ -43,22 +44,26 @@ namespace SunlessSkiesCN.Shared
             var infoType = core.GetType("XUnity.AutoTranslator.Plugin.Core.TextTranslationInfo", true);
             stabilizing = infoType.GetProperty("IsStabilizingText", flags);
             settingText = infoType.GetProperty("IsCurrentlySettingText", flags);
-            if (current == null || managerField == null || ongoing == null || unstarted == null || translationInfo == null || stabilizing == null || settingText == null)
+            if (decode == null || current == null || translatedMode == null || managerField == null || ongoing == null || unstarted == null || translationInfo == null || stabilizing == null || settingText == null)
                 throw new MissingMemberException("Unsupported AutoTranslator diagnostic state");
-            active = translatedMode;
+            active = () => {
+                var instance = current.GetValue(null);
+                return instance != null && (bool)translatedMode.GetValue(instance);
+            };
             queueIdle = () => {
                 var instance = current.GetValue(null);
                 var manager = instance == null ? null : managerField.GetValue(instance);
                 return manager != null && (int)ongoing.GetValue(manager, null) == 0 && (int)unstarted.GetValue(manager, null) == 0;
             };
             string pluginHash = Hash(typeof(MissingTranslationMonitor).Assembly.Location);
+            string patchHash = Hash(patch.Location);
             string indexPath = Path.Combine(Paths.BepInExRootPath, "Translation/zh/missing-translation-index.tsv");
             string indexHash = Hash(indexPath);
             string gameVersion = Application.version;
             var dictionaries = new[] { "Text/ui.txt", "qvd-branches.txt", "qvd-context.txt" };
             string dictionaryHash = Hash(dictionaries.Select(relative => Path.Combine(Paths.BepInExRootPath, "Translation/zh/" + relative)).ToArray());
             // Isolate builds and evidence snapshots so old observations never acquire new version labels.
-            directory = Path.Combine(Paths.BepInExRootPath, "reports/MissingTranslations/" + platform + "-" + System.Text.RegularExpressions.Regex.Replace(gameVersion, @"[^A-Za-z0-9._-]", "_") + "-" + pluginHash.Substring(0, 12) + "-" + indexHash.Substring(0, 12) + "-" + dictionaryHash.Substring(0, 12));
+            directory = Path.Combine(Paths.BepInExRootPath, "reports/MissingTranslations/" + platform + "-" + System.Text.RegularExpressions.Regex.Replace(gameVersion, @"[^A-Za-z0-9._-]", "_") + "-" + pluginHash.Substring(0, 12) + "-" + indexHash.Substring(0, 12) + "-" + dictionaryHash.Substring(0, 12) + "-" + patchHash.Substring(0, 12));
             string path = Path.Combine(directory, "missing-translations.json");
             var document = File.Exists(path) ? MissingTranslationReport.Read(path) : new MissingTextDocument {
                 Platform = platform, GameVersion = gameVersion, PluginVersion = pluginVersion, PluginSha256 = pluginHash, IndexSha256 = indexHash, DictionarySha256 = dictionaryHash

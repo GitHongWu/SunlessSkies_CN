@@ -185,17 +185,6 @@ namespace SunlessSkiesCN
                 var variable = AccessTools.Method(dynamic, "GetQualityVariableForToken", new[] { character, typeof(string) });
                 if (new[] { all, format, expand, direction, variable }.Any(m => m == null || m.ReturnType != typeof(string))) throw new MissingMethodException("Unsupported game formatter signatures");
                 catalog = loaded;
-                if (Config.Bind("Diagnostics", "RecordSuspectedMissingTranslations", false, "Record stable visible English locally; restart after changing. Reports may contain player names.").Value)
-                {
-                    try
-                    {
-                        SunlessSkiesCN.Shared.MissingTranslationMonitor.Initialize("Epic", ((BepInPlugin)Attribute.GetCustomAttribute(typeof(TemplateLocalization), typeof(BepInPlugin))).Version.ToString(), Enabled, decode, message => Logger.LogInfo(message));
-                        var monitor = new UnityEngine.GameObject("SunlessSkiesMissingTranslationMonitor");
-                        UnityEngine.Object.DontDestroyOnLoad(monitor);
-                        monitor.AddComponent<SunlessSkiesCN.Shared.MissingTranslationMonitor>();
-                    }
-                    catch (Exception e) { Logger.LogWarning("Missing translation monitor unavailable: " + e.Message); }
-                }
                 SunlessSkiesCN.Shared.RemainingCompositionLocalization.ConfigureContexts(loaded.TranslateVariableContext);
                 try { SunlessSkiesCN.Shared.RemainingCompositionLocalization.Install(game, loaded.SummaryBody, loaded.TranslateVariable, Enabled, message => Logger.LogInfo(message)); }
                 catch (Exception e) { Logger.LogError("Remaining composition localization unavailable: " + e.Message); }

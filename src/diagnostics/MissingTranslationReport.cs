@@ -38,6 +38,7 @@ namespace SunlessSkiesCN.Shared
         [DataMember] public List<MissingTextEntry> Entries = new List<MissingTextEntry>();
     }
 
+    // Report format shared by both standalone plugin builds.
     public sealed class MissingTranslationReport
     {
         const int MaxEntries = 5000;

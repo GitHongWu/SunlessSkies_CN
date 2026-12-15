@@ -14,13 +14,13 @@
 
 ## 漏译报告与反馈
 
-漏译诊断默认关闭。首次启动生成配置后，退出游戏，在 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg` 的 `[Diagnostics]` 中将 `RecordSuspectedMissingTranslations` 设为 `true`，再重启游戏。已有配置继续使用之前保存的值。
+漏译诊断作为可选插件单独安装。退出游戏，解压 `SunlessSkies-MissingTranslations.zip` 后双击 `diagnostics.cmd`，选择安装和 Steam 游戏目录。下次启动游戏时诊断自动开启。[安装及命令行用法](../diagnostics/README.md)
 
 开启后，插件会记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录的 `BepInEx/reports/MissingTranslations/` 下打开最新子目录中的 `missing-translations.md`，同目录的 `missing-translations.json` 提供详细信息。报告仅保存在本机。图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
 
 发现漏译时，请在 [GitHub 提交 Issue](https://github.com/GitHongWu/SunlessSkies_CN/issues/new)，注明 Steam 版、补丁版本和发生场景，并附截图及相关报告片段；插件异常时可附 `BepInEx/LogOutput.log`。报告可能包含玩家名称，请先检查再分享。
 
-如需停用诊断，把该设置改回 `false`，再重启游戏。
+如需停用诊断，退出游戏后在工具中选择卸载。汉化补丁和已有报告会保留。
 
 ## 内容
 
