@@ -1,5 +1,11 @@
 # Sunless Skies 中文补丁
 
+## 鸣谢
+
+感谢 [ParaTranz《无光之空》汉化项目](https://paratranz.cn/projects/5731) 的每一位翻译和校对，也感谢所有曾为《无光之空》制作汉化的作者们。正是你们多年来的付出，让我们得以用中文探索这片天野。
+
+## 补丁简介
+
 Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补丁。译文共享，加载器及运行时插件按游戏构建分别适配。
 
 当前以 Steam 版为主要适配与原文检查对象；Epic 补丁继续单独保留。
