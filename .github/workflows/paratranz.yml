@@ -1,73 +1,80 @@
-name: ParaTranz 5731 (read only)
+name: ParaTranz 5731
+run-name: ParaTranz · ${{ github.event_name == 'schedule' && '每周检测' || inputs.dry_run && 'Dry Run' || '译文审核' }}
 on:
   schedule:
     - cron: '17 0 * * 1'
   workflow_dispatch:
     inputs:
-      mode:
-        type: choice
-        description: '手动演练或确认报告，两者均不会应用补丁'
-        required: true
-        default: dry-run
-        options: [dry-run, confirm]
-      dry_run_report_id:
-        description: '仅 confirm 填写上次演练的报告编号'
-        type: string
+      dry_run:
+        description: 'Dry Run（勾选演练，不勾选正式审核。两者均公开明细，暂不写入补丁）'
+        type: boolean
+        default: true
         required: false
+
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: paratranz-5731-${{ github.event_name }}
+  group: paratranz-5731-${{ github.run_id }}
   cancel-in-progress: false
+
+env:
+  REVIEW_MODE: ${{ github.event_name == 'schedule' && 'weekly' || inputs.dry_run && 'dry-run' || 'review' }}
 
 jobs:
   inspect:
-    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    runs-on: ubuntu-latest
+    name: 比对译文并准备审核
+    if: github.ref == 'refs/heads/main' && github.repository == 'GitHongWu/SunlessSkies_CN'
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      actions: read
-      contents: read
+    outputs:
+      review: ${{ steps.compare.outputs.review }}
+      export_id: ${{ steps.compare.outputs.export_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/paratranz
+            patch-steam/BepInEx/Translation/zh/Text
+            patch-epic/BepInEx/Translation/zh/Text
+      - name: 核对审批环境
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py preflight
+      - name: 下载导出包至临时目录
+        env:
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py fetch
+      - name: 统计变化并生成审核明细
+        id: compare
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py compare
+      - name: 保存公开审核明细
+        if: steps.compare.outputs.review == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paratranz-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/report.json
+            ${{ runner.temp }}/review.md
+          if-no-files-found: error
+          retention-days: 30
+
+  confirm:
+    needs: inspect
+    if: needs.inspect.outputs.review == 'true'
+    name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '演练' || '只读审核' }}
+    environment:
+      name: paratranz-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: .github/paratranz
-      - name: 校验操作与报告编号
-        env:
-          MODE: ${{ github.event_name == 'schedule' && 'weekly' || inputs.mode }}
-          REPORT_ID: ${{ inputs.dry_run_report_id }}
-        run: |
-          if [[ "$MODE" == confirm ]]; then
-            [[ "$REPORT_ID" =~ ^[1-9][0-9]{0,19}$ ]] || exit 1
-          else
-            [[ "$MODE" =~ ^(weekly|dry-run)$ && -z "$REPORT_ID" ]] || exit 1
-          fi
-      - name: 确认已有演练（只读）
-        if: inputs.mode == 'confirm'
+      - name: 校验本次人工审批记录
         env:
           GH_TOKEN: ${{ github.token }}
-          REPORT_ID: ${{ inputs.dry_run_report_id }}
-        run: python3 .github/paratranz/inspect_snapshot.py confirm
-      - name: 下载导出包至临时目录
-        if: github.event_name == 'schedule' || inputs.mode == 'dry-run'
-        env:
-          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
-        run: python3 .github/paratranz/inspect_snapshot.py fetch
-      - name: 对比译文指纹
-        if: github.event_name == 'schedule' || inputs.mode == 'dry-run'
-        run: python3 .github/paratranz/inspect_snapshot.py compare
-      - name: 保存脱敏报告
-        if: inputs.mode == 'dry-run'
-        id: report
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: paratranz-dry-run-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/report.json
-          if-no-files-found: error
-          retention-days: 14
-      - name: 显示确认所需的报告编号
-        if: inputs.mode == 'dry-run'
-        env:
-          REPORT: ${{ steps.report.outputs.artifact-id }}
-        run: echo "演练报告编号 **$REPORT**，可在 14 天内选择 confirm 确认。" >> "$GITHUB_STEP_SUMMARY"
+          EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py confirm

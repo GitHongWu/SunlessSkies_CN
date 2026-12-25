@@ -1,7 +1,7 @@
-"""Read-only ParaTranz 5731 source comparison. No installer or Git write operations."""
+"""Public ParaTranz 5731 comparison with an in-run GitHub approval gate."""
 import hashlib
 import html
-import io
+import itertools
 import json
 import os
 from pathlib import Path
@@ -98,84 +98,182 @@ def snapshot(source):
                         "词条字段类型异常。")
                 identity = digest([key, original])
                 require(identity not in files[name], "同文件出现重复词条。")
-                files[name][identity] = digest(target) if target and target.strip() else ""
+                files[name][identity] = (key, original, target if target and target.strip() else "")
                 stages.append([name, identity, stage])
     require(stages, "缺少 utf8 词条。")
     return {"files": files, "stages": digest(sorted(stages))}
 
 
+def fingerprints(snapshot):
+    return {name: {i: [key, digest(t) if t else ""] for i, (key, _, t) in rows.items()}
+            for name, rows in snapshot["files"].items()}
+
+
+def decode_field(value):
+    def unescape(match):
+        code = match[1]
+        if code.startswith("u"):
+            return chr(int(code[1:], 16))
+        return {"r": "\r", "n": "\n", "t": "\t"}.get(code, code)
+    return re.sub(r"\\(u[\da-fA-F]{4}|[\\rn=t])", unescape, value)
+
+
+def previous_texts(wanted):
+    # Only display exact baseline matches. Platform-specific edits may differ.
+    found = {}
+    for platform in ("steam", "epic"):
+        if not wanted:
+            break
+        path = Path(f"patch-{platform}/BepInEx/Translation/zh/Text/ui.txt")
+        with path.open(encoding="utf-8-sig") as lines:
+            for line in lines:
+                pair = re.split(r"(?<!\\)=", line.rstrip("\r\n"), maxsplit=1)
+                if len(pair) == 2:
+                    value = decode_field(pair[1])
+                    fingerprint = digest(value)
+                    if fingerprint in wanted:
+                        found[fingerprint] = value
+                        wanted.remove(fingerprint)
+                        if not wanted:
+                            return found
+    return found
+
+
 def compare(before, after):
-    changes = {}
-    for name in sorted(before["files"].keys() | after["files"].keys()):
+    current = fingerprints(after)
+    changes, items = {}, []
+    for name in sorted(before["files"].keys() | current.keys()):
         old = before["files"].get(name, {})
-        new = after["files"].get(name, {})
-        changed = sum(bool(v) and old.get(k) != v for k, v in new.items())
-        removed = sum(bool(v) and not new.get(k) for k, v in old.items())
-        if changed or removed:
-            changes[name] = [changed, removed]
-    return changes
+        new = current.get(name, {})
+        counts = [0, 0]
+        for identity in sorted(old.keys() | new.keys()):
+            old_key, previous = old.get(identity, (None, ""))
+            key, target = new.get(identity, (old_key, ""))
+            if previous == target:
+                continue
+            original, text = None, None
+            if identity in new:
+                _, original, text = after["files"][name][identity]
+            if target:
+                kind = "改译" if previous else "新增"
+                counts[0] += 1
+            else:
+                kind = "清空" if identity in new else "移除"
+                counts[1] += 1
+            items.append(dict(file=name, key=key, identity=identity, kind=kind,
+                              original=original, previous_hash=previous, translation=text))
+        if any(counts):
+            changes[name] = counts
+    items.sort(key=lambda row: (row["file"], row["key"], row["identity"]))
+    texts = previous_texts({i["previous_hash"] for i in items if i["previous_hash"]})
+    for item in items:
+        item["previous"] = texts.get(item.pop("previous_hash"))
+    return changes, items, before["files"] != current
+
+
+def details(items):
+    # Escape untrusted Markdown, HTML, mentions and embedded line breaks.
+    def field(value):
+        if value is None:
+            return "（无可核对的历史文本）"
+        return html.escape(value).replace("@", "&#64;").replace("\r", "&#13;").replace("\n", "&#10;")
+
+    result = []
+    for name, rows in itertools.groupby(items, key=lambda row: row["file"]):
+        entries = list(rows)
+        result.append(f"<details><summary>{html.escape(name)} · {len(entries)} 条</summary>\n")
+        for n, item in enumerate(entries, 1):
+            lines = [f"{n}. {item['kind']} · {field(item['key'])}"]
+            if item["original"] is not None:
+                lines.append("原文　" + field(item["original"]))
+            else:
+                lines.append("原文已移除 · 词条指纹 " + item["identity"])
+            if item["kind"] != "新增":
+                lines.append("旧译　" + field(item["previous"]))
+            if item["translation"]:
+                lines.append("新译　" + field(item["translation"]))
+            result.append("<pre>" + "&#10;".join(lines) + "</pre>\n")
+        result.append("</details>\n")
+    return "\n".join(result)
+
+
+MODES = {"dry-run": "Dry Run 演练", "review": "正式审核", "weekly": "每周检测"}
+ENVIRONMENT = "paratranz-review"
+REVIEWER = 35793701
 
 
 def preview():
+    mode = os.environ["REVIEW_MODE"]
     before = json.loads(INDEX.read_bytes())
     after = snapshot(TEMP / "snapshot.zip")
-    delta = compare(before, after)
+    delta, items, structure_changed = compare(before, after)
     number = int((TEMP / "export-id").read_text())
-    manual = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch"
-    title = "手动演练" if manual else "每周检测"
-    summary(f"## {title} · 未应用补丁\n\n项目 5731 导出 {number}，对比 {before['date']} 基线。"
-            "\n\n仅统计源词条差异，尚未进行双平台导入验证。")
+    review = bool(items) or mode == "dry-run"
+    lines = [f"## {MODES[mode]} · 导出 {number} · 未应用补丁",
+             f"对比 [ParaTranz 5731](https://paratranz.cn/projects/5731) {before['date']} 快照。"
+             "统计源词条差异，未经双平台导入验证。",
+             "译文由 InstantComet 与项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) "
+             "整理为差异清单。"]
     if delta:
-        summary("\n| 源文件 | 新增或改译 | 移除或清空 |\n|---|---:|---:|")
+        table = ["| 源文件 | 新增或改译 | 移除或清空 |", "|---|---:|---:|"]
         for name, (changed, removed) in delta.items():
-            summary(f"| <code>{html.escape(name)}</code> | {changed} | {removed} |")
-    elif before["files"] != after["files"]:
-        summary("\n仅文件或空译词条有变化。")
+            table.append(f"| <code>{html.escape(name)}</code> | {changed} | {removed} |")
+        lines.append("\n".join(table))
+    elif structure_changed:
+        lines.append("仅文件或空译词条有变化。")
     elif before["stages"] != after["stages"]:
-        summary("\n仅审核状态变化。")
+        lines.append("仅审核状态变化。")
     else:
-        summary("\n译文无变化。")
-    if manual:
-        report = dict(mode="dry-run", applicable=False, project=5731, export=number,
+        lines.append("译文无变化。")
+    if review:
+        lines.append("查看明细后，在本次运行的 **Review deployments** 中选择 "
+                     "**paratranz-review** 并批准或拒绝。批准只记录确认，不会部署补丁。")
+        report = dict(mode=mode, applicable=False, project=5731, export=number,
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
-                      commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta)
-        (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False), encoding="utf-8")
+                      commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
+        (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        body = details(items)
+        full = "\n\n".join(lines + [body])
+        (TEMP / "review.md").write_text(full, encoding="utf-8")
+        if len(full.encode()) < 950000:
+            lines.append(body)
+        else:
+            lines.append("明细超过摘要长度上限，请先下载本次运行的 paratranz-review 附件查看完整清单。")
+    summary("\n\n".join(lines))
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        print(f"review={str(review).lower()}\nexport_id={number}", file=output)
 
 
 def api(route):
-    return subprocess.check_output(["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + route],
-                                   stderr=subprocess.DEVNULL, timeout=40)
+    return json.loads(subprocess.check_output(
+        ["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + route],
+        stderr=subprocess.DEVNULL, timeout=40))
+
+
+def preflight():
+    # Missing environments can be implicitly created without approval rules.
+    env = api("/environments/" + ENVIRONMENT)
+    rules = [r for r in env["protection_rules"] if r["type"] == "required_reviewers"]
+    require(len(rules) == 1 and not rules[0]["prevent_self_review"] and
+            [(r["type"], r["reviewer"]["id"]) for r in rules[0]["reviewers"]] == [("User", REVIEWER)],
+            "审批环境配置与指定审核人不符。")
+    return env["id"]
 
 
 def confirm():
-    report_id = os.environ["REPORT_ID"]
-    require(re.fullmatch(r"[1-9][0-9]{0,19}", report_id), "报告编号格式错误。")
-    path = "/actions/artifacts/" + report_id
-    meta = json.loads(api(path))
-    require(not meta["expired"] and meta["size_in_bytes"] <= 1024**2, "报告已过期或过大。")
-    run_id = meta["workflow_run"]["id"]
-    run = json.loads(api(f"/actions/runs/{run_id}"))
-    attempt = run["run_attempt"]
-    require(run["path"] == ".github/workflows/paratranz.yml" and run["conclusion"] == "success"
-            and run["event"] == "workflow_dispatch" and run["head_branch"] == os.environ["GITHUB_REF_NAME"]
-            and run["head_repository"]["full_name"] == os.environ["GITHUB_REPOSITORY"]
-            and meta["name"] == f"paratranz-dry-run-{run_id}-{attempt}", "演练来源或状态无效。")
-    raw = api(path + "/zip")
-    require("sha256:" + hashlib.sha256(raw).hexdigest() == meta["digest"], "报告校验失败。")
-    with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        require(z.namelist() == ["report.json"] and z.getinfo("report.json").file_size <= 1024**2,
-                "演练报告格式异常。")
-        report = json.loads(z.read("report.json"))
-    require(report["mode"] == "dry-run" and report["applicable"] is False and report["project"] == 5731
-            and report["run"] == run_id and report["attempt"] == attempt and report["commit"] == run["head_sha"]
-            and type(report["export"]) is int and report["export"] > 0, "报告与运行记录不符。")
-    actor = os.environ["GITHUB_TRIGGERING_ACTOR"]
-    summary(f"## 已确认演练，未应用补丁\n\n确认人 {actor} · 报告 {report_id} · 导出 {report['export']}")
+    env_id = preflight()
+    reviews = api(f"/actions/runs/{int(os.environ['GITHUB_RUN_ID'])}/approvals")
+    approvals = [r for r in reviews if r["state"] == "approved" and r["user"]["id"] == REVIEWER
+                 and any(e["id"] == env_id for e in r["environments"])]
+    require(approvals, "未找到本次运行的指定审核人批准记录，不能跳过确认。")
+    mode = MODES[os.environ["REVIEW_MODE"]]
+    summary(f"## {mode}已确认 · 未应用补丁\n\n审核人 {approvals[0]['user']['login']} · "
+            f"导出 {int(os.environ['EXPORT_ID'])}。未写入补丁、版本、更新日志或基线。")
 
 
 if __name__ == "__main__":
     try:
-        {"fetch": fetch, "compare": preview, "confirm": confirm}[sys.argv[1]]()
+        {"preflight": preflight, "fetch": fetch, "compare": preview, "confirm": confirm}[sys.argv[1]]()
     except Exception as exc:
-        # Never print secret-bearing requests, signed URLs or source translations.
-        sys.exit(f"操作未完成（{type(exc).__name__}），请检查服务、报告编号或输入格式。")
+        # Never print secret-bearing requests or signed URLs.
+        sys.exit(f"操作未完成（{type(exc).__name__}），请检查网络、权限和输入格式。")
