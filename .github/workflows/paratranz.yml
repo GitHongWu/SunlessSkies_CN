@@ -1,0 +1,73 @@
+name: ParaTranz 5731 (read only)
+on:
+  schedule:
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: '手动演练或确认报告，两者均不会应用补丁'
+        required: true
+        default: dry-run
+        options: [dry-run, confirm]
+      dry_run_report_id:
+        description: '仅 confirm 填写上次演练的报告编号'
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: paratranz-5731-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/paratranz
+      - name: 校验操作与报告编号
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'weekly' || inputs.mode }}
+          REPORT_ID: ${{ inputs.dry_run_report_id }}
+        run: |
+          if [[ "$MODE" == confirm ]]; then
+            [[ "$REPORT_ID" =~ ^[1-9][0-9]{0,19}$ ]] || exit 1
+          else
+            [[ "$MODE" =~ ^(weekly|dry-run)$ && -z "$REPORT_ID" ]] || exit 1
+          fi
+      - name: 确认已有演练（只读）
+        if: inputs.mode == 'confirm'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT_ID: ${{ inputs.dry_run_report_id }}
+        run: python3 .github/paratranz/inspect_snapshot.py confirm
+      - name: 下载导出包至临时目录
+        if: github.event_name == 'schedule' || inputs.mode == 'dry-run'
+        env:
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: python3 .github/paratranz/inspect_snapshot.py fetch
+      - name: 对比译文指纹
+        if: github.event_name == 'schedule' || inputs.mode == 'dry-run'
+        run: python3 .github/paratranz/inspect_snapshot.py compare
+      - name: 保存脱敏报告
+        if: inputs.mode == 'dry-run'
+        id: report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: paratranz-dry-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/report.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: 显示确认所需的报告编号
+        if: inputs.mode == 'dry-run'
+        env:
+          REPORT: ${{ steps.report.outputs.artifact-id }}
+        run: echo "演练报告编号 **$REPORT**，可在 14 天内选择 confirm 确认。" >> "$GITHUB_STEP_SUMMARY"
