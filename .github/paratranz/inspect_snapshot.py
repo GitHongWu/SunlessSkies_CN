@@ -1,4 +1,6 @@
 """Public ParaTranz 5731 comparison with an in-run GitHub approval gate."""
+from collections import Counter
+import difflib
 import hashlib
 import html
 import itertools
@@ -8,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -171,30 +174,139 @@ def compare(before, after):
     return changes, items, before["files"] != current
 
 
-def details(items):
-    # Escape untrusted Markdown, HTML, mentions and embedded line breaks.
-    def field(value):
-        if value is None:
-            return "（无可核对的历史文本）"
-        return html.escape(value).replace("@", "&#64;").replace("\r", "&#13;").replace("\n", "&#10;")
+# Keep the source change kind and the reviewer's classification separate.
+CATEGORIES = {"新增": "🟢 新增", "文字": "🔵 文字", "标点": "🟡 标点", "格式": "🟣 格式",
+              "移除": "🔴 移除", "清空": "🔴 清空", "待核对": "⚪ 待核对"}
+TOKEN = re.compile(
+    r"\[(?:[A-Za-z_]\w*:[^\]\r\n]+|[A-Z][A-Z_0-9]*|gendertitle|genderdescription|"
+    r"genderdescriptionsimple|he|his|him|Actor|CharacterName)\]|\$?\{\w+(?:,[+-]?\d+)?(?::[^{}]+)?\}|\$\d+")
+TAG = re.compile(r"</?(?:[a-z][\w-]*|#[0-9a-f]+)(?=[\s>/=])[^<>\r\n]*>", re.I)
+SPACE = {" ": "␠", "\t": "⇥", "\n": "↵LF", "\r": "↵CR", "\r\n": "↵CRLF",
+         "\u00a0": "⍽", "\u3000": "␠全角", "\u200b": "⟦零宽空格⟧"}
+LONG = 120
+CONTEXT = 30
 
+
+def tokens(text):
+    # The game adapter accepts both forms of the completion marker.
+    return Counter(TOKEN.findall(text.replace("[完成]", "[COMPLETE]").replace("[complete]", "[COMPLETE]")))
+
+
+def classify(item):
+    old, new = item["previous"], item["translation"]
+    source = item["original"]
+    risks = []
+    if source is not None and new:
+        if tokens(source) != tokens(new):
+            risks.append("占位符或参数与原文不一致")
+        if TAG.findall(source) != TAG.findall(new):
+            risks.append("富文本标签或属性与原文不一致")
+    category = item["kind"]
+    if category == "改译":
+        if old is None:
+            return "待核对", risks
+
+        def plain(value):
+            return re.sub(r"[\s\u200b]+", "", TAG.sub("", value))
+
+        def letters(value):
+            return "".join(c for c in value if not unicodedata.category(c).startswith("P"))
+
+        a, b = plain(old), plain(new)
+        if a == b:
+            category = "格式"
+        elif letters(a) == letters(b):
+            category = "标点"
+        else:
+            category = "文字"
+    return category, risks
+
+
+def field(text, *, changed=False):
+    # Keep user text inside a raw HTML block, even across paragraph breaks.
+    text = html.escape(text).replace("@", "&#64;")
+    if changed:
+        return re.sub(r"\r\n|[\s\u200b]", lambda m: SPACE.get(m[0], f"U+{ord(m[0][0]):04X}"), text)
+    # Ordinary HTML collapses indentation and repeated spaces in the full text.
+    text = re.sub(r"(?m)^ +| {2,}| +(?=\r?$)", lambda m: "&nbsp;" * len(m[0]), text)
+    return re.sub(r"\r\n?|\n", "<br>", text.replace("\t", "&nbsp;" * 4))
+
+
+def highlighted(text, group, side):
+    pieces = []
+    tag = "del" if side == 1 else "ins"
+    if group[0][side]:
+        pieces.append("…")
+    for op in group:
+        value = text[op[side]:op[side + 1]]
+        if op[0] == "equal":
+            pieces.append(field("".join(value)))
+        elif value:
+            if len(value) > LONG:
+                omitted = len(value) - 2 * CONTEXT
+                value = value[:CONTEXT] + [f"…（省略{omitted}字）…"] + value[-CONTEXT:]
+            pieces.append(f"<{tag}><strong>{field(''.join(value), changed=True)}</strong></{tag}>")
+    if group[-1][side + 1] < len(text):
+        pieces.append("…")
+    return "".join(pieces)
+
+
+def paragraph(label, value):
+    return f"<p><strong>{label}</strong><br>{value}</p>"
+
+
+def entry_details(n, item):
+    old, new, source = item["previous"], item["translation"], item["original"]
+    fields = [("原文", source), ("旧译", old), ("新译", new)]
+    long = any(len(value or "") > LONG for _, value in fields)
+    parts = []
+    if item["risks"]:
+        parts.append("<p><strong>⚠️ 风险</strong> · " + "；".join(item["risks"]) + "</p>")
+    if source is None:
+        parts.append(f"<p>原文已移除 · 词条指纹 <code>{item['identity']}</code></p>")
+    elif not long:
+        parts.append(paragraph("原文", field(source)))
+
+    count = ""
+    if old and new:
+        # Treat CRLF as a unit so a change to LF remains visible on both sides.
+        left, right = (re.findall(r"\r\n|.", t, re.S) for t in (old, new))
+        length = max(len(left), len(right))
+        matcher = difflib.SequenceMatcher(None, left, right, autojunk=length > 8192)
+        groups = list(matcher.get_grouped_opcodes(CONTEXT if length > LONG else LONG))
+        edits = [op for group in groups for op in group if op[0] != "equal"]
+        count = f" · {len(edits)} 处"
+        if len(edits) == 1:
+            _, i, j, k, l = edits[0]
+            if max(j - i, l - k) <= 20:
+                removed = field("".join(left[i:j]), changed=True) or "∅"
+                added = field("".join(right[k:l]), changed=True) or "∅"
+                parts.append(f"<p>改动　<code>{removed}</code> → <code>{added}</code></p>")
+        for index, group in enumerate(groups, 1):
+            if len(groups) > 1:
+                parts.append(f"<p><strong>片段 {index} / {len(groups)}</strong></p>")
+            parts.append(paragraph("旧译", highlighted(left, group, 1)))
+            parts.append(paragraph("新译", highlighted(right, group, 3)))
+    else:
+        if not old and item["kind"] != "新增":
+            parts.append("<p>未找到与基线完全匹配的旧译，无法逐字比较。</p>")
+        for label, value in fields[1:]:
+            if value:
+                parts.append(paragraph(label, field(value[:LONG]) + ("…" if len(value) > LONG else "")))
+    if long:
+        full = "".join(paragraph(label, field(value)) for label, value in fields if value)
+        parts.append(f"<details><summary>展开完整原文及译文</summary>{full}</details>")
+    title = f"{n}. <code>{field(item['key'])}</code> · {CATEGORIES[item['category']]}{count}"
+    return f"<h4>{title}</h4>" + "".join(parts)
+
+
+def details(items):
     result = []
     for name, rows in itertools.groupby(items, key=lambda row: row["file"]):
         entries = list(rows)
-        result.append(f"<details><summary>{html.escape(name)} · {len(entries)} 条</summary>\n")
-        for n, item in enumerate(entries, 1):
-            lines = [f"{n}. {item['kind']} · {field(item['key'])}"]
-            if item["original"] is not None:
-                lines.append("原文　" + field(item["original"]))
-            else:
-                lines.append("原文已移除 · 词条指纹 " + item["identity"])
-            if item["kind"] != "新增":
-                lines.append("旧译　" + field(item["previous"]))
-            if item["translation"]:
-                lines.append("新译　" + field(item["translation"]))
-            result.append("<pre>" + "&#10;".join(lines) + "</pre>\n")
-        result.append("</details>\n")
-    return "\n".join(result)
+        body = "\n<hr>\n".join(entry_details(n, item) for n, item in enumerate(entries, 1))
+        result.append(f"<details><summary>{html.escape(name)} · {len(entries)} 条</summary>\n{body}\n</details>")
+    return "\n\n".join(result)
 
 
 MODES = {"dry-run": "Dry Run 演练", "review": "正式审核", "weekly": "每周检测"}
@@ -226,6 +338,15 @@ def preview():
     else:
         lines.append("译文无变化。")
     if review:
+        if items:
+            for item in items:
+                item["category"], item["risks"] = classify(item)
+            counts = Counter(item["category"] for item in items)
+            types = [f"{label} {counts[key]}" for key, label in CATEGORIES.items() if counts[key]]
+            types.append(f"⚠️ 风险 {sum(bool(i['risks']) for i in items)}（单独标记）")
+            lines.append(" · ".join(types))
+            lines.append("旧译删除线表示移除，新译下划线表示加入。"
+                         "改动中用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符、`∅` 标空缺。")
         lines.append("查看明细后，在本次运行的 **Review deployments** 中选择 "
                      "**paratranz-review** 并批准或拒绝。批准只记录确认，不会部署补丁。")
         report = dict(mode=mode, applicable=False, project=5731, export=number,
