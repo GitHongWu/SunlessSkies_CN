@@ -6,6 +6,8 @@ import html
 import itertools
 import json
 import os
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import subprocess
@@ -314,6 +316,30 @@ ENVIRONMENT = "paratranz-review"
 REVIEWER = 35793701
 
 
+def comment_request():
+    """Use the same GitHub user IDs for requesting and reviewing via comments."""
+    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+    issue, comment = event["issue"], event["comment"]
+    ids = json.loads(os.environ.get("MEMBERS") or "[]")
+    require(isinstance(ids, list) and all(type(uid) is int and uid > 0 for uid in ids),
+            "PARATRANZ_MEMBERS 必须是 GitHub 用户数字 ID 数组。")
+    members = {REVIEWER, *ids}
+    require(os.environ["GITHUB_EVENT_NAME"] == "issue_comment" and event["action"] == "created"
+            and event["repository"]["full_name"] == "GitHongWu/SunlessSkies_CN"
+            and "pull_request" not in issue and issue["state"] == "open"
+            and str(issue["number"]) == os.environ["REVIEW_ISSUE"]
+            and comment["user"]["type"] == "User" and comment["user"]["id"] in members
+            and comment["created_at"] == comment["updated_at"]
+            and comment["body"] in ("/dry-run", "/check-update")
+            and os.environ["REVIEW_MODE"] == ("dry-run" if comment["body"] == "/dry-run" else "review"),
+            "本次评论不是已授权的检测请求。")
+    return issue["number"], members
+
+
+def review_key():
+    return f"{int(os.environ['GITHUB_RUN_ID'])}-{int(os.environ['GITHUB_RUN_ATTEMPT'])}"
+
+
 def preview():
     mode = os.environ["REVIEW_MODE"]
     before = json.loads(INDEX.read_bytes())
@@ -347,8 +373,15 @@ def preview():
             lines.append(" · ".join(types))
             lines.append("旧译删除线表示移除，新译下划线表示加入。"
                          "改动中用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符、`∅` 标空缺。")
-        lines.append("查看明细后，在本次运行的 **Review deployments** 中选择 "
-                     "**paratranz-review** 并批准或拒绝。批准只记录确认，不会部署补丁。")
+        if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
+            issue, _ = comment_request()
+            url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}"
+            lines.append(f"查看明细后，任一白名单成员均可在报告发布后 30 分钟内到 [Issue #{issue}]({url}) "
+                         f"新发一条评论，内容为 `/approve {review_key()}` 或 `/reject {review_key()}`。"
+                         "以首条有效指令为准。批准只记录确认，不会部署补丁。")
+        else:
+            lines.append("查看明细后，在本次运行的 **Review deployments** 中选择 "
+                         "**paratranz-review** 并批准或拒绝。批准只记录确认，不会部署补丁。")
         report = dict(mode=mode, applicable=False, project=5731, export=number,
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
                       commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
@@ -372,6 +405,9 @@ def api(route):
 
 
 def preflight():
+    if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
+        comment_request()
+        return
     # Missing environments can be implicitly created without approval rules.
     env = api("/environments/" + ENVIRONMENT)
     rules = [r for r in env["protection_rules"] if r["type"] == "required_reviewers"]
@@ -381,7 +417,49 @@ def preflight():
     return env["id"]
 
 
+def first_decision(issue, reviewers, published):
+    # GitHub returns issue comments in ascending ID order. Never evaluate comment text.
+    commands = {f"/approve {review_key()}": True, f"/reject {review_key()}": False}
+    for page in itertools.count(1):
+        rows = api(f"/issues/{issue}/comments?since={published}&per_page=100&page={page}")
+        for row in rows:
+            if (row["user"]["type"] == "User" and row["user"]["id"] in reviewers
+                    and published < row["created_at"] == row["updated_at"]
+                    and row["body"] in commands):
+                return commands[row["body"]], row
+        if len(rows) < 100:
+            return None
+
+
+def comment_review():
+    issue, reviewers = comment_request()
+    artifact = api(f"/actions/artifacts/{int(os.environ['ARTIFACT_ID'])}")
+    require(not artifact["expired"] and artifact["name"] == "paratranz-review-" + review_key()
+            and artifact["workflow_run"]["id"] == int(os.environ["GITHUB_RUN_ID"])
+            and artifact["workflow_run"]["head_sha"] == os.environ["GITHUB_SHA"],
+            "审核附件与本次运行不匹配，请重新发起检测。")
+    published = artifact["created_at"]
+    deadline = datetime.fromisoformat(published.replace("Z", "+00:00")) + timedelta(minutes=30)
+    while True:
+        require(api(f"/issues/{issue}")["state"] == "open", "审核 Issue 已关闭。")
+        decision = first_decision(issue, reviewers, published)
+        if decision:
+            approved, row = decision
+            require(datetime.fromisoformat(row["created_at"].replace("Z", "+00:00")) <= deadline,
+                    "审批评论已超时。")
+            verdict = "已确认" if approved else "已拒绝"
+            url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}#issuecomment-{row['id']}"
+            summary(f"## {MODES[os.environ['REVIEW_MODE']]}{verdict} · 未应用补丁\n\n"
+                    f"审核人 [{row['user']['login']}]({url}) · 导出 {int(os.environ['EXPORT_ID'])}")
+            require(approved, "审核人已拒绝，流程终止。")
+            return
+        remaining = (deadline - datetime.now(timezone.utc)).total_seconds()
+        require(remaining > 0, "30 分钟内未收到有效审批，流程终止。")
+        time.sleep(min(30, remaining))
+
+
 def confirm():
+    require(os.getenv("GITHUB_EVENT_NAME") != "issue_comment", "评论请求请使用评论审批。")
     env_id = preflight()
     reviews = api(f"/actions/runs/{int(os.environ['GITHUB_RUN_ID'])}/approvals")
     approvals = [r for r in reviews if r["state"] == "approved" and r["user"]["id"] == REVIEWER
@@ -394,7 +472,8 @@ def confirm():
 
 if __name__ == "__main__":
     try:
-        {"preflight": preflight, "fetch": fetch, "compare": preview, "confirm": confirm}[sys.argv[1]]()
+        {"preflight": preflight, "fetch": fetch, "compare": preview, "confirm": confirm,
+         "comment-review": comment_review}[sys.argv[1]]()
     except Exception as exc:
         # Never print secret-bearing requests or signed URLs.
         sys.exit(f"操作未完成（{type(exc).__name__}），请检查网络、权限和输入格式。")

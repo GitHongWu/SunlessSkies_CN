@@ -1,8 +1,10 @@
 name: ParaTranz 5731
-run-name: ParaTranz · ${{ github.event_name == 'schedule' && '每周检测' || inputs.dry_run && 'Dry Run' || '译文审核' }}
+run-name: ParaTranz · ${{ github.event_name == 'schedule' && '每周检测' || (inputs.dry_run || github.event.comment.body == '/dry-run') && 'Dry Run' || '译文审核' }} · ${{ github.actor }}
 on:
   schedule:
     - cron: '17 0 * * 1'
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,17 +21,29 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  REVIEW_MODE: ${{ github.event_name == 'schedule' && 'weekly' || inputs.dry_run && 'dry-run' || 'review' }}
+  REVIEW_MODE: ${{ github.event_name == 'schedule' && 'weekly' || (inputs.dry_run || github.event.comment.body == '/dry-run') && 'dry-run' || 'review' }}
+  REVIEW_ISSUE: ${{ vars.PARATRANZ_REVIEW_ISSUE }}
+  # JSON array of GitHub user IDs. All members can request and review via comments.
+  MEMBERS: ${{ vars.PARATRANZ_MEMBERS || '[]' }}
 
 jobs:
   inspect:
     name: 比对译文并准备审核
-    if: github.ref == 'refs/heads/main' && github.repository == 'GitHongWu/SunlessSkies_CN'
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'GitHongWu/SunlessSkies_CN' &&
+      (github.event_name != 'issue_comment' || (
+        !github.event.issue.pull_request && github.event.issue.state == 'open' &&
+        github.event.issue.number == vars.PARATRANZ_REVIEW_ISSUE &&
+        (github.event.comment.body == '/dry-run' || github.event.comment.body == '/check-update') &&
+        (github.event.comment.user.id == github.event.repository.owner.id ||
+         contains(fromJSON(vars.PARATRANZ_MEMBERS || '[]'), github.event.comment.user.id))
+      ))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       review: ${{ steps.compare.outputs.review }}
       export_id: ${{ steps.compare.outputs.export_id }}
+      artifact_id: ${{ steps.report.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -38,7 +52,7 @@ jobs:
             .github/paratranz
             patch-steam/BepInEx/Translation/zh/Text
             patch-epic/BepInEx/Translation/zh/Text
-      - name: 核对审批环境
+      - name: 核对审批环境或评论白名单
         env:
           GH_TOKEN: ${{ github.token }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py preflight
@@ -50,6 +64,7 @@ jobs:
         id: compare
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py compare
       - name: 保存公开审核明细
+        id: report
         if: steps.compare.outputs.review == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -62,7 +77,7 @@ jobs:
 
   confirm:
     needs: inspect
-    if: needs.inspect.outputs.review == 'true'
+    if: github.event_name != 'issue_comment' && needs.inspect.outputs.review == 'true'
     name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '演练' || '只读审核' }}
     environment:
       name: paratranz-review
@@ -78,3 +93,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py confirm
+
+  comment_review:
+    needs: inspect
+    if: github.event_name == 'issue_comment' && needs.inspect.outputs.review == 'true'
+    name: 等待 Issue 白名单审批 · 导出 ${{ needs.inspect.outputs.export_id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/paratranz
+      - name: 等待 30 分钟，仅读取本轮报告发布后的新评论
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.inspect.outputs.artifact_id }}
+          EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py comment-review
