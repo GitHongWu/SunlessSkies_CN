@@ -33,7 +33,7 @@
 
 - BepInEx 6.0.0-be.788，Unity.IL2CPP win-x86；官方构建提交 5b766a3。
 - XUnity.AutoTranslator 5.6.2 IL2CPP、ResourceRedirector 2.1.0。
-- 使用 ParaTranz 2026-11-29 快照与旧译文补充，50,654 行，含十二个月的日期适配。
+- 译文优先采用通过格式检查的 ParaTranz 2026-12-15 快照，缺失部分由本地译文补充，含十二个月的日期适配。
 - 中文 TMP 字体 overTMP，UGUI 使用 Microsoft YaHei。
 - Steam 专用 TemplateLocalization 0.4.1，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
 

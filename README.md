@@ -16,8 +16,8 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 | 直接下载 | 适用游戏版本 | 运行环境 | 验证状态 |
 | --- | --- | --- | --- |
-| [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-Steam-CN-0.4.0.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
-| [下载 Epic 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-Epic-CN-0.4.0.zip) | 2.0.7.0 · [Epic 安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.1/SunlessSkies-Steam-CN-0.4.1.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| [下载 Epic 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.1/SunlessSkies-Epic-CN-0.4.1.zip) | 2.0.7.0 · [Epic 安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
 
 **可选下载** · [独立漏译诊断工具（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-MissingTranslations.zip) 供 Steam 和 Epic 两版共用。仅在需要记录疑似漏译时，按[诊断安装步骤](#漏译报告与反馈)单独安装。
 
