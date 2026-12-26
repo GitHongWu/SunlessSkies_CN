@@ -23,7 +23,6 @@ concurrency:
 env:
   REVIEW_MODE: ${{ github.event_name == 'schedule' && 'weekly' || (inputs.dry_run || github.event.comment.body == '/dry-run') && 'dry-run' || 'review' }}
   REVIEW_ISSUE: ${{ vars.PARATRANZ_REVIEW_ISSUE }}
-  # JSON array of GitHub user IDs. All members can request and review via comments.
   MEMBERS: ${{ vars.PARATRANZ_MEMBERS || '[]' }}
 
 jobs:
@@ -52,7 +51,7 @@ jobs:
             .github/paratranz
             patch-steam/BepInEx/Translation/zh/Text
             patch-epic/BepInEx/Translation/zh/Text
-      - name: 核对审批环境或评论白名单
+      - name: 核对审批配置
         env:
           GH_TOKEN: ${{ github.token }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py preflight
@@ -99,7 +98,7 @@ jobs:
   comment_review:
     needs: inspect
     if: github.event_name == 'issue_comment' && needs.inspect.outputs.review == 'true'
-    name: 等待 Issue 白名单审批 · 导出 ${{ needs.inspect.outputs.export_id }}
+    name: 等待 Issue 评论审批 · 导出 ${{ needs.inspect.outputs.export_id }}
     runs-on: ubuntu-24.04
     timeout-minutes: 33
     permissions:

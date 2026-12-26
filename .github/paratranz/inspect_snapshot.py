@@ -338,8 +338,8 @@ body { max-width: 980px; margin: 28px auto; padding: 0 20px; color: #1f2328;
        overflow-wrap: anywhere; }
 h1 { font-size: 24px; margin: 6px 0 12px; }
 h2 { font-size: 19px; margin: 18px 0 8px; }
-header h2 { color: #8a4600; }
-header th { background: #fff8e6; }
+.risks h2 { color: #8a4600; }
+.risks th { background: #fff8e6; }
 header { padding-bottom: 12px; border-bottom: 1px solid #d1d9e0; }
 header p { margin: 8px 0; }
 small { color: #59636e; }
@@ -369,24 +369,23 @@ ins { text-underline-offset: 3px; }
 <small><a href="https://github.com/GitHongWu/SunlessSkies_CN/actions/runs/{report['run']}">查看本次运行</a>
  · 对比 {html.escape(report['baseline'])} 快照 · 未应用补丁</small>
 <h1>{title}</h1>
-{priority}
 <p>{html.escape(stats)}</p>
 <p><small><del>删除线</del>表示移除，<ins>下划线</ins>表示新增。<br>
 <code>␠</code> 表示空格、<code>↵</code> 表示换行、<code>⇥</code> 表示 Tab。</small></p>
 <small><a href="https://paratranz.cn/projects/5731">ParaTranz 5731</a> · 译文由项目贡献者提供，按
 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 整理为差异清单。</small>
 </header>
+{f'<section class="risks">{priority}</section>' if priority else ''}
 {body}
 </body></html>"""
 
 
 def comment_request():
-    """Use the same GitHub user IDs for requesting and reviewing via comments."""
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     issue, comment = event["issue"], event["comment"]
     ids = json.loads(os.environ.get("MEMBERS") or "[]")
     require(isinstance(ids, list) and all(type(uid) is int and uid > 0 for uid in ids),
-            "PARATRANZ_MEMBERS 必须是 GitHub 用户数字 ID 数组。")
+            "Issue 评论审批配置有误，请检查 GitHub 用户 ID 数组格式。")
     members = {REVIEWER, *ids}
     require(os.environ["GITHUB_EVENT_NAME"] == "issue_comment" and event["action"] == "created"
             and event["repository"]["full_name"] == "GitHongWu/SunlessSkies_CN"
@@ -396,7 +395,7 @@ def comment_request():
             and comment["created_at"] == comment["updated_at"]
             and comment["body"] in ("/dry-run", "/check-update")
             and os.environ["REVIEW_MODE"] == ("dry-run" if comment["body"] == "/dry-run" else "review"),
-            "本次评论不是已授权的检测请求。")
+            "本次 Issue 评论未通过检测请求校验。")
     return issue["number"], members
 
 
@@ -445,7 +444,7 @@ def preview():
         if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
             issue, _ = comment_request()
             url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}"
-            lines.append(f"查看明细后，任一白名单成员均可在报告发布后 30 分钟内到 [Issue #{issue}]({url}) "
+            lines.append(f"查看明细后，请在报告发布后 30 分钟内到 [Issue #{issue}]({url}) "
                          f"新发一条评论，内容为 `/approve {review_key()}` 或 `/reject {review_key()}`。"
                          "以首条有效指令为准。批准只记录确认，不会部署补丁。")
         else:
@@ -455,23 +454,23 @@ def preview():
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
                       commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
         (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        lines.append("下载本次运行的 `paratranz-review` 附件，打开 `review.html` 查看带自定义排版的明细。")
         priority = ""
         body = details(regular)
         if flagged:
             heading = f"<h2>⚠️ 优先核对 · 风险条目 {len(flagged)} 条</h2>"
             priority = heading + "\n" + "\n".join(entry_details(n, item) for n, item in enumerate(flagged, 1))
-            lines.insert(1, priority)
+            lines.append(priority)
             if regular:
                 body = f"<h2>其他明细 · {len(regular)} 条</h2>\n\n" + body
         (TEMP / "review.html").write_text(html_report(report, stats, body, priority), encoding="utf-8")
-        lines.append("下载本次运行的 `paratranz-review` 附件，打开 `review.html` 查看带自定义排版的明细。")
         full = "\n\n".join(lines + [body])
         (TEMP / "review.md").write_text(full, encoding="utf-8")
         if len(full.encode()) < 950000:
             lines.append(body)
         else:
             if flagged and len("\n\n".join(lines).encode()) >= 950000:
-                lines[1] = heading + "\n<p>风险明细过长，请先打开附件 review.html 查看。</p>"
+                lines[-1] = heading + "\n<p>风险明细过长，请先打开附件 review.html 查看。</p>"
             lines.append("明细超过摘要长度上限，请先下载本次运行的 paratranz-review 附件查看完整清单。")
     summary("\n\n".join(lines))
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
