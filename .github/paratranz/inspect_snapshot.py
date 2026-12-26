@@ -177,8 +177,7 @@ def compare(before, after):
 
 
 # Keep the source change kind and the reviewer's classification separate.
-CATEGORIES = {"新增": "🟢 新增", "文字": "🔵 文字", "标点": "🟡 标点", "格式": "🟣 格式",
-              "移除": "🔴 移除", "清空": "🔴 清空", "待核对": "⚪ 待核对"}
+CATEGORIES = ("新增", "文字", "标点", "格式", "移除", "清空", "待核对")
 TOKEN = re.compile(
     r"\[(?:[A-Za-z_]\w*:[^\]\r\n]+|[A-Z][A-Z_0-9]*|gendertitle|genderdescription|"
     r"genderdescriptionsimple|he|his|him|Actor|CharacterName)\]|\$?\{\w+(?:,[+-]?\d+)?(?::[^{}]+)?\}|\$\d+")
@@ -292,7 +291,7 @@ def entry_details(n, item):
     if long:
         full = "".join(paragraph(label, field(value)) for label, value in fields if value)
         parts.append(f"<details><summary>展开完整原文及译文</summary>{full}</details>")
-    title = f"{n}. <code>{field(item['key'])}</code> · {CATEGORIES[item['category']]}{count}"
+    title = f"{n}. <code>{field(item['key'])}</code> · {item['category']}{count}"
     rows = "".join(f"<tr><td>{part}</td></tr>" for part in parts)
     return (f'<table><thead><tr><th scope="col">{title}</th></tr></thead>'
             f"<tbody>{rows}</tbody></table>")
@@ -310,6 +309,52 @@ def details(items):
 MODES = {"dry-run": "Dry Run 演练", "review": "正式审核", "weekly": "每周检测"}
 ENVIRONMENT = "paratranz-review"
 REVIEWER = 35793701
+
+
+def html_report(report, stats, body):
+    # Use the same escaped tables as the Actions summary. Only the standalone file needs CSS.
+    title = f"{MODES[report['mode']]} · 导出 {report['export']} · {len(report['items'])} 条"
+    styles = """
+body { max-width: 980px; margin: 28px auto; padding: 0 20px; color: #1f2328;
+       font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+       overflow-wrap: anywhere; }
+h1 { font-size: 24px; margin: 6px 0 12px; }
+header { padding-bottom: 12px; border-bottom: 1px solid #d1d9e0; }
+header p { margin: 8px 0; }
+small { color: #59636e; }
+a, td summary { color: #0969da; }
+summary { cursor: pointer; font-weight: 600; }
+body > details { margin: 16px 0; font-size: 17px; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 12px 0 22px; font-size: 16px; }
+th, td { border: 1px solid #d1d9e0; padding: 10px 16px; text-align: left; vertical-align: top;
+         white-space: normal; overflow-wrap: anywhere; }
+th { font-size: 15px; background: #f1f4f7; }
+code { font: 600 14px ui-monospace, Consolas, monospace; }
+tbody tr:nth-child(even) { background: #f6f8fa; }
+td p { margin: 0; }
+td summary, td p > strong:first-child { font-size: 14px; }
+td details p { margin-top: 12px; }
+ins { text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  body { margin: 16px auto; padding: 0 12px; }
+  h1 { font-size: 20px; } table { font-size: 15px; } th, td { padding: 9px 11px; }
+}
+"""
+    return f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParaTranz · {title}</title><style>{styles}</style></head>
+<body><header>
+<small><a href="https://github.com/GitHongWu/SunlessSkies_CN/actions/runs/{report['run']}">查看本次运行</a>
+ · 对比 {html.escape(report['baseline'])} 快照 · 未应用补丁</small>
+<h1>{title}</h1>
+<p>{html.escape(stats)}</p>
+<p><small>旧译删除线表示移除，新译下划线表示加入。␠ 空格　↵ 换行　⇥ 制表符</small></p>
+<small><a href="https://paratranz.cn/projects/5731">ParaTranz 5731</a> · InstantComet 与项目贡献者 ·
+按 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 整理为差异清单</small>
+</header>
+{body}
+</body></html>"""
 
 
 def comment_request():
@@ -364,11 +409,14 @@ def preview():
             for item in items:
                 item["category"], item["risks"] = classify(item)
             counts = Counter(item["category"] for item in items)
-            types = [f"{label} {counts[key]}" for key, label in CATEGORIES.items() if counts[key]]
+            types = [f"{key} {counts[key]}" for key in CATEGORIES if counts[key]]
             types.append(f"⚠️ 风险 {sum(bool(i['risks']) for i in items)}（单独标记）")
-            lines.append(" · ".join(types))
+            stats = " · ".join(types)
+            lines.append(stats)
             lines.append("旧译删除线表示移除，新译下划线表示加入。"
                          "高亮处用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符。")
+        else:
+            stats = lines[-1]  # No translation changes; reuse the status shown in the summary.
         if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
             issue, _ = comment_request()
             url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}"
@@ -383,6 +431,8 @@ def preview():
                       commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
         (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         body = details(items)
+        (TEMP / "review.html").write_text(html_report(report, stats, body), encoding="utf-8")
+        lines.append("下载本次运行的 `paratranz-review` 附件，打开 `review.html` 查看带自定义排版的明细。")
         full = "\n\n".join(lines + [body])
         (TEMP / "review.md").write_text(full, encoding="utf-8")
         if len(full.encode()) < 950000:

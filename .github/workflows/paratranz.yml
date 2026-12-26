@@ -72,6 +72,7 @@ jobs:
           path: |
             ${{ runner.temp }}/report.json
             ${{ runner.temp }}/review.md
+            ${{ runner.temp }}/review.html
           if-no-files-found: error
           retention-days: 30
 
