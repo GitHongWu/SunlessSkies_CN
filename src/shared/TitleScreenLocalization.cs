@@ -13,14 +13,18 @@ namespace SunlessSkiesCN.Shared
     {
         const string TitlePresenter = "Skyless.Assets.Code.Skyless.UI.Presenters.TitleScreen.TitleMenuPresenter";
         const string NoticeName = "Chinese localization notice";
-        const string NoticeText = "<size=18><b><color=#F5D9AA>汉化说明</color></b></size>\n" +
+        const string NoticeText = "<size=18><b><color=#F5D9AA>汉化说明</color></b></size>  v{0}\n" +
             "本补丁由玩家制作，仅供学习交流，\n请勿商用，并请于下载后 24 小时内\n删除补丁文件。\n" +
             "如遇错译、漏译或安装问题，欢迎加入\n《无光之空》QQ 交流群 <b><color=#F5D9AA>741633963</color></b> 反馈。";
         static Func<bool> active;
         static Action<string> log;
         static Sprite sovereign, classic;
+        static bool checkForUpdates;
+        static string patchVersion;
+        static TextMeshProUGUI noticeLabel;
 
-        public static void Install(Assembly game, Func<bool> translationActive, Action<string> logger)
+        public static void Install(Assembly game, Func<bool> translationActive, Action<string> logger,
+            BepInEx.Configuration.ConfigFile config, string version)
         {
             var presenter = game.GetType(TitlePresenter, true);
             var initialise = AccessTools.DeclaredMethod(presenter, "Initialise", Type.EmptyTypes);
@@ -29,8 +33,11 @@ namespace SunlessSkiesCN.Shared
 
             active = translationActive;
             log = logger;
+            patchVersion = version;
             var harmony = new Harmony("githongwu.sunlessskies.title-screen");
             harmony.Patch(initialise, postfix: new HarmonyMethod(typeof(TitleScreenLocalization), "AfterInitialise"));
+            checkForUpdates = config.Bind("General", "CheckForUpdates", true,
+                "Check GitHub for a newer Chinese patch once at startup. Restart after changing.").Value;
         }
 
         static void AfterInitialise()
@@ -38,6 +45,15 @@ namespace SunlessSkiesCN.Shared
             if (!active()) return;
             try { AddTranslationNotice(); }
             catch (Exception error) { log("Title localization notice unavailable: " + error.Message); }
+            if (checkForUpdates)
+            {
+                try
+                {
+                    PatchUpdateCheck.StartOnce();
+                    ShowUpdate();
+                }
+                catch (Exception error) { LogUpdate(error.Message); }
+            }
             try
             {
                 var renderer = FindLogoRenderer();
@@ -130,7 +146,8 @@ namespace SunlessSkiesCN.Shared
                     label.color = new Color(.93f, .88f, .83f);
                     label.raycastTarget = false;
                     label.margin = new Vector4(11, 9, 11, 9);
-                    label.text = NoticeText;
+                    label.text = string.Format(NoticeText, patchVersion);
+                    noticeLabel = label;
                 }
                 catch
                 {
@@ -138,6 +155,51 @@ namespace SunlessSkiesCN.Shared
                     throw;
                 }
                 return;
+            }
+        }
+
+        internal static void LogUpdate(string message)
+        {
+            log("Patch update check: " + message);
+        }
+
+        internal static void ShowUpdate()
+        {
+            var tag = PatchUpdateCheck.NewTag;
+            if (tag == null || noticeLabel == null || !active()) return;
+            var panel = noticeLabel.transform.parent.GetComponent<RectTransform>();
+            if (panel.Find("Update") != null) return;
+
+            var link = OpeningLogLocalization.NewLayer("Update", panel);
+            try
+            {
+                var label = link.AddComponent<TextMeshProUGUI>();
+                label.font = noticeLabel.font;
+                label.fontSize = 16;
+                label.alignment = TextAlignmentOptions.MidlineLeft;
+                label.color = new Color(1f, .79f, .42f);
+                label.text = "<b>发现新版本 " + tag.TrimStart('v', 'V') + "　前往下载</b>";
+                label.raycastTarget = true;
+                var rect = label.rectTransform;
+                rect.anchorMax = new Vector2(1, 0);
+                rect.offsetMin = new Vector2(11, 5);
+                rect.offsetMax = new Vector2(-11, 31);
+                var button = link.AddComponent<Button>();
+                button.targetGraphic = label;
+                var navigation = button.navigation;
+                navigation.mode = Navigation.Mode.None;
+                button.navigation = navigation;
+#if STEAM
+                button.onClick.AddListener((Action)(() => Application.OpenURL(PatchRelease.Page + tag)));
+#else
+                button.onClick.AddListener(() => Application.OpenURL(PatchRelease.Page + tag));
+#endif
+                panel.sizeDelta = new Vector2(0, 182);
+            }
+            catch
+            {
+                UnityEngine.Object.Destroy(link);
+                throw;
             }
         }
 

@@ -1,0 +1,80 @@
+{
+  "NEW/events.json": {
+    "306832$Teaser": {
+      "game": "The Inhabitor is one (or two) of the dead, and so forbidden to speak.\"",
+      "display": "The Inhabitor is one (or two) of the dead, and so forbidden to speak."
+    },
+    "281891$Teaser": {
+      "game": "The tour leader hands out thick cloaks.\"",
+      "display": "The tour leader hands out thick cloaks."
+    },
+    "287984$Teaser": {
+      "game": "She sits atop a stone idol where four paths cross, her legs crossed beneath her long brown coat.\"",
+      "display": "She sits atop a stone idol where four paths cross, her legs crossed beneath her long brown coat."
+    },
+    "300648$Teaser": {
+      "game": "Three figures, draped in scholar's robes, huddle around a campfire.\"",
+      "display": "Three figures, draped in scholar's robes, huddle around a campfire."
+    },
+    "306700$Teaser": {
+      "game": "The village sprawls, silent and abandoned and overrun with rapacious fungi.\"",
+      "display": "The village sprawls, silent and abandoned and overrun with rapacious fungi."
+    },
+    "307032$Teaser": {
+      "game": "The body on the slab is identical to the Clay Conductor, except in three details.\"",
+      "display": "The body on the slab is identical to the Clay Conductor, except in three details."
+    },
+    "275502$Teaser": {
+      "game": "The Amenable Host closes his hands around his returned locket.\"",
+      "display": "The Amenable Host closes his hands around his returned locket."
+    },
+    "279902$Teaser": {
+      "game": "The First Secretary stares out at Albion.\"",
+      "display": "The First Secretary stares out at Albion."
+    },
+    "281893$Teaser": {
+      "game": "The Overseer who takes your spent carriage clock draws you aside.\"",
+      "display": "The Overseer who takes your spent carriage clock draws you aside."
+    },
+    "287881$Teaser": {
+      "game": "[qvd:135465(chaplain_description)]\r\n\r\nAfter a few minutes, you are halted by some toppled scaffolding.\"",
+      "display": "[qvd:135465(chaplain_description)]\r\n\r\nAfter a few minutes, you are halted by some toppled scaffolding."
+    },
+    "288060$Teaser": {
+      "game": "[qvd:135465(chaplain_description_follow)]\r\n\r\nYou pass a squalling thing clinging to the wall.\"",
+      "display": "[qvd:135465(chaplain_description_follow)]\r\n\r\nYou pass a squalling thing clinging to the wall."
+    },
+    "303688$Teaser": {
+      "game": "A nervous face whispers to you from behind a bulkhead.\"",
+      "display": "A nervous face whispers to you from behind a bulkhead."
+    },
+    "303694$Teaser": {
+      "game": "A Short-Sighted Professor runs up to you at the docks.\"",
+      "display": "A Short-Sighted Professor runs up to you at the docks."
+    },
+    "legacy_0414fd46eed63c3a5d10": {
+      "game": "[qvd:139885(Find)]\r\n\r\nThe Guests are drawn to glimmers of sentiment in the broad, hard skies.",
+      "display": "[qvd:139885(Find)]\\r\\n\\r\\nThe Guests are drawn to glimmers of sentiment in the broad, hard skies."
+    },
+    "legacy_86e8d395d408261a46d6": {
+      "game": "[qvd:139393(Box)]\r\n\r\nIt is a casket of black basalt, longer than you are tall, unadorned, with a single small recess that contains a keyhole.",
+      "display": "[qvd:139393(Box)]\\r\\n\\r\\nIt is a casket of black basalt, longer than you are tall, unadorned, with a single small recess that contains a keyhole."
+    },
+    "legacy_eefab56b51da50bc444c": {
+      "game": "[qvd:138884(embassy_description)]\r\n\r\nWhen the Orator has finished his speeches for the day, he meets you in his office.",
+      "display": "[qvd:138884(embassy_description)]\\r\\n\\r\\nWhen the Orator has finished his speeches for the day, he meets you in his office."
+    },
+    "legacy_292842cc590dca83c73c": {
+      "game": "[qvd:135465(chaplain_description_follow)]\r\n\r\nYou become gradually aware of cold breath on the back of your neck.",
+      "display": "[qvd:135465(chaplain_description_follow)]\\r\\n\\r\\nYou become gradually aware of cold breath on the back of your neck."
+    },
+    "legacy_031855105d1d180b8a15": {
+      "game": "[qvd:137035(Description)]\r\n\r\nInside, beneath a desk covered with rusted levers, is a luggage trunk.",
+      "display": "[qvd:137035(Description)]\\r\\n\\r\\nInside, beneath a desk covered with rusted levers, is a luggage trunk."
+    },
+    "legacy_8a7118f9131b19a1972b": {
+      "display": "\"When we were grown up, we would go exploring together. We'd go on great quests. Do <i>mighty</i> things.\" The Navigator takes several breaths before continuing. \"We'd be heroes. People would write stories about us.\" \n\n\"I'm exploring the Skies and\" The Navigator turns his face away. \"He didn't even get to leave home.\" \n\nHe wipes his eyes on his sleeve and stands, resolute. \"I'm not going to break my promise. I will give him adventures worthy of King Gesar. \n\n\"Please, Captain. I want to go to Eagle's Empyrean. I'm breaking him out of his tomb. But I'll need your help. [qvd:135177(Navigator)\"]",
+      "game": "\"When we were grown up, we would go exploring together. We'd go on great quests. Do <i>mighty</i> things.\" The Navigator takes several breaths before continuing. \"We'd be heroes. People would write stories about us.\" \r\n\r\n\"I'm exploring the Skies and—\" The Navigator turns his face away. \"He didn't even get to leave home.\" \r\n\r\nHe wipes his eyes on his sleeve and stands, resolute. \"I'm not going to break my promise. I will give him adventures worthy of King Gesar. \r\n\r\n\"Please, Captain. I want to go to Eagle's Empyrean. I'm breaking him out of his tomb. But I'll need your help. [qvd:135177(Navigator)]"
+    }
+  }
+}

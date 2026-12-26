@@ -1,6 +1,8 @@
 # Steam IL2CPP 模板适配
 
-TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.4.0。
+TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.4.1。
+
+两版共用 `../shared/PatchUpdateCheck.cs` 中的版本号和更新检查逻辑。Steam 构建需引用本平台的 `UnityEngine.UnityWebRequestModule.dll`、`Il2CppSystem.dll` 和 .NET 6 的 `System.Text.Json.dll`。
 
 沿用 Epic 的模板词典、占位符校验和方向处理，入口改为 BepInEx.Unity.IL2CPP.BasePlugin.Load。使用 .NET 6 编译，引用 Steam 包中的 BepInEx.Core.dll、BepInEx.Unity.IL2CPP.dll、0Harmony.dll；不引用 Epic 的 Mono 插件。
 

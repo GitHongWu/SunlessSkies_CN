@@ -42,6 +42,8 @@ jobs:
     outputs:
       review: ${{ steps.compare.outputs.review }}
       export_id: ${{ steps.compare.outputs.export_id }}
+      export_sha: ${{ steps.snapshot.outputs.export_sha }}
+      export_date: ${{ steps.snapshot.outputs.export_date }}
       artifact_id: ${{ steps.report.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,11 +58,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py preflight
       - name: 下载导出包至临时目录
+        id: snapshot
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py fetch
       - name: 统计变化并生成审核明细
         id: compare
+        env:
+          EXPORT_DATE: ${{ steps.snapshot.outputs.export_date }}
+          EXPORT_SHA: ${{ steps.snapshot.outputs.export_sha }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py compare
       - name: 保存公开审核明细
         id: report
@@ -77,6 +83,8 @@ jobs:
 
   confirm:
     needs: inspect
+    outputs:
+      approval_date: ${{ steps.approval.outputs.approval_date }}
     if: github.event_name != 'issue_comment' && needs.inspect.outputs.review == 'true'
     name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'schedule' && '每周检测' || inputs.dry_run && 'Dry Run' || '译文审核' }}
     environment:
@@ -90,10 +98,48 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github/paratranz
       - name: 校验本次人工审批记录
+        id: approval
         env:
           GH_TOKEN: ${{ github.token }}
           EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py confirm
+
+  release:
+    name: 更新双平台补丁并正式发布
+    needs: [inspect, confirm]
+    if: >-
+      github.repository == 'GitHongWu/SunlessSkies_CN' && github.ref == 'refs/heads/main' &&
+      needs.inspect.outputs.review == 'true' && needs.confirm.result == 'success' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+    concurrency:
+      group: paratranz-release-main
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
+      EXPORT_SHA: ${{ needs.inspect.outputs.export_sha }}
+      EXPORT_DATE: ${{ needs.inspect.outputs.export_date }}
+      APPROVAL_DATE: ${{ needs.confirm.outputs.approval_date }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: 核对原审批的导出编号与 SHA-256
+        env:
+          PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
+        run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py fetch-approved
+      - name: 导入译文、更新版本并校验两份安装包
+        id: build
+        run: /usr/bin/python3 .github/paratranz/release.py build
+      - name: 正式发布、核对安装包并设为 Latest
+        if: steps.build.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 .github/paratranz/release.py publish
 
   comment_review:
     needs: inspect

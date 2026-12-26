@@ -13,6 +13,12 @@
 
 游戏目录可在 Steam → 管理 → 浏览本地文件中打开。安装后的 winhttp.dll、doorstop_config.ini、dotnet/、BepInEx/ 和 overTMP 均与游戏 EXE 同层。
 
+## 更新提醒
+
+主菜单「汉化说明」显示当前补丁版本。默认在每次启动游戏首次进入主菜单时，向 GitHub 查询一次本仓库的最新正式版。发现新版时，点击金色的「前往下载」即可在浏览器中打开发布页。补丁不会自动下载安装，也不会上传存档或诊断报告。
+
+请求超时设为 5 秒。检查失败不影响本地汉化，返回主菜单不会重试。要关闭检查，首次启动后退出游戏，将游戏目录 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg` 的 `[General]` 下的 `CheckForUpdates` 改为 `false`，重启游戏生效。
+
 ## 漏译报告与反馈
 
 漏译诊断作为可选插件单独安装。退出游戏，解压 `SunlessSkies-MissingTranslations.zip` 后双击 `diagnostics.cmd`，选择安装和 Steam 游戏目录。下次启动游戏时诊断自动开启。[安装及命令行用法](../diagnostics/README.md)
@@ -29,13 +35,13 @@
 - XUnity.AutoTranslator 5.6.2 IL2CPP、ResourceRedirector 2.1.0。
 - 使用 ParaTranz 2026-11-29 快照与旧译文补充，50,654 行，含十二个月的日期适配。
 - 中文 TMP 字体 overTMP，UGUI 使用 Microsoft YaHei。
-- Steam 专用 TemplateLocalization 0.4.0，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
+- Steam 专用 TemplateLocalization 0.4.1，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
 
 本版不使用 Epic 的 unstripped/、Mono 加载器和 Newtonsoft.Json 游戏运行库修复。XUnity 的 IL2CPP 版本不支持 TextGetterCompatibilityMode，因此配置为 False。
 
 ## 验证状态
 
-已通过实机游戏验证。
+原有汉化和 0.4.1 新增的更新提醒均已通过实机验证。游戏启动后可正常联网检查版本，发现新版时会在主菜单显示提示，点击「前往下载」可打开对应的 GitHub 发布页。
 
 ## 停用
 

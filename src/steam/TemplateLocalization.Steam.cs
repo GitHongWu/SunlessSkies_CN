@@ -107,7 +107,7 @@ namespace SunlessSkiesCNSteam
         }
     }
 
-    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", "0.4.0")]
+    [BepInPlugin("githongwu.sunlessskies.template-localization", "Sunless Skies Template Localization", SunlessSkiesCN.Shared.PatchRelease.Current)]
     [BepInDependency("gravydevsupreme.xunity.autotranslator")]
     public sealed class TemplateLocalization : BasePlugin
     {
@@ -170,7 +170,11 @@ namespace SunlessSkiesCNSteam
                     if (pair != null && pair.Length == 2) loaded.AddVariable(pair[0], pair[1]);
                 }
                 var game = AppDomain.CurrentDomain.GetAssemblies().First(a => a.GetName().Name == "Assembly-CSharp");
-                try { SunlessSkiesCN.Shared.TitleScreenLocalization.Install(game, Enabled, message => Log.LogInfo(message)); }
+                try
+                {
+                    SunlessSkiesCN.Shared.TitleScreenLocalization.Install(game, Enabled, message => Log.LogInfo(message),
+                        Config, MetadataHelper.GetMetadata(this).Version.ToString());
+                }
                 catch (Exception e) { Log.LogWarning("Title screen localization unavailable: " + e.Message); }
                 try { SunlessSkiesCN.Shared.OpeningLogLocalization.Install(game, Enabled, message => Log.LogWarning(message)); }
                 catch (Exception e) { Log.LogWarning("Opening log localization unavailable: " + e.Message); }

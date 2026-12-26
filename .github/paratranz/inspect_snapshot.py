@@ -38,17 +38,24 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def fetch():
+def fetch(approved=False):
     token = os.environ.get("PARATRANZ_TOKEN", "").strip()
     require(token, "缺少仓库密钥 PARATRANZ_TOKEN。")
     opener = urllib.request.build_opener(NoRedirect)
     headers = {"Authorization": "Bearer " + token}
     try:
-        with opener.open(urllib.request.Request(BASE + "/latest", headers=headers), timeout=30) as r:
-            meta = json.loads(r.read(65536))
-        require(meta is not None, "暂无导出包，无法比较。")
-        number = meta["id"]
-        require(meta["project"] == 5731 and type(number) is int and number > 0, "项目或导出 ID 异常。")
+        if approved:
+            number = int(os.environ["EXPORT_ID"])
+            require(number > 0, "缺少已审批的导出编号。")
+        else:
+            with opener.open(urllib.request.Request(BASE + "/latest", headers=headers), timeout=30) as r:
+                meta = json.loads(r.read(65536))
+            require(meta is not None, "暂无导出包，无法比较。")
+            number = meta["id"]
+            require(meta["project"] == 5731 and type(number) is int and number > 0, "项目或导出 ID 异常。")
+            created = datetime.fromisoformat(meta["createdAt"].replace("Z", "+00:00"))
+            require(created.tzinfo, "缺少导出时间的时区。")
+            date = created.astimezone(timezone(timedelta(hours=8))).date()
         request = urllib.request.Request(f"{BASE}/download?id={number}", headers=headers)
         try:
             response = opener.open(request, timeout=60)
@@ -66,6 +73,12 @@ def fetch():
         with response:
             raw = response.read(32 * 1024**2 + 1)
         require(len(raw) <= 32 * 1024**2, "压缩包过大。")
+        checksum = hashlib.sha256(raw).hexdigest()
+        if approved:
+            require(checksum == os.environ["EXPORT_SHA"], "导出内容与审核时不一致，请重新检测。")
+        else:
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                print(f"export_sha={checksum}\nexport_date={date}", file=output)
         (TEMP / "snapshot.zip").write_bytes(raw)
         (TEMP / "export-id").write_text(str(number), encoding="ascii")
     except urllib.error.HTTPError as exc:
@@ -106,7 +119,8 @@ def snapshot(source):
                 files[name][identity] = (key, original, target if target and target.strip() else "")
                 stages.append([name, identity, stage])
     require(stages, "缺少 utf8 词条。")
-    return {"files": files, "stages": digest(sorted(stages))}
+    return {"files": files, "stages": digest(sorted(stages)),
+            "reviewed": sum(row[2] in (5, 9) for row in stages)}
 
 
 def fingerprints(snapshot):
@@ -332,6 +346,8 @@ REVIEWER = 35793701
 def html_report(report, stats, body, priority):
     # Use the same escaped tables as the Actions summary. Only the standalone file needs CSS.
     title = f"{MODES[report['mode']]} · 导出 {report['export']} · {len(report['items'])} 条"
+    status = ("审批通过后会自动提交有效更新并正式发布，核对两个安装包后设为 Latest" if report["applicable"]
+              else "本次仅审核，不写入仓库")
     styles = """
 body { max-width: 980px; margin: 28px auto; padding: 0 20px; color: #1f2328;
        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
@@ -367,7 +383,7 @@ ins { text-underline-offset: 3px; }
 <title>ParaTranz · {title}</title><style>{styles}</style></head>
 <body><header>
 <small><a href="https://github.com/GitHongWu/SunlessSkies_CN/actions/runs/{report['run']}">查看本次运行</a>
- · 对比 {html.escape(report['baseline'])} 快照 · 未应用补丁</small>
+ · 对比 {html.escape(report['baseline'])} 快照 · {status}</small>
 <h1>{title}</h1>
 <p>{html.escape(stats)}</p>
 <p><small><del>删除线</del>表示移除，<ins>下划线</ins>表示新增。<br>
@@ -403,6 +419,11 @@ def review_key():
     return f"{int(os.environ['GITHUB_RUN_ID'])}-{int(os.environ['GITHUB_RUN_ATTEMPT'])}"
 
 
+def can_release():
+    event = os.getenv("GITHUB_EVENT_NAME")
+    return (event, os.environ["REVIEW_MODE"]) in {("schedule", "weekly"), ("workflow_dispatch", "review")}
+
+
 def preview():
     mode = os.environ["REVIEW_MODE"]
     before = json.loads(INDEX.read_bytes())
@@ -410,7 +431,8 @@ def preview():
     delta, items, structure_changed = compare(before, after)
     number = int((TEMP / "export-id").read_text())
     review = bool(items) or mode == "dry-run"
-    lines = [f"## {MODES[mode]} · 导出 {number} · 未应用补丁",
+    status = "待审批" if can_release() and items else "未应用补丁"
+    lines = [f"## {MODES[mode]} · 导出 {number} · {status}",
              f"对比 [ParaTranz 5731](https://paratranz.cn/projects/5731) {before['date']} 快照。"
              "统计源词条差异，未经双平台导入验证。",
              "译文由项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) "
@@ -448,9 +470,13 @@ def preview():
                          f"新发一条评论，内容为 `/approve {review_key()}` 或 `/reject {review_key()}`。"
                          "以首条有效指令为准。批准只记录确认，不会部署补丁。")
         else:
+            action = ("**批准即确认本次自动提交和正式发布。** 译文实际生效后将更新双平台补丁、版本和 CHANGELOG，"
+                      "推送至 main，创建标签并公开发布 Release。两份安装包上传并核对后设为 Latest。" if can_release()
+                      else "Dry Run 仅记录确认，不会修改仓库或创建 Release。")
             lines.append("查看明细后，在本次运行的 **Review deployments** 中选择 "
-                         "**paratranz-review** 并批准或拒绝。批准只记录确认，不会部署补丁。")
-        report = dict(mode=mode, applicable=False, project=5731, export=number,
+                         "**paratranz-review** 并批准或拒绝。" + action)
+        report = dict(mode=mode, applicable=can_release(), project=5731, export=number,
+                      snapshot_date=os.getenv("EXPORT_DATE"), sha256=os.getenv("EXPORT_SHA"),
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
                       commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
         (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -545,13 +571,18 @@ def confirm():
                  and any(e["id"] == env_id for e in r["environments"])]
     require(approvals, "未找到本次运行的指定审核人批准记录，不能跳过确认。")
     mode = MODES[os.environ["REVIEW_MODE"]]
-    summary(f"## {mode} · 已确认 · 未应用补丁\n\n审核人 {approvals[0]['user']['login']} · "
-            f"导出 {int(os.environ['EXPORT_ID'])}。未写入补丁、版本、更新日志或基线。")
+    result = "有效更新将自动构建并正式发布。" if can_release() else "Dry Run 未写入仓库或创建 Release。"
+    if can_release():
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print(f"approval_date={datetime.now(timezone(timedelta(hours=8))).date()}", file=out)
+    summary(f"## {mode} · 已确认\n\n审核人 {approvals[0]['user']['login']} · "
+            f"导出 {int(os.environ['EXPORT_ID'])}。{result}")
 
 
 if __name__ == "__main__":
     try:
-        {"preflight": preflight, "fetch": fetch, "compare": preview, "confirm": confirm,
+        {"preflight": preflight, "fetch": fetch, "fetch-approved": lambda: fetch(True),
+         "compare": preview, "confirm": confirm,
          "comment-review": comment_review}[sys.argv[1]]()
     except Exception as exc:
         # Never print secret-bearing requests or signed URLs.

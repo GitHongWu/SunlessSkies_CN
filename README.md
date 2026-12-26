@@ -14,8 +14,6 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 选择版本
 
-**汉化补丁 0.4.0** · [安装步骤](#安装) · [本版说明与 SHA-256 校验值](https://github.com/GitHongWu/SunlessSkies_CN/releases/tag/0.4.0) · [最新正式版](https://github.com/GitHongWu/SunlessSkies_CN/releases/latest)
-
 | 直接下载 | 适用游戏版本 | 运行环境 | 验证状态 |
 | --- | --- | --- | --- |
 | [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-Steam-CN-0.4.0.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
@@ -26,7 +24,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 > [!IMPORTANT]
 > **只安装与你的游戏平台对应的一个汉化包。** 两版的 DLL、配置和运行库不能混用。无需下载 GitHub 自动生成的 `Source code`（源码）。
 
-## 安装
+## 安装步骤
 
 ### 1. 下载并解压补丁
 
@@ -69,6 +67,12 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 从 Steam 或 Epic 正常启动游戏。首次启动可能弹出控制台窗口，请等待主菜单出现。Steam 版首次启动还要生成运行文件，可能需要联网下载 Unity 基础库。两版均使用本地译文，无需配置翻译服务或 API 密钥。
 
 在主菜单看到中文标题和「汉化说明」，说明补丁已加载。如果主菜单仍是英文，请先对照第 3 步检查文件位置，再确认游戏目录中 `doorstop_config.ini` 的 `[General]` 下为 `enabled = true`。如果仍未生效，请按下方的[反馈说明](#漏译报告与反馈)提供平台信息和 `BepInEx/LogOutput.log`（如有）。
+
+## 更新提醒（从 0.4.1 起）
+
+主菜单「汉化说明」显示当前补丁版本。每次启动游戏首次进入主菜单时，补丁默认在后台查询一次 GitHub 最新正式版。发现新版后，点击金色的「前往下载」即可在浏览器中打开对应的发布页。补丁不会自动下载安装，也不会上传存档或诊断报告。检查失败不影响本地汉化，返回主菜单不会重试。
+
+要关闭检查，首次启动后退出游戏，打开游戏目录中的 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg`，在 `[General]` 下设置 `CheckForUpdates = false`，重启游戏生效。
 
 ## 译文与审核进度
 
@@ -129,7 +133,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 - [ ] 适配 macOS
 - [ ] 合并Paratranz文件夹，移除现有补丁文件夹读取顺序逻辑
 - [ ] 自动化更新译文
-- [ ] 添加汉化补丁更新提醒（Steam / Epic）。每次启动游戏时仅在后台检查一次 GitHub 最新正式版。发现新版本时，在主菜单「汉化说明」中显示可点击的下载页链接。
+- [x] 添加汉化补丁更新提醒（Steam / Epic，0.4.1 起）
 
 ## 来源与许可
 
