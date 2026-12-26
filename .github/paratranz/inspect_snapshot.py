@@ -276,14 +276,8 @@ def entry_details(n, item):
         length = max(len(left), len(right))
         matcher = difflib.SequenceMatcher(None, left, right, autojunk=length > 8192)
         groups = list(matcher.get_grouped_opcodes(CONTEXT if length > LONG else LONG))
-        edits = [op for group in groups for op in group if op[0] != "equal"]
-        count = f" · {len(edits)} 处"
-        if len(edits) == 1:
-            _, i, j, k, l = edits[0]
-            if max(j - i, l - k) <= 20:
-                removed = field("".join(left[i:j]), changed=True) or "∅"
-                added = field("".join(right[k:l]), changed=True) or "∅"
-                parts.append(f"<p>改动　<code>{removed}</code> → <code>{added}</code></p>")
+        edits = sum(op[0] != "equal" for group in groups for op in group)
+        count = f" · {edits} 处"
         for index, group in enumerate(groups, 1):
             if len(groups) > 1:
                 parts.append(f"<p><strong>片段 {index} / {len(groups)}</strong></p>")
@@ -299,14 +293,16 @@ def entry_details(n, item):
         full = "".join(paragraph(label, field(value)) for label, value in fields if value)
         parts.append(f"<details><summary>展开完整原文及译文</summary>{full}</details>")
     title = f"{n}. <code>{field(item['key'])}</code> · {CATEGORIES[item['category']]}{count}"
-    return f"<h4>{title}</h4>" + "".join(parts)
+    rows = "".join(f"<tr><td>{part}</td></tr>" for part in parts)
+    return (f'<table><thead><tr><th scope="col">{title}</th></tr></thead>'
+            f"<tbody>{rows}</tbody></table>")
 
 
 def details(items):
     result = []
     for name, rows in itertools.groupby(items, key=lambda row: row["file"]):
         entries = list(rows)
-        body = "\n<hr>\n".join(entry_details(n, item) for n, item in enumerate(entries, 1))
+        body = "\n".join(entry_details(n, item) for n, item in enumerate(entries, 1))
         result.append(f"<details><summary>{html.escape(name)} · {len(entries)} 条</summary>\n{body}\n</details>")
     return "\n\n".join(result)
 
@@ -372,7 +368,7 @@ def preview():
             types.append(f"⚠️ 风险 {sum(bool(i['risks']) for i in items)}（单独标记）")
             lines.append(" · ".join(types))
             lines.append("旧译删除线表示移除，新译下划线表示加入。"
-                         "改动中用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符、`∅` 标空缺。")
+                         "高亮处用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符。")
         if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
             issue, _ = comment_request()
             url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}"
