@@ -82,6 +82,7 @@ jobs:
     name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'schedule' && '每周检测' || inputs.dry_run && 'Dry Run' || '译文审核' }}
     environment:
       name: paratranz-review
+      deployment: false
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
