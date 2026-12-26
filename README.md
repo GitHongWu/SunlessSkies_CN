@@ -14,21 +14,24 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 选择版本
 
-| 游戏版本 | 平台说明 | 运行环境 | 验证状态 |
+**汉化补丁 0.4.0** · [安装步骤](#安装) · [本版说明与 SHA-256 校验值](https://github.com/GitHongWu/SunlessSkies_CN/releases/tag/0.4.0) · [最新正式版](https://github.com/GitHongWu/SunlessSkies_CN/releases/latest)
+
+| 直接下载 | 适用游戏版本 | 运行环境 | 验证状态 |
 | --- | --- | --- | --- |
-| Epic 2.0.7.0 | [Epic 版安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
-| Steam 资源版本 2.0.6.454aad8，Build ID 20365930 | [Steam 版安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-Steam-CN-0.4.0.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| [下载 Epic 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-Epic-CN-0.4.0.zip) | 2.0.7.0 · [Epic 安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+
+**可选下载** · [独立漏译诊断工具（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-MissingTranslations.zip) 供 Steam 和 Epic 两版共用。仅在需要记录疑似漏译时，按[诊断安装步骤](#漏译报告与反馈)单独安装。
 
 > [!IMPORTANT]
-> **只安装对应版本，不要混用两个补丁目录中的 DLL、配置和运行库。**
+> **只安装与你的游戏平台对应的一个汉化包。** 两版的 DLL、配置和运行库不能混用。无需下载 GitHub 自动生成的 `Source code`（源码）。
 
 ## 安装
 
 ### 1. 下载并解压补丁
 
-1. 完全退出游戏，打开 [GitHub Releases 下载页](https://github.com/GitHongWu/SunlessSkies_CN/releases)，找到支持你所在平台的最新版本，展开该版本下方的 **Assets**（附件）。
-2. **只下载一个汉化补丁 ZIP 包**。Steam 版选文件名含 `Steam` 的包，Epic 版选文件名含 `Epic` 的包。请跳过 `Source code`（源码）和 `SunlessSkies-MissingTranslations.zip`（可选漏译诊断工具）。
-3. 右键点击下载的 ZIP 文件，选择「全部解压缩」。打开解压后能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP` 的文件夹，保留这个窗口，稍后从这里复制文件。
+1. 完全退出游戏，从[上表](#选择版本)下载 Steam 或 Epic 版汉化补丁。
+2. 右键点击下载的 ZIP 文件，选择「全部解压缩」。打开解压后能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP` 的文件夹，保留这个窗口，稍后从这里复制文件。
 
 ### 2. 打开游戏安装目录
 
@@ -43,7 +46,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 如果装过其他汉化或 BepInEx 插件，请先备份相关文件并确认兼容性。
 
-1. 回到第 1 步的补丁文件夹，确认能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP`。按 `Ctrl+A` 全选，再按 `Ctrl+C` 复制。
+1. 回到第 1 步打开的补丁文件夹，按 `Ctrl+A` 全选里面的所有文件和文件夹，再按 `Ctrl+C` 复制。请勿只复制 `BepInEx`，也不要复制最外层的解压文件夹。
 2. 切换到第 2 步打开的游戏安装目录，按 `Ctrl+V` 粘贴。更新本补丁的同平台旧版本时，选择合并文件夹并替换同名补丁文件。
 3. 检查 `winhttp.dll` 和 `Sunless Skies.exe` 是否**在同一层**。如果还要打开一层补丁文件夹才能看到 `winhttp.dll`，请把里面的全部内容复制到 `Sunless Skies.exe` 所在目录。
 
@@ -74,21 +77,32 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | 源项目统计 | 数量 | 比例 |
 | --- | ---: | ---: |
 | 总词条 | 43,839 | 100% |
-| 已翻译 | 43,838 | 99.998% |
+| 已翻译 | 43,839 | 100% |
 | 已审核 | 23,226 | 52.98% |
 | 尚未审核 | 20,613 | 47.02% |
 
-已翻译仅表示词条有译文，不代表游戏文本全部收录或译文全部审核；当前快照还有 1 条未译。统计不会实时更新；[译文来源说明](translation-source/README.md)中的逐文件统计为旧快照，最新进度请查看 ParaTranz 项目。
+已翻译仅表示词条有译文，不代表游戏文本全部收录或译文全部审核。
+
+本项目每周从 ParaTranz 拉取最新译文，将通过检查的译文加入补丁。上表统计以本页标注的快照为准，[译文来源说明](translation-source/README.md)中的逐文件统计来自旧快照。最新进度请查看 [ParaTranz 项目](https://paratranz.cn/projects/5731)。
 
 ## 漏译报告与反馈
 
-漏译诊断作为可选插件单独安装。先安装对应平台的汉化补丁，退出游戏，完整解压 `SunlessSkies-MissingTranslations.zip`，双击 `diagnostics.cmd` 并选择安装。下次启动游戏时诊断自动开启。安装工具也可以卸载诊断和打开报告目录。[安装及命令行用法](diagnostics/README.md)
+### 安装独立漏译诊断工具（可选）
+
+1. 先安装对应平台的汉化补丁，确认汉化生效后完全退出游戏。
+2. 从[下载区](#选择版本)下载独立漏译诊断工具，将 `SunlessSkies-MissingTranslations.zip` 完整解压到单独的文件夹。保留 `diagnostics.cmd`、`diagnostics.ps1` 和 `plugins` 的相对位置。
+3. 双击 `diagnostics.cmd`，输入 `1` 选择「安装漏译诊断」，按回车，再输入游戏目录对应的编号。若列表中没有你的游戏，输入 `M`，按提示填写 `Sunless Skies.exe` 所在文件夹的路径。
+4. 如果曾手动开启旧版补丁的内置诊断，请先按[诊断工具说明](diagnostics/README.md)关闭它。重新启动游戏后，独立诊断会自动开启。
+
+### 查看报告与反馈
+
+生成报告后，双击 `diagnostics.cmd`，输入 `3` 选择「打开报告目录」，再选择对应的游戏目录。
 
 开启后，插件会记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录的 `BepInEx/reports/MissingTranslations/` 下打开最新子目录中的 `missing-translations.md`，同目录的 `missing-translations.json` 提供详细信息。报告仅保存在本机。图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
 
 发现漏译时，请在 [GitHub 提交 Issue](https://github.com/GitHongWu/SunlessSkies_CN/issues/new)，注明 Steam 或 Epic、补丁版本和发生场景，并附截图及相关报告片段；插件异常时可附 `BepInEx/LogOutput.log`。报告可能包含玩家名称，请先检查再分享。
 
-如需停用诊断，退出游戏后在工具中选择卸载。汉化补丁和已有报告会保留。
+如需卸载诊断，退出游戏后双击 `diagnostics.cmd`，输入 `2` 选择「卸载漏译诊断」，再选择对应的游戏目录。汉化补丁、配置和已有报告会保留。
 
 ## 停用与卸载
 
