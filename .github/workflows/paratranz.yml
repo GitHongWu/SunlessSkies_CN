@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry Run（勾选演练，不勾选正式审核。两者均公开明细，暂不写入补丁）'
+        description: 'Dry Run'
         type: boolean
         default: true
         required: false
@@ -79,7 +79,7 @@ jobs:
   confirm:
     needs: inspect
     if: github.event_name != 'issue_comment' && needs.inspect.outputs.review == 'true'
-    name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '演练' || '只读审核' }}
+    name: 确认导出 ${{ needs.inspect.outputs.export_id }} · ${{ github.event_name == 'schedule' && '每周检测' || inputs.dry_run && 'Dry Run' || '译文审核' }}
     environment:
       name: paratranz-review
     runs-on: ubuntu-24.04

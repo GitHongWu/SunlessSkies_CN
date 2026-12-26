@@ -7,11 +7,11 @@
 ## 安装
 
 1. 完全退出游戏。
-2. 下载并解压本仓库，打开 **`patch-epic/`**。
-3. 将 **`patch-epic/` 内的全部内容**复制到 **`Sunless Skies.exe` 所在目录**，合并文件夹。
+2. 如果尚未下载补丁，打开 [GitHub Releases](https://github.com/GitHongWu/SunlessSkies_CN/releases)，在支持 Epic 的最新版本下展开 **Assets**，下载文件名含 `Epic` 的汉化补丁 ZIP 包并完整解压。
+3. 打开能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP` 的文件夹，将**里面的全部内容**复制到 **`Sunless Skies.exe` 所在目录**，合并文件夹。
 4. 启动游戏。
 
-不要只复制 `BepInEx/`，也不要把 `patch-epic` 文件夹本身套在游戏目录里。安装后应为：
+不要只复制 `BepInEx/`，也不要把解压后的外层文件夹整个放进游戏目录。安装后应为：
 
 ```text
 游戏目录/
@@ -31,9 +31,9 @@
         └── …                 # 完整保留本包内的其余运行库
 ```
 
-`patch-epic/` 已包含全部补丁运行文件，包括修复版 `Newtonsoft.Json.dll`，安装不依赖译文来源资料或任何额外脚本。 不需要配置 API 密钥或在线翻译服务。传统 UGUI 文本使用系统的 Microsoft YaHei 字体。
+Epic 汉化补丁包已包含全部补丁运行文件，包括修复版 `Newtonsoft.Json.dll`，安装不依赖译文来源资料或任何额外脚本。 不需要配置 API 密钥或在线翻译服务。传统 UGUI 文本使用系统的 Microsoft YaHei 字体。
 
-已有其他 BepInEx 或汉化补丁时，先备份并检查兼容性。升级本补丁时覆盖 `patch-epic/` 内全部内容；不要覆盖游戏的 `Sunless Skies_Data/Managed/`。
+已有其他 BepInEx 或汉化补丁时，先备份并检查兼容性。升级时用新版 Epic 补丁包中的文件覆盖同名补丁文件，不要覆盖游戏的 `Sunless Skies_Data/Managed/`。
 
 ## 漏译报告与反馈
 
@@ -61,11 +61,15 @@
 
 补丁包含 `SunlessSkies.TemplateLocalization.dll` 0.4.0，在游戏显示层展开占位符之前，用现有 ui.txt 中的完整原文模板查找译文。统一 CRLF/LF 换行差异；角色名、数值、地点 ID 等占位符必须在译文中完整保留，包括重复次数，否则跳过该模板。该入口没有词条 ID，仍按原文匹配，不修改游戏数据、事件条件或存档。
 
-该插件在游戏计算方向与距离后转换显示结果，未知名称保留原文。0.2.2 让翻译挂钩在游戏进程内持续生效。2026-09-17，用户确认交易事件正文和动态方向已显示中文；其他动态文本仍需各自验证。该事件的连接词使用最新 ParaTranz 译文，不再保留本地 `，而` 覆盖。
+该插件在游戏计算方向与距离后转换显示结果，未知名称保留原文。0.2.2 让翻译挂钩在游戏进程内持续生效。2026-09-17，用户确认交易事件正文和动态方向已显示中文。该事件的连接词使用最新 ParaTranz 译文，不再保留本地 `，而` 覆盖。
 
 升级时如存在旧的 `BepInEx/Translation/zh/Text/runtime-compatibility.txt`，请删除；通用插件已取代它。插件启动成功会在 BepInEx 日志写入 `Template localization ready`；遇到接口不兼容则停用自身并记录错误。可在插件生成的配置文件 `BepInEx/config/githongwu.sunlessskies.template-localization.cfg` 中设置 `Enabled = false`，重启后停用此功能。Alt+T 切回原文后新生成的模板不再提前翻译，但已经生成的文本需要重新打开界面或重启才能恢复。
 
 日期提示包含十二个月的拆分规则，目标格式为「1905年3月19日」，正文缺少译文时保留英文。实际显示仍受文本是否命中规则影响。
+
+## 验证状态
+
+已通过实机游戏验证。
 
 ## 停用
 

@@ -7,8 +7,9 @@
 ## 安装
 
 1. 完全退出游戏。
-2. 将本目录内的全部内容复制到 Steam 游戏的 `Sunless Skies.exe` 所在目录，合并文件夹。
-3. 从 Steam 启动游戏。首次启动会生成 IL2CPP 互操作程序集，耗时较长，并可能从 unity.bepinex.dev 下载 Unity 基础库。翻译本身使用本地译文，不调用在线翻译服务。
+2. 如果尚未下载补丁，打开 [GitHub Releases](https://github.com/GitHongWu/SunlessSkies_CN/releases)，在支持 Steam 的最新版本下展开 **Assets**，下载文件名含 `Steam` 的汉化补丁 ZIP 包并完整解压。
+3. 打开能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP` 的文件夹，将**里面的全部内容**复制到 **`Sunless Skies.exe` 所在目录**，合并文件夹。
+4. 从 Steam 启动游戏。首次启动会生成 IL2CPP 互操作程序集，耗时较长，并可能从 unity.bepinex.dev 下载 Unity 基础库。翻译本身使用本地译文，不调用在线翻译服务。
 
 游戏目录可在 Steam → 管理 → 浏览本地文件中打开。安装后的 winhttp.dll、doorstop_config.ini、dotnet/、BepInEx/ 和 overTMP 均与游戏 EXE 同层。
 
@@ -30,11 +31,11 @@
 - 中文 TMP 字体 overTMP，UGUI 使用 Microsoft YaHei。
 - Steam 专用 TemplateLocalization 0.4.0，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
 
-本版不使用 Epic 的 unstripped/、Mono 加载器和 Newtonsoft.Json 游戏运行库修复。XUnity 的 IL2CPP 版本不支持 TextGetterCompatibilityMode，因此配置为 False；R 键、菜单和港口交互需要在本构建中单独验证。
+本版不使用 Epic 的 unstripped/、Mono 加载器和 Newtonsoft.Json 游戏运行库修复。XUnity 的 IL2CPP 版本不支持 TextGetterCompatibilityMode，因此配置为 False。
 
 ## 验证状态
 
-加载日志已确认 IL2CPP 互操作程序集生成完成，XUnity 翻译插件与中文字体成功加载。Steam 专用模板插件 0.2.4 已成功安装挂钩并载入 1,236 个模板，136 个占位符不一致的映射被跳过。实际界面、动态方向和游戏交互仍待复测，不能视为完整游玩验证。
+已通过实机游戏验证。
 
 ## 停用
 

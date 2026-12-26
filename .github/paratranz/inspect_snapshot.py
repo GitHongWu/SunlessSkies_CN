@@ -256,13 +256,30 @@ def paragraph(label, value):
     return f"<p><strong>{label}</strong><br>{value}</p>"
 
 
+def risk_summary(item):
+    source, target = item["original"], item["translation"]
+    lines = ["<strong>⚠️ " + "；".join(item["risks"]) + "</strong>"]
+    original, translated = tokens(source), tokens(target)
+    if original != translated:
+        for label, diff in (("仅原文", original - translated), ("仅新译", translated - original)):
+            if diff:
+                values = [f"<code>{field(token)}</code>" + (f" × {n}" if n > 1 else "")
+                          for token, n in diff.items()]
+                lines.append(label + "　" + "、".join(values))
+    for a, b in itertools.zip_longest(TAG.findall(source), TAG.findall(target)):
+        if a != b:
+            lines.append(f"首处标签差异　原文 <code>{field(a or '无')}</code>　新译 <code>{field(b or '无')}</code>")
+            break
+    return "<p>" + "<br>".join(lines) + "</p>"
+
+
 def entry_details(n, item):
     old, new, source = item["previous"], item["translation"], item["original"]
     fields = [("原文", source), ("旧译", old), ("新译", new)]
     long = any(len(value or "") > LONG for _, value in fields)
     parts = []
     if item["risks"]:
-        parts.append("<p><strong>⚠️ 风险</strong> · " + "；".join(item["risks"]) + "</p>")
+        parts.append(risk_summary(item))
     if source is None:
         parts.append(f"<p>原文已移除 · 词条指纹 <code>{item['identity']}</code></p>")
     elif not long:
@@ -291,7 +308,8 @@ def entry_details(n, item):
     if long:
         full = "".join(paragraph(label, field(value)) for label, value in fields if value)
         parts.append(f"<details><summary>展开完整原文及译文</summary>{full}</details>")
-    title = f"{n}. <code>{field(item['key'])}</code> · {item['category']}{count}"
+    path = f"<code>{field(item['file'])}</code> · " if item["risks"] else ""
+    title = f"{n}. {path}<code>{field(item['key'])}</code> · {item['category']}{count}"
     rows = "".join(f"<tr><td>{part}</td></tr>" for part in parts)
     return (f'<table><thead><tr><th scope="col">{title}</th></tr></thead>'
             f"<tbody>{rows}</tbody></table>")
@@ -306,12 +324,12 @@ def details(items):
     return "\n\n".join(result)
 
 
-MODES = {"dry-run": "Dry Run 演练", "review": "正式审核", "weekly": "每周检测"}
+MODES = {"dry-run": "Dry Run", "review": "译文审核", "weekly": "每周检测"}
 ENVIRONMENT = "paratranz-review"
 REVIEWER = 35793701
 
 
-def html_report(report, stats, body):
+def html_report(report, stats, body, priority):
     # Use the same escaped tables as the Actions summary. Only the standalone file needs CSS.
     title = f"{MODES[report['mode']]} · 导出 {report['export']} · {len(report['items'])} 条"
     styles = """
@@ -319,6 +337,9 @@ body { max-width: 980px; margin: 28px auto; padding: 0 20px; color: #1f2328;
        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
        overflow-wrap: anywhere; }
 h1 { font-size: 24px; margin: 6px 0 12px; }
+h2 { font-size: 19px; margin: 18px 0 8px; }
+header h2 { color: #8a4600; }
+header th { background: #fff8e6; }
 header { padding-bottom: 12px; border-bottom: 1px solid #d1d9e0; }
 header p { margin: 8px 0; }
 small { color: #59636e; }
@@ -348,10 +369,12 @@ ins { text-underline-offset: 3px; }
 <small><a href="https://github.com/GitHongWu/SunlessSkies_CN/actions/runs/{report['run']}">查看本次运行</a>
  · 对比 {html.escape(report['baseline'])} 快照 · 未应用补丁</small>
 <h1>{title}</h1>
+{priority}
 <p>{html.escape(stats)}</p>
-<p><small>旧译删除线表示移除，新译下划线表示加入。␠ 空格　↵ 换行　⇥ 制表符</small></p>
-<small><a href="https://paratranz.cn/projects/5731">ParaTranz 5731</a> · InstantComet 与项目贡献者 ·
-按 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 整理为差异清单</small>
+<p><small><del>删除线</del>表示移除，<ins>下划线</ins>表示新增。<br>
+<code>␠</code> 表示空格、<code>↵</code> 表示换行、<code>⇥</code> 表示 Tab。</small></p>
+<small><a href="https://paratranz.cn/projects/5731">ParaTranz 5731</a> · 译文由项目贡献者提供，按
+<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 整理为差异清单。</small>
 </header>
 {body}
 </body></html>"""
@@ -391,7 +414,7 @@ def preview():
     lines = [f"## {MODES[mode]} · 导出 {number} · 未应用补丁",
              f"对比 [ParaTranz 5731](https://paratranz.cn/projects/5731) {before['date']} 快照。"
              "统计源词条差异，未经双平台导入验证。",
-             "译文由 InstantComet 与项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) "
+             "译文由项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) "
              "整理为差异清单。"]
     if delta:
         table = ["| 源文件 | 新增或改译 | 移除或清空 |", "|---|---:|---:|"]
@@ -405,16 +428,18 @@ def preview():
     else:
         lines.append("译文无变化。")
     if review:
+        flagged, regular = [], []
         if items:
             for item in items:
                 item["category"], item["risks"] = classify(item)
+                (flagged if item["risks"] else regular).append(item)
             counts = Counter(item["category"] for item in items)
             types = [f"{key} {counts[key]}" for key in CATEGORIES if counts[key]]
-            types.append(f"⚠️ 风险 {sum(bool(i['risks']) for i in items)}（单独标记）")
+            types.append(f"风险 {len(flagged)}（已计入各类及文件合计）")
             stats = " · ".join(types)
             lines.append(stats)
-            lines.append("旧译删除线表示移除，新译下划线表示加入。"
-                         "高亮处用 `␠` 标空格、`↵` 标换行、`⇥` 标制表符。")
+            lines.append("<del>删除线</del>表示移除，<ins>下划线</ins>表示新增。<br>"
+                         "`␠` 表示空格、`↵` 表示换行、`⇥` 表示 Tab。")
         else:
             stats = lines[-1]  # No translation changes; reuse the status shown in the summary.
         if os.getenv("GITHUB_EVENT_NAME") == "issue_comment":
@@ -430,14 +455,23 @@ def preview():
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
                       commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
         (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        body = details(items)
-        (TEMP / "review.html").write_text(html_report(report, stats, body), encoding="utf-8")
+        priority = ""
+        body = details(regular)
+        if flagged:
+            heading = f"<h2>⚠️ 优先核对 · 风险条目 {len(flagged)} 条</h2>"
+            priority = heading + "\n" + "\n".join(entry_details(n, item) for n, item in enumerate(flagged, 1))
+            lines.insert(1, priority)
+            if regular:
+                body = f"<h2>其他明细 · {len(regular)} 条</h2>\n\n" + body
+        (TEMP / "review.html").write_text(html_report(report, stats, body, priority), encoding="utf-8")
         lines.append("下载本次运行的 `paratranz-review` 附件，打开 `review.html` 查看带自定义排版的明细。")
         full = "\n\n".join(lines + [body])
         (TEMP / "review.md").write_text(full, encoding="utf-8")
         if len(full.encode()) < 950000:
             lines.append(body)
         else:
+            if flagged and len("\n\n".join(lines).encode()) >= 950000:
+                lines[1] = heading + "\n<p>风险明细过长，请先打开附件 review.html 查看。</p>"
             lines.append("明细超过摘要长度上限，请先下载本次运行的 paratranz-review 附件查看完整清单。")
     summary("\n\n".join(lines))
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
@@ -495,7 +529,7 @@ def comment_review():
                     "审批评论已超时。")
             verdict = "已确认" if approved else "已拒绝"
             url = f"https://github.com/GitHongWu/SunlessSkies_CN/issues/{issue}#issuecomment-{row['id']}"
-            summary(f"## {MODES[os.environ['REVIEW_MODE']]}{verdict} · 未应用补丁\n\n"
+            summary(f"## {MODES[os.environ['REVIEW_MODE']]} · {verdict} · 未应用补丁\n\n"
                     f"审核人 [{row['user']['login']}]({url}) · 导出 {int(os.environ['EXPORT_ID'])}")
             require(approved, "审核人已拒绝，流程终止。")
             return
@@ -512,7 +546,7 @@ def confirm():
                  and any(e["id"] == env_id for e in r["environments"])]
     require(approvals, "未找到本次运行的指定审核人批准记录，不能跳过确认。")
     mode = MODES[os.environ["REVIEW_MODE"]]
-    summary(f"## {mode}已确认 · 未应用补丁\n\n审核人 {approvals[0]['user']['login']} · "
+    summary(f"## {mode} · 已确认 · 未应用补丁\n\n审核人 {approvals[0]['user']['login']} · "
             f"导出 {int(os.environ['EXPORT_ID'])}。未写入补丁、版本、更新日志或基线。")
 
 

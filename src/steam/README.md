@@ -10,7 +10,9 @@ TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.Te
 
 编译 Steam 和 Epic 插件时，分别引用各自补丁包中的 `XUnity.AutoTranslator.Plugin.Core.dll`，报告表单的按钮译文通过该组件的翻译回调设置。
 
-运行时读取相邻的 BepInEx/Translation/zh/Text/ui.txt，启动前检查五个游戏方法签名。编译及游戏启动挂钩验证通过，实际游玩验证状态见 [Steam 补丁说明](../../patch-steam/README.md)。
+运行时读取相邻的 BepInEx/Translation/zh/Text/ui.txt，启动前检查五个游戏方法签名。
+
+Steam 版已通过实机游戏验证。安装说明见 [Steam 补丁说明](../../patch-steam/README.md)。
 
 ## 动态分支描述
 

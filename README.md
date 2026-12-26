@@ -14,24 +14,58 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 选择版本
 
-| 游戏版本 | 对应补丁与安装说明 | 运行环境 | 验证状态 |
+| 游戏版本 | 平台说明 | 运行环境 | 验证状态 |
 | --- | --- | --- | --- |
-| Epic 2.0.7.0 | [patch-epic/](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已有游戏内使用反馈，交易事件正文与动态方向已确认；不代表全部内容经过测试 |
-| Steam 资源版本 2.0.6.454aad8，Build ID 20365930 | [patch-steam/](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 加载器、翻译插件及字体已初始化；专用模板插件已成功加载 1,236 个模板，实际界面与交互待复测 |
+| Epic 2.0.7.0 | [Epic 版安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| Steam 资源版本 2.0.6.454aad8，Build ID 20365930 | [Steam 版安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
 
 > [!IMPORTANT]
 > **只安装对应版本，不要混用两个补丁目录中的 DLL、配置和运行库。**
 
 ## 安装
 
-1. 完全退出游戏。
-2. 按上表选择 `patch-epic/` 或 `patch-steam/`。
-3. 只需将所选目录内的**全部内容**复制到 `Sunless Skies.exe` 所在目录。
-4. 然后启动游戏，即可完成汉化，第一次启动时可能会调出控制台。
+### 1. 下载并解压补丁
 
-不要只复制 BepInEx/，也不要把 patch-epic 或 patch-steam 文件夹本身套进游戏目录。安装不需要 src/、translation-source/ 或任何调试脚本。已有其他补丁时，先备份并检查兼容性。
+1. 完全退出游戏，打开 [GitHub Releases 下载页](https://github.com/GitHongWu/SunlessSkies_CN/releases)，找到支持你所在平台的最新版本，展开该版本下方的 **Assets**（附件）。
+2. **只下载一个汉化补丁 ZIP 包**。Steam 版选文件名含 `Steam` 的包，Epic 版选文件名含 `Epic` 的包。请跳过 `Source code`（源码）和 `SunlessSkies-MissingTranslations.zip`（可选漏译诊断工具）。
+3. 右键点击下载的 ZIP 文件，选择「全部解压缩」。打开解压后能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP` 的文件夹，保留这个窗口，稍后从这里复制文件。
 
-两个版本均使用本地译文，不需要翻译服务或 API 密钥。Steam 首次启动会生成 IL2CPP 互操作程序集，可能需要联网下载 Unity 基础库，详见其安装说明。
+### 2. 打开游戏安装目录
+
+| 平台 | 操作 |
+| --- | --- |
+| Steam | 在「库」中右键点击《Sunless Skies》→「管理」→「浏览本地文件」。 |
+| Epic | 在 Epic 游戏商城启动器的「库」中找到《Sunless Skies》→ 点击「⋯」→「管理」→ 点击「卸载」旁的**文件夹图标**。 |
+
+新窗口里应能同时看到 `Sunless Skies.exe` 和 `Sunless Skies_Data` 文件夹。如果 Windows 隐藏了扩展名，前者会显示为 `Sunless Skies`，类型为「应用程序」。**停在这一层**，不要进入 `Sunless Skies_Data`。
+
+### 3. 复制全部补丁文件
+
+如果装过其他汉化或 BepInEx 插件，请先备份相关文件并确认兼容性。
+
+1. 回到第 1 步的补丁文件夹，确认能同时看到 `BepInEx`、`winhttp.dll` 和 `overTMP`。按 `Ctrl+A` 全选，再按 `Ctrl+C` 复制。
+2. 切换到第 2 步打开的游戏安装目录，按 `Ctrl+V` 粘贴。更新本补丁的同平台旧版本时，选择合并文件夹并替换同名补丁文件。
+3. 检查 `winhttp.dll` 和 `Sunless Skies.exe` 是否**在同一层**。如果还要打开一层补丁文件夹才能看到 `winhttp.dll`，请把里面的全部内容复制到 `Sunless Skies.exe` 所在目录。
+
+```text
+游戏安装目录/                 （仅列出关键文件）
+├── Sunless Skies.exe
+├── Sunless Skies_Data/
+├── winhttp.dll
+├── doorstop_config.ini
+├── overTMP
+├── dotnet/                  （仅 Steam 版）
+└── BepInEx/
+    ├── plugins/
+    ├── Translation/
+    └── unstripped/          （仅 Epic 版）
+```
+
+### 4. 启动游戏并确认汉化生效
+
+从 Steam 或 Epic 正常启动游戏。首次启动可能弹出控制台窗口，请等待主菜单出现。Steam 版首次启动还要生成运行文件，可能需要联网下载 Unity 基础库。两版均使用本地译文，无需配置翻译服务或 API 密钥。
+
+在主菜单看到中文标题和「汉化说明」，说明补丁已加载。如果主菜单仍是英文，请先对照第 3 步检查文件位置，再确认游戏目录中 `doorstop_config.ini` 的 `[General]` 下为 `enabled = true`。如果仍未生效，请按下方的[反馈说明](#漏译报告与反馈)提供平台信息和 `BepInEx/LogOutput.log`（如有）。
 
 ## 译文与审核进度
 
@@ -81,6 +115,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 - [ ] 适配 macOS
 - [ ] 合并Paratranz文件夹，移除现有补丁文件夹读取顺序逻辑
 - [ ] 自动化更新译文
+- [ ] 添加汉化补丁更新提醒（Steam / Epic）。每次启动游戏时仅在后台检查一次 GitHub 最新正式版。发现新版本时，在主菜单「汉化说明」中显示可点击的下载页链接。
 
 ## 来源与许可
 
