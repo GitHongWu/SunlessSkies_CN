@@ -14,7 +14,7 @@ namespace SunlessSkiesCN.Shared
 {
     internal static class PatchRelease
     {
-        internal const string Current = "0.4.1";
+        internal const string Current = "0.4.4";
         const string Repository = "GitHongWu/SunlessSkies_CN";
         internal const string Endpoint = "https://api.github.com/repos/" + Repository + "/releases/latest";
         internal const string Page = "https://github.com/" + Repository + "/releases/tag/";

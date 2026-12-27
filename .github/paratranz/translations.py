@@ -55,6 +55,25 @@ def format_tree(source, target):
     return target
 
 
+def quality_keys(key, original, translated):
+    """Repair two known misplaced keys without replacing future ParaTranz corrections."""
+    if not isinstance(original, dict) or not isinstance(translated, dict):
+        return translated
+    if (key == "138889$VariableDescriptionText" and original.keys() == {"HowAreYou"}
+            and isinstance(original["HowAreYou"], dict)
+            and translated.keys() == {"你好吗"} and isinstance(translated["你好吗"], dict)
+            and translated["你好吗"].keys() == original["HowAreYou"].keys()):
+        return {"HowAreYou": translated["你好吗"]}
+    if (key == "132302$ChangeDescriptionText" and "70" not in translated
+            and original.get("60") == "The sound of running water, close by."
+            and original.get("70") == "A lark calls in the branches of an old oak. Its partner dives in the sky above."
+            and translated.get("60") == "一只云雀栖于古橡高枝，清啼破晓。天际处，它的同伴俯冲逐风。"):
+        repaired = translated.copy()
+        repaired["70"] = repaired.pop("60")
+        return repaired
+    return translated
+
+
 def mappings(name, key, source, text, changed):
     alias = ALIASES.get(name, {}).get(key)
     if alias and source == alias["display"]:
@@ -70,6 +89,11 @@ def mappings(name, key, source, text, changed):
         yield 0, lookup, align(source, text) if changed else text
         return
     original, translated = json.loads(source), json.loads(text)
+    if name == "NEW/qualities.json":
+        repaired = quality_keys(key, original, translated)
+        if repaired is not translated:
+            translated = repaired
+            text = json.dumps(translated, ensure_ascii=False, separators=(",", ":"))
     if changed:
         formatted = format_tree(original, translated)
         if formatted != translated:
@@ -177,6 +201,8 @@ def rebuild_index(after, date):
             try:
                 original = json.loads(original)
                 text = json.loads(text or "{}")
+                if origin.startswith("ParaTranz:") and origin.endswith(":NEW/qualities.json"):
+                    text = quality_keys(key, original, text)
             except ValueError:
                 text = None
         for path, source, value in leaves(original, text):
@@ -193,7 +219,8 @@ def rebuild_index(after, date):
         if file.parent.name in {"NEW", "2.0.7.0", "2.0.7.0-Addenda", "translator-delta", "delta"} or \
                 file.parent.name.startswith("map-tooltip-delta-"):
             for row in json.loads(file.read_bytes()):
-                add(row["key"], row["original"], row.get("translation"), file.as_posix())
+                # Keep export references without treating local translations as ParaTranz evidence.
+                add(row["key"], row["original"], None, file.as_posix())
 
     def b64(text):
         return base64.b64encode(text.encode()).decode("ascii")

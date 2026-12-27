@@ -76,7 +76,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 译文与审核进度
 
-优先采用 [ParaTranz 项目 5731](https://paratranz.cn/projects/5731) 的 **2026-12-15 官方快照**，包含 31 个文件。通过格式检查的 ParaTranz 译文优先用于游戏显示，本地译文用于补足暂时缺少可用译文的原文。
+本分支的游戏词表仅使用 [ParaTranz 项目 5731](https://paratranz.cn/projects/5731) 的 **2026-12-15 官方快照**，包含 31 个文件。保留能从快照核实的属性分支、复数名称、机车名和日期等显示变体。找不到可用译文时保留原文，部分界面会比旧版多显示英文。项目自制的中文图片和代码中的界面适配继续生效。
 
 | 源项目统计 | 数量 | 比例 |
 | --- | ---: | ---: |
@@ -129,7 +129,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## TODO
 
-- [x] 迁移旧仓库词典
+- [x] 移除旧仓库词典回退，仅使用 ParaTranz 词表
 - [ ] 适配 macOS
 - [ ] 合并Paratranz文件夹，移除现有补丁文件夹读取顺序逻辑
 - [ ] 自动化更新译文
@@ -140,7 +140,7 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | 内容 | 来源 |
 | --- | --- |
 | 汉化译文 | [ParaTranz 项目 5731](https://paratranz.cn/projects/5731)，InstantComet 与项目翻译贡献者，CC BY-NC 4.0；本仓库进行了格式转换、去重和冲突选择 |
-| 旧版补充译文 | [InstantComet/SunlessSkies](https://github.com/InstantComet/SunlessSkies) 及此前本地 UI 修订；仅补充 ParaTranz 未覆盖的原文，审核状态未知 |
+| 历史资料 | [InstantComet/SunlessSkies](https://github.com/InstantComet/SunlessSkies) 及此前本地 UI 修订仅供追溯，保存在 `translation-source/`，不作为游戏译文回退来源 |
 | 中文字体 `overTMP` | [InstantComet/SunlessSkies](https://github.com/InstantComet/SunlessSkies)，参考提交 `1f0533842efd13ccfd8dd2806b2947233f62cfcd` |
 | Epic 加载器 | [BepInEx 5.4.23.5](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5) |
 | Steam 加载器 | [BepInEx 6.0.0-be.788](https://builds.bepinex.dev/projects/bepinex_be)，IL2CPP win-x86 |

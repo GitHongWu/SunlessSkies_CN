@@ -33,15 +33,15 @@
 
 - BepInEx 6.0.0-be.788，Unity.IL2CPP win-x86；官方构建提交 5b766a3。
 - XUnity.AutoTranslator 5.6.2 IL2CPP、ResourceRedirector 2.1.0。
-- 译文优先采用通过格式检查的 ParaTranz 2026-12-15 快照，缺失部分由本地译文补充，含十二个月的日期适配。
+- 游戏词表仅使用 ParaTranz 2026-12-15 快照及可核实的显示变体，含十二个月的日期适配。未命中时保留原文，不再回退到旧仓库译文。
 - 中文 TMP 字体 overTMP，UGUI 使用 Microsoft YaHei。
-- Steam 专用 TemplateLocalization 0.4.1，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
+- Steam 专用 TemplateLocalization 0.4.4，用于占位符展开前匹配模板，以及动态方向显示；源码见 [src/steam/](../src/steam/README.md)。
 
 本版不使用 Epic 的 unstripped/、Mono 加载器和 Newtonsoft.Json 游戏运行库修复。XUnity 的 IL2CPP 版本不支持 TextGetterCompatibilityMode，因此配置为 False。
 
 ## 验证状态
 
-原有汉化和 0.4.1 新增的更新提醒均已通过实机验证。游戏启动后可正常联网检查版本，发现新版时会在主菜单显示提示，点击「前往下载」可打开对应的 GitHub 发布页。
+已实机抽查主菜单、存档列表、选项、埃文村码头、日志、库存和角色界面。离线回放发现 17 个属性分支可能恢复英文，尚未在游戏中逐一触发。可选漏译诊断的原版插件存在依赖版本冲突，本次测试使用临时构建。0.4.1 的更新提醒已通过实机验证。
 
 ## 停用
 

@@ -4,11 +4,9 @@ Sunless Skies Chinese Localization RE / Project 5731
 Authors: InstantComet and the project translation contributors.
 Source: https://paratranz.cn/projects/5731
 Contributors: https://paratranz.cn/projects/5731/members
-Snapshot downloaded: 2026-10-04
+Snapshot: 2026-12-15
 License: Creative Commons Attribution-NonCommercial 4.0 International
 https://creativecommons.org/licenses/by-nc/4.0/
 Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
-Changes by this repository: converted to XUnity text format, repaired remaining sprite attribute escaping in NEW/ui.json ui389, deduplicated original strings, selected translations for conflicting originals. No additional human review is claimed. This notice applies to the translation content, not unrelated bundled libraries or fonts.
-
-Legacy fallback translations: sourced from https://github.com/InstantComet/SunlessSkies (reference commit 1f0533842efd13ccfd8dd2806b2947233f62cfcd), with prior local UI edits; preserved in this repository commit 8eb2eda3a6a34e61a75c957968643826d0411da6. Used only when ParaTranz has no exact original-text key. Review status unknown. The ParaTranz license statement above applies to the ParaTranz portion only; legacy source rights remain with their respective authors.
+This repository converts ParaTranz entries to XUnity format, repairs escaping and layout, resolves duplicate originals, and derives display variants from the same translations. The runtime dictionaries use no separate legacy translation fallback. No additional human review is claimed. This attribution covers the ParaTranz translations only.

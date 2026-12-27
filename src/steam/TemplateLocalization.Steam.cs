@@ -31,7 +31,7 @@ namespace SunlessSkiesCNSteam
             if (String.IsNullOrEmpty(original) || String.IsNullOrEmpty(translation) || original.StartsWith("sr:") || original.StartsWith("r:")) return;
             original = Normalize(original);
             translation = SunlessSkiesCN.Shared.RemainingCompositionLocalization.NormalizeCompletionMarker(original, Normalize(translation));
-            // The shipped table has already resolved ParaTranz/legacy precedence.
+            // The shipped table contains only ParaTranz translations and their display variants.
             literals[original] = translation;
             var tokens = TokenList(original);
             // Plain bracketed prose is formatted into descriptive text by the game.

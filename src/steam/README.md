@@ -1,6 +1,6 @@
 # Steam IL2CPP 模板适配
 
-TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.4.1。
+TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.4.4。
 
 两版共用 `../shared/PatchUpdateCheck.cs` 中的版本号和更新检查逻辑。Steam 构建需引用本平台的 `UnityEngine.UnityWebRequestModule.dll`、`Il2CppSystem.dll` 和 .NET 6 的 `System.Text.Json.dll`。
 
@@ -14,10 +14,10 @@ TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.Te
 
 运行时读取相邻的 BepInEx/Translation/zh/Text/ui.txt，启动前检查五个游戏方法签名。
 
-Steam 版已通过实机游戏验证。安装说明见 [Steam 补丁说明](../../patch-steam/README.md)。
+本分支已完成离线核对。安装说明见 [Steam 补丁说明](../../patch-steam/README.md)。
 
 ## 动态分支描述
 
 模板插件在游戏选出 qvd 分支后翻译返回的显示文本，不修改属性数值或分支条件。分支表位于 BepInEx/Translation/zh/qvd-branches.txt，随补丁安装；它从现有译文的 JSON 字符串分支按相同键路径提取，不由 XUnity 当作普通全文译文加载。
 
-当前 5,534 个无歧义映射中，5,534 个通过占位符校验；63 个存在多种译文的原文未加入分支表。优先使用分支译文，无对应映射时尝试现有独立句子译文，仍未命中则保留原文。在已包含中文的模板，或仅含 qvd 占位符和空白的正文展开期间生效。分支翻译与方向翻译分别管理作用范围；纯 qvd 正文不会额外启用方向翻译，嵌套调用与异常退出均恢复各自状态。
+优先使用 ParaTranz 分支译文，无对应映射时尝试词表中的独立句子译文，仍未命中则保留原文。在已包含中文的模板，或仅含 qvd 占位符和空白的正文展开期间生效。分支翻译与方向翻译分别管理作用范围；纯 qvd 正文不会额外启用方向翻译，嵌套调用与异常退出均恢复各自状态。
