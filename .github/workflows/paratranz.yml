@@ -44,6 +44,7 @@ jobs:
       export_id: ${{ steps.compare.outputs.export_id }}
       export_sha: ${{ steps.snapshot.outputs.export_sha }}
       export_date: ${{ steps.snapshot.outputs.export_date }}
+      derived_plan: ${{ steps.compare.outputs.derived_plan }}
       artifact_id: ${{ steps.report.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,8 +52,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/paratranz
-            patch-steam/BepInEx/Translation/zh/Text
-            patch-epic/BepInEx/Translation/zh/Text
+            patch-steam/BepInEx/Translation/zh
+            patch-epic/BepInEx/Translation/zh
       - name: 核对审批配置
         env:
           GH_TOKEN: ${{ github.token }}
@@ -62,7 +63,7 @@ jobs:
         env:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: /usr/bin/python3 .github/paratranz/inspect_snapshot.py fetch
-      - name: 统计变化并生成审核明细
+      - name: 核对源词条和双平台衍生译文并生成审核明细
         id: compare
         env:
           EXPORT_DATE: ${{ steps.snapshot.outputs.export_date }}
@@ -122,6 +123,7 @@ jobs:
       EXPORT_ID: ${{ needs.inspect.outputs.export_id }}
       EXPORT_SHA: ${{ needs.inspect.outputs.export_sha }}
       EXPORT_DATE: ${{ needs.inspect.outputs.export_date }}
+      DERIVED_PLAN: ${{ needs.inspect.outputs.derived_plan }}
       APPROVAL_DATE: ${{ needs.confirm.outputs.approval_date }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

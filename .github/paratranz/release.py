@@ -11,7 +11,8 @@ import urllib.request
 import zipfile
 
 from inspect_snapshot import INDEX, TEMP, NoRedirect, can_release, compare, require, snapshot, summary
-from translations import PLATFORMS, TABLES, folder, update
+from translations import PLATFORMS, RUNTIME_TABLES, folder, update
+from derived import check
 
 REPO = "GitHongWu/SunlessSkies_CN"
 VERSION = r"\d+\.\d+\.\d+"
@@ -165,7 +166,7 @@ def package(platform, version):
     files = [p[len(prefix):] for p in git("ls-files", "-z", "--", prefix).split("\0") if p]
     required = {"winhttp.dll", "doorstop_config.ini", "overTMP", "README.md",
                 plugin(platform).relative_to(prefix).as_posix()}
-    required.update("BepInEx/Translation/zh/" + n for n in (*TABLES, "missing-translation-index.tsv"))
+    required.update("BepInEx/Translation/zh/" + n for n in (*RUNTIME_TABLES, "missing-translation-index.tsv"))
     require(required.issubset(files) and any(p.startswith("THIRD_PARTY_LICENSES/") for p in files),
             f"{platform} 安装包缺少文件。")
     require(any(p.startswith("dotnet/") for p in files) == (platform == "steam") and
@@ -192,7 +193,7 @@ def allowed_files():
     paths = [CHANGELOG, Path("README.md"), INDEX.relative_to(Path.cwd()), SHARED, *SOURCES]
     for p in PLATFORMS:
         paths.extend([plugin(p), Path(f"patch-{p}/README.md"), Path(f"src/{p}/README.md")])
-        paths.extend(folder(p) / n for n in (*TABLES, "missing-translation-index.tsv"))
+        paths.extend(folder(p) / n for n in (*RUNTIME_TABLES, "missing-translation-index.tsv"))
     return {path.as_posix() for path in paths}
 
 
@@ -205,11 +206,14 @@ def build():
     require(stamp >= before["date"], "导出早于当前基线。")
     after = snapshot(source)
     items = compare(before, after)[1]
+    derived = check(after, items)
+    require(derived.fingerprint() == os.environ["DERIVED_PLAN"], "衍生译文与审批明细不同，请重新审核。")
+    summary(derived.summary())
     if not any(i["translation"] for i in items):
         summary("没有新增或改译，保留本地词条，不创建版本。")
         return
     old, version = versions()
-    counts, conflicts, removed = update(after, stamp, items)
+    counts, conflicts, removed = update(after, stamp, items, derived)
     if not counts:
         summary(f"没有生效的译文改动。涉及冲突或低优先级 {conflicts} 条，移除或清空 {removed} 条，保留现有映射。")
         return

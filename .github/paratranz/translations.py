@@ -9,6 +9,7 @@ from inspect_snapshot import INDEX, TAG, decode_field, fingerprints, require, to
 
 PLATFORMS = ("steam", "epic")
 TABLES = ("Text/ui.txt", "qvd-branches.txt", "qvd-context.txt")
+RUNTIME_TABLES = (*TABLES, "Text/display-compatibility.txt")
 ALIASES = json.loads(INDEX.with_name("aliases.json").read_bytes())
 # Keep a prompt's own translation without embedding the translator's key binding.
 PROMPT = re.compile(r"(\[<#FFD27C>[^<>\r\n]{1,256}</color>\]) ([^<>\[\]{}\r\n]{1,512})")
@@ -103,7 +104,7 @@ def mappings(name, key, source, text, changed):
             yield 2, key + "\t" + src, dst
 
 
-def candidates(after, changes):
+def collect(after, changes=()):
     choices = defaultdict(list)
     affected = set()
     for name, entries in after["files"].items():
@@ -123,6 +124,11 @@ def candidates(after, changes):
                 choices[slot].append((priority, value, ref))
                 if ref in changes:
                     affected.add(slot)
+    return choices, affected
+
+
+def candidates(after, changes):
+    choices, affected = collect(after, changes)
     selected = {}
     skipped = set()
     for slot in sorted(affected):
@@ -151,7 +157,7 @@ def read_table(path):
 
 def merge(platform, selected):
     used = set()
-    for table, name in enumerate(TABLES):
+    for table, name in enumerate(RUNTIME_TABLES):
         path = folder(platform) / name
         rows = read_table(path)
         edits = {}
@@ -235,11 +241,19 @@ def rebuild_index(after, date):
         (folder(platform) / "missing-translation-index.tsv").write_bytes(data)
 
 
-def update(after, date, items):
+def update(after, date, items, plan=None):
+    from derived import check
+    if plan is None:
+        plan = check(after, items)
     changes = {(i["file"], i["identity"]) for i in items if i["translation"]}
-    selected, skipped = candidates(after, changes)
+    selected, skipped = candidates(after, changes - plan.special)
     used = [merge(p, selected) for p in PLATFORMS]
     require(all(used) or not any(used), "仅一个平台有实际更新，请复核。")
+    # A verified variant can be platform-specific even when its source is shared.
+    for p, refs in zip(PLATFORMS, used):
+        if plan.edits[p]:
+            require(plan.edits[p].keys().isdisjoint(selected), "衍生项与直译更新重叠。")
+            refs.update(merge(p, plan.edits[p]))
     actual = set.union(*used)
     if actual:
         rebuild_index(after, date)

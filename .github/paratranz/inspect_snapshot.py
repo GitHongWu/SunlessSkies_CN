@@ -345,7 +345,7 @@ REVIEWER = 35793701
 
 def html_report(report, stats, body, priority):
     # Use the same escaped tables as the Actions summary. Only the standalone file needs CSS.
-    title = f"{MODES[report['mode']]} · 导出 {report['export']} · {len(report['items'])} 条"
+    title = f"{MODES[report['mode']]} · 导出 {report['export']} · 源词条变化 {len(report['items'])} 条"
     status = ("审批通过后会自动提交有效更新并正式发布，核对两个安装包后设为 Latest" if report["applicable"]
               else "本次仅审核，不写入仓库")
     styles = """
@@ -424,11 +424,38 @@ def can_release():
     return (event, os.environ["REVIEW_MODE"]) in {("schedule", "weekly"), ("workflow_dispatch", "review")}
 
 
+def derived_details(plan):
+    parts = ["<h2>衍生译文同步检查</h2>", paragraph("检查结果", plan.summary())]
+    for platform, counts in plan.counts.items():
+        parts.append(paragraph(platform.title(), " · ".join(f"{k} {v}" for k, v in sorted(counts.items()))))
+    for action, label in (("保留", "保留现值，待人工核对"), ("同步", "审批后随来源同步")):
+        rows = [row for row in plan.details if row["action"] == action]
+        if not rows:
+            continue
+        parts.append(f"<details><summary>{label} · {len(rows)} 条</summary>")
+        for row in rows:
+            title = " · ".join((row["platform"].title(), row["table"], row["kind"]))
+            parts.append(f"<p><strong>{field(title)}</strong><br>{field(row['key'])}</p>")
+            if row["sources"]:
+                parts.append(paragraph("来源", field("、".join(row["sources"]))))
+            parts.append(paragraph("现值", field(row["previous"])))
+            if row["proposed"] is not None:
+                parts.append(paragraph("候选译文", field(row["proposed"])))
+            if row["alternatives"]:
+                parts.append(paragraph("不同来源的译法", "<br>".join(map(field, row["alternatives"]))))
+            if row["reason"]:
+                parts.append(paragraph("保留原因", field(row["reason"])))
+        parts.append("</details>")
+    return "\n".join(parts)
+
+
 def preview():
+    from derived import check
     mode = os.environ["REVIEW_MODE"]
     before = json.loads(INDEX.read_bytes())
     after = snapshot(TEMP / "snapshot.zip")
     delta, items, structure_changed = compare(before, after)
+    plan = check(after, items)
     number = int((TEMP / "export-id").read_text())
     review = bool(items) or mode == "dry-run"
     status = "待审批" if can_release() and items else "未应用补丁"
@@ -448,6 +475,7 @@ def preview():
         lines.append("仅审核状态变化。")
     else:
         lines.append("译文无变化。")
+    lines.append(plan.summary())
     if review:
         flagged, regular = [], []
         if items:
@@ -478,7 +506,8 @@ def preview():
         report = dict(mode=mode, applicable=can_release(), project=5731, export=number,
                       snapshot_date=os.getenv("EXPORT_DATE"), sha256=os.getenv("EXPORT_SHA"),
                       run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]),
-                      commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items)
+                      commit=os.environ["GITHUB_SHA"], baseline=before["date"], changes=delta, items=items,
+                      derived=plan.report())
         (TEMP / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         lines.append("下载本次运行的 `paratranz-review` 附件，打开 `review.html` 查看带自定义排版的明细。")
         priority = ""
@@ -489,6 +518,7 @@ def preview():
             lines.append(priority)
             if regular:
                 body = f"<h2>其他明细 · {len(regular)} 条</h2>\n\n" + body
+        body = derived_details(plan) + "\n\n" + body
         (TEMP / "review.html").write_text(html_report(report, stats, body, priority), encoding="utf-8")
         full = "\n\n".join(lines + [body])
         (TEMP / "review.md").write_text(full, encoding="utf-8")
@@ -498,9 +528,13 @@ def preview():
             if flagged and len("\n\n".join(lines).encode()) >= 950000:
                 lines[-1] = heading + "\n<p>风险明细过长，请先打开附件 review.html 查看。</p>"
             lines.append("明细超过摘要长度上限，请先下载本次运行的 paratranz-review 附件查看完整清单。")
+    elif plan.details:
+        detail = derived_details(plan)
+        lines.append(detail if len(detail.encode()) < 900000 else "请用 Dry Run 查看完整衍生明细。")
     summary("\n\n".join(lines))
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print(f"review={str(review).lower()}\nexport_id={number}", file=output)
+        print(f"derived_plan={plan.fingerprint()}", file=output)
 
 
 def api(route):
