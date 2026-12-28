@@ -5,7 +5,7 @@ namespace SunlessSkiesCN.Shared {
   static readonly Rule[] Rules = new Rule[] {
    new Rule("<b>Location:</b> {value1}\n<b>Last saved:</b> {value2}\n{value3}", "SDB"),
    new Rule("<i>Game Version: {value1}</i>", "K"),
-   new Rule("[<#FFD27C>{value1}</color>] {value2}", "KT"),
+   new Rule(PromptPrefix + "{value2}", "KT"),
    new Rule("{value1} [This is a metaquality! It will appear on your user profile, and may unlock new starting options in other worlds.]", "T"),
    new Rule("You've lost a quality: <strong>{value1}</strong>. (but your equipped items still give you an effective level of {value2}).", "TT"),
    new Rule("You failed a {value1} challenge...but using any [q-name]{value2}[/q-name] has given you a chance to change the outcome!", "TT"),

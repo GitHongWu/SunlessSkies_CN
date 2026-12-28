@@ -117,7 +117,6 @@
 "I'm sorry, but the Watcher has told me I must declare you Ephemera for the eleventh time," says the Judge apologetically. "Please ensure these issues are sorted before you return for another trial." The spirit's shoulders slump in defeat.="很抱歉，但守望者指示我必须第十一度将你判定为浮生灵，"法官说道，"请务必在下次审判前解决这些问题。"那鬼魂的肩膀垂了下来，满是沮丧。
 "I'm sorry," says the Deformer. "You broke a rule. Don't worry. I can get you out of here in no time, and in a much more pleasing shape."="对不起，"异形人说，"你违反了规则。别担心，我很快就能带你离开，而且会让你以更合意的形态离开。"
 "I'm sorry," says the Reformer, dropping his head. "You broke a rule. I wish I could have warned you."="对不起，"改过者低下头说，"你违反了规则。我真希望我能早点警告你。"
-"I'm terribly sorry, I don't have permission to speak with you." The Overseer is supervising a small group of workers loading crates onto a locomotive docked alongside your own. They are working slowly; he seems disinclined to rush them.="万分抱歉，我未被授权与您交谈。"监督者正监督工人向邻车装载货箱。工人们动作迟缓，他却毫无催促之意。
 "I've been thinking of varying the stops on the tour of Brabazon. But I don't want to increase the strain on the workers. They always like to put on an extra effort when we have guests, and if I change their routine..." \n\nHe shakes his head. "No, we'll stick with what we have. It's very representative, after all. Have you been on it?"="我考虑过调整布拉巴宗导览路线的停靠点，但要是因此增加工人负担就不好了。每当有访客，他们总会额外卖力。如果我打乱他们的作息……"\n\n他摇摇头，"罢了，保持现状吧。毕竟现有的路线最具代表性。您体验过吗？"
 "I've never seen such a cheap copy of a person," she says, through a mouthful of wine. "And I've been to the Forge of Souls."="我从未见过如此廉价的仿制人，"她含着一口葡萄酒说道。"我曾经去过灵魂铸炉。"
 "I've never seen such a lousy facsimile of a specimen," she says, through a mouthful of wine. "And I've been to the Forge of Souls. Twice."="我从没见过这么蹩脚的仿制标本。"她嘴里还含着酒，"我可是去过灵魂铸炉两次的人。"
@@ -2157,7 +2156,6 @@ Out in the reserve, the researchers begin making all sorts of discoveries. A who
 Over many lifetimes, it has grown to the size of a tremendous oak. Its leaves whisper secrets with every breath of wind.=历经无数世代，它已成长为一棵巍然巨橡。每一缕微风掠过，它的叶片便低语着秘密。
 Over the next hour, the wounds it inflicted bloat with venom. The victims scream themselves hoarse before they die.=接下来一个小时里，被咬伤者的伤口因毒素迅速肿胀。他们嘶声尖叫，直到生命耗尽。
 OverTimeEnd=OverTimeEnd
-Overseers scurry back and forth along the glass tunnel, clumping at the Little Nice end. As they enter Little Nice they remove grimy capes to reveal cheery red and white striped blazers. These are hung up to be collected on their re-entrance to the Bit Between. None seem willing to stop and talk.=监督者们在玻璃隧道中来回奔忙，聚集在小奈斯出口处。进入小奈斯前，他们脱下污渍斑斑的斗篷，露出红白条纹的鲜艳外套。这些外套被挂起，待重返工作世界时取回。无人愿驻足交谈。
 Paimon has departed.=拜蒙已经离开了。
 Paper lanterns are strung from sculptures of cherry blossom trees, installed all along the road.=道路两旁安装着樱花树雕塑，树上挂满了纸灯笼。
 Parliament is preparing to vote on this law.=议会正准备就这项法律进行投票。
@@ -4159,6 +4157,7 @@ The smooth obsidian ovals of the featureless masks look by turns threatening and
 The souls are luminous against the dark winds. For a moment, the storm-clouds part; a beam of moonlight shines from the depths, catching, ensnaring. There is a flash, an acrid smell of copper and melted glass. The storm's voices murmur. Your transgression is forgiven.=灵魂发出的光亮透过了晦暗的风。刹那间，风暴的乌云散开了；一束月光自深处照来，抓住了它，捕获了它。一道闪光，一股铜和玻璃融化的刺鼻气味。风暴喃喃自语。你的过错被遗忘了。
 The souls are luminous against the dark winds. The storm is intrigued. It reaches out a jagged finger of lightning. There is a flash, an acrid smell of copper and melted glass. The storm's voices murmur. Your transgression is forgotten.=灵魂发出的光亮透过了晦暗的风。风暴起了兴趣。祂伸出一根锯齿状的闪电手指。一道闪光，一股铜和玻璃融化的刺鼻气味。风暴喃喃自语。你的过错被遗忘了。
 The sound of drums, insistent as a quickening heart-beat.=鼓声，持久如加速的心跳。
+The sound of running water, close by.=一只云雀栖于古橡高枝，清啼破晓。天际处，它的同伴俯冲逐风。
 The sound of running water, close by. A waterfall? Or a river running?=流水的声音就在附近。瀑布？还是河流流淌？
 The sound of shattering glass, like the breaking of a mirror, from far above=楼上的远处传来玻璃碎裂的声音，如同镜子被打碎一般
 The sound of whirring clocks is closer here; the Throne behind you, thrumming with the terrible machinery of the vanquished sun. The shadow of Her Renewed Majesty's throne falls before you.=钟表的嗡鸣在此处离你更近：你身后的王座发出可怖的，来自已逝太阳的机械轰鸣声。新生女王陛下王座的影子落在你面前。
@@ -6629,7 +6628,7 @@ Yu=余
 [COMPLETE]Langley's friend holds his soul=[完成]兰利的友人令他魂牵梦萦
 [COMPLETE]Level 40=[COMPLETE]Level 40
 [COMPLETE]Lord Langley has taken the Amenable Host as his lost love=[COMPLETE]兰利勋爵把随和的主管当成了他失落的爱人
-[COMPLETE]Lord Langley has taken the Illuminated Archivist as his lost love=[COMPLETE]兰利勋爵把明光档案员当成了他失落的爱人
+[COMPLETE]Lord Langley has taken the Illuminated Archivist as his lost love=兰利勋爵把明光档案员当成了他失落的爱人
 [COMPLETE]Lord Langley has taken you for his long lost love=[COMPLETE]兰利勋爵把你当成了他失落的爱人
 [COMPLETE]Meg has turned her attention to finding your mutual friend=[完成]梅格会协助寻找你们共同的朋友
 [COMPLETE]Mme. Lumière has retired from filming=[COMPLETE]卢米埃尔夫人已从影坛退休

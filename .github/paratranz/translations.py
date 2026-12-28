@@ -10,6 +10,9 @@ from inspect_snapshot import INDEX, TAG, decode_field, fingerprints, require, to
 PLATFORMS = ("steam", "epic")
 TABLES = ("Text/ui.txt", "qvd-branches.txt", "qvd-context.txt")
 ALIASES = json.loads(INDEX.with_name("aliases.json").read_bytes())
+# Keep a prompt's own translation without embedding the translator's key binding.
+PROMPT = re.compile(r"(\[<#FFD27C>[^<>\r\n]{1,256}</color>\]) ([^<>\[\]{}\r\n]{1,512})")
+PROMPT_PREFIX = "[<#FFD27C>{value1}</color>] "
 BREAK = re.compile(r"\r\n|\r|\n")
 STRUCTURED = re.compile(r'^\s*\{\s*"')
 
@@ -55,25 +58,6 @@ def format_tree(source, target):
     return target
 
 
-def quality_keys(key, original, translated):
-    """Repair two known misplaced keys without replacing future ParaTranz corrections."""
-    if not isinstance(original, dict) or not isinstance(translated, dict):
-        return translated
-    if (key == "138889$VariableDescriptionText" and original.keys() == {"HowAreYou"}
-            and isinstance(original["HowAreYou"], dict)
-            and translated.keys() == {"你好吗"} and isinstance(translated["你好吗"], dict)
-            and translated["你好吗"].keys() == original["HowAreYou"].keys()):
-        return {"HowAreYou": translated["你好吗"]}
-    if (key == "132302$ChangeDescriptionText" and "70" not in translated
-            and original.get("60") == "The sound of running water, close by."
-            and original.get("70") == "A lark calls in the branches of an old oak. Its partner dives in the sky above."
-            and translated.get("60") == "一只云雀栖于古橡高枝，清啼破晓。天际处，它的同伴俯冲逐风。"):
-        repaired = translated.copy()
-        repaired["70"] = repaired.pop("60")
-        return repaired
-    return translated
-
-
 def mappings(name, key, source, text, changed):
     alias = ALIASES.get(name, {}).get(key)
     if alias and source == alias["display"]:
@@ -82,6 +66,18 @@ def mappings(name, key, source, text, changed):
             text = text.replace(r"\r\n", "\r\n")
     event = name in ("NEW/events.json", "2.0.7.0/events.json")
     lookup = key + ":" + source if event and re.fullmatch(r"\d+\$Teaser", key) else source
+    prompt = PROMPT.fullmatch(lookup)
+    if prompt:
+        binding, action = prompt.groups()
+        if not text.startswith(binding):
+            return
+        label = text[len(binding):].lstrip(" ")
+        if not label.strip() or label == action or re.search(r"[<>\[\]{}\r\n]", label):
+            return
+        if changed:
+            label = align(action, label)
+        yield 0, PROMPT_PREFIX + action, PROMPT_PREFIX + label
+        return
     if changed:
         require(source.strip() and not source.lstrip().startswith(("r:", "sr:", "#", "//")),
                 "特殊规则须单独审核。")
@@ -89,11 +85,6 @@ def mappings(name, key, source, text, changed):
         yield 0, lookup, align(source, text) if changed else text
         return
     original, translated = json.loads(source), json.loads(text)
-    if name == "NEW/qualities.json":
-        repaired = quality_keys(key, original, translated)
-        if repaired is not translated:
-            translated = repaired
-            text = json.dumps(translated, ensure_ascii=False, separators=(",", ":"))
     if changed:
         formatted = format_tree(original, translated)
         if formatted != translated:
@@ -195,22 +186,33 @@ def merge(platform, selected):
 
 def rebuild_index(after, date):
     evidence = {}
+    conflicts = set()
 
     def add(key, original, text, origin):
         if STRUCTURED.match(original):
             try:
                 original = json.loads(original)
                 text = json.loads(text or "{}")
-                if origin.startswith("ParaTranz:") and origin.endswith(":NEW/qualities.json"):
-                    text = quality_keys(key, original, text)
             except ValueError:
                 text = None
+        seen = {}
         for path, source, value in leaves(original, text):
+            slot = path[:-1], source
+            if path and value.strip() and seen.setdefault(slot, value) != value:
+                conflicts.add((key, slot))
             item = evidence.setdefault(source, [False, []])
             item[0] |= bool(value.strip() and value != source)
             ref = origin + "#" + key + "".join("/" + part for part in path)
-            if len(item[1]) < 6 and ref not in item[1]:
-                item[1].append(ref)
+            refs = item[1]
+            if ref in refs:
+                continue
+            # Prefer the matching review over older exports only for conflicting levels.
+            if (key, slot) in conflicts and "/translation-conflict/" in origin:
+                refs.append(ref)
+                refs.sort(key=lambda r: not (r.startswith("ParaTranz:") or "/translation-conflict/" in r))
+                del refs[6:]
+            elif len(refs) < 6:
+                refs.append(ref)
 
     for name, entries in sorted(after["files"].items()):
         for row in entries.values():

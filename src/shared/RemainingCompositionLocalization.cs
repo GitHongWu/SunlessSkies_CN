@@ -29,11 +29,13 @@ namespace SunlessSkiesCN.Shared
         static int errors;
         static int questTraces;
         [ThreadStatic] static int displayDepth;
+        [ThreadStatic] static int interactionDepth;
         [ThreadStatic] static int categoryDepth;
         [ThreadStatic] static int saveCardDepth;
         [ThreadStatic] static int saveButtonsDepth;
         [ThreadStatic] static int questDepth;
         const string LoadButtonTranslation = "载入";
+        const string PromptPrefix = "[<#FFD27C>{value1}</color>] ";
         static readonly HashSet<int> TranslatedLoadButtons = new HashSet<int>();
         static readonly string[] SaveModeSuffixes = { "   (Legacy Mode)", "   (Merciful Mode)" };
         static readonly Regex Slots = new Regex(@"\{value([0-9]+)\}");
@@ -86,6 +88,8 @@ namespace SunlessSkiesCN.Shared
                     {
                         if (method.ReturnType == typeof(string))
                             harmony.Patch(method, postfix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "ResultPostfix"));
+                        else if (target.Contains(".InteractionPrompt."))
+                            harmony.Patch(method, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "InteractionEnter"), finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "InteractionLeave"));
                         else if (DisplayTargets.Contains(target))
                             harmony.Patch(method, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Enter"), finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Leave"));
                         else throw new MissingMethodException("Non-string formatter: " + target);
@@ -183,6 +187,8 @@ namespace SunlessSkiesCN.Shared
 
         static void Enter(out bool __state) { __state = enabled(); if (__state) displayDepth++; }
         static Exception Leave(Exception __exception, bool __state) { if (__state) displayDepth--; return __exception; }
+        static void InteractionEnter(out bool __state) { __state = enabled(); if (__state) interactionDepth++; }
+        static Exception InteractionLeave(Exception __exception, bool __state) { if (__state) interactionDepth--; return __exception; }
         // The same English title is also used by story events.
         static void CyclerLabelPrefix(ref string __0)
         {
@@ -260,7 +266,7 @@ namespace SunlessSkiesCN.Shared
                         }
                     }
                 }
-                if (displayDepth > 0) __0 = Localize(__0, lookup, variables);
+                if (interactionDepth > 0 || displayDepth > 0) __0 = Localize(__0, lookup, variables);
             }
             catch (Exception e) { Error(e); }
         }
@@ -396,12 +402,24 @@ namespace SunlessSkiesCN.Shared
         static string Localize(string text, Func<string,string> translate, Func<string,string> variableTranslate, int depth)
         {
             if (String.IsNullOrEmpty(text) || text.Length > 16384 || depth > 2) return text;
+            // Gamepad prompts draw a separate icon. Bare action names elsewhere keep their usual meaning.
+            if (interactionDepth > 0 && depth == 0 && !text.StartsWith("[", StringComparison.Ordinal))
+            {
+                string action = PromptAction(text, translate);
+                if (action != null) return action;
+            }
             string componentFallback = text;
             foreach (var rule in Rules)
             {
                 if (!text.StartsWith(rule.Prefix, StringComparison.Ordinal)) continue;
                 var match = rule.Pattern.Match(text);
                 if (!match.Success) continue;
+                if (rule.Template == PromptPrefix + "{value2}")
+                {
+                    var slot = match.Groups["v2"];
+                    string action = PromptAction(slot.Value, translate);
+                    if (action != null) return text.Substring(0, slot.Index) + action;
+                }
                 string translated = translate(rule.Template);
                 bool valid = !String.IsNullOrWhiteSpace(translated) && translated != rule.Template &&
                     Slots.Matches(translated).Cast<Match>().Select(m => m.Value).OrderBy(s => s).SequenceEqual(Slots.Matches(rule.Template).Cast<Match>().Select(m => m.Value).OrderBy(s => s)) &&
@@ -450,6 +468,15 @@ namespace SunlessSkiesCN.Shared
             if (depth < 2 && text.Contains("\n"))
                 return String.Concat(Regex.Split(text, @"(\r\n|\n)").Select(s => s == "\n" || s == "\r\n" ? s : Localize(s, translate, variableTranslate, depth + 1)).ToArray());
             return text;
+        }
+        static string PromptAction(string action, Func<string,string> translate)
+        {
+            string source = PromptPrefix + action;
+            string translated = Safe(source, translate);
+            if (translated == source || !translated.StartsWith(PromptPrefix, StringComparison.Ordinal)) return null;
+            string label = translated.Substring(PromptPrefix.Length);
+            return String.IsNullOrWhiteSpace(label) || label.IndexOfAny(new[] { '<', '>', '[', ']', '{', '}', '\r', '\n' }) >= 0
+                ? null : label;
         }
         static bool SameTags(string a, string b)
         {
