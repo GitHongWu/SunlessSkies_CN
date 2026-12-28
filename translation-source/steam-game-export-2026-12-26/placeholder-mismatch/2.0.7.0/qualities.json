@@ -1,0 +1,12 @@
+[
+  {
+    "key": "134814$LevelDescriptionText",
+    "original": "{\"1\":\"Present 3 Ministry-Approved Permits to the Broken Steward on the Clockwork Sun\",\"2\":\"Wait until the Half-Glass Empty is ready to talk to you\",\"3\":\"Destroy the Half-Glass Empty\",\"4\":\"Deliver the Half-Glass Empty to Carillon\",\"5\":\"[COMPLETE]You delivered the Half-Glass Empty to Carillon\",\"6\":\"[COMPLETE]The Half-Glass Empty perished\"}",
+    "translation": "{\"1\":\"将三张公德部盖章的许可证交给发条太阳上的心力交瘁的总管\",\"2\":\"等待一段时间，直到半玻璃化的空壳人愿意与你交谈\",\"3\":\"摧毁半玻璃化的空壳人\",\"4\":\"将半玻璃化的空壳人带到钟琴区\",\"5\":\"[COMPLETE]你把半玻璃化的空壳人留在了钟琴区\",\"6\":\"[COMPLETE]半玻璃化的空壳人逝去了\"}"
+  },
+  {
+    "key": "135949$LevelDescriptionText",
+    "original": "{\"10\":\"You have agreed to take her there\",\"20\":\"She has asked you to bring her a chorister bee. You'll need to defeat a swarm in battle, lure one into a cage with nectar and return to the Well of the Wolf\",\"100\":\"[COMPLETE]You brought the devil a bee. She is one of them, now\"}",
+    "translation": "{\"10\":\"你已同意将她带往那里\",\"20\":\"她要求你带给她一只唱诗蜂。你需要在战斗中击败蜂群，用唱诗蜂蜜将其中一只诱入笼中，然后返回狼之井\",\"100\":\"[COMPLETE]你给魔鬼带了一只蜜蜂。她现在也是其中之一了\"}"
+  }
+]

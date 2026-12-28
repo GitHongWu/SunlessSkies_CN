@@ -1,0 +1,1007 @@
+{
+  "review_date": "2026-12-27",
+  "snapshot_date": "2026-12-15",
+  "project": 5731,
+  "platforms": [
+    "Steam",
+    "Epic"
+  ],
+  "plan_fingerprint": "70234e2f346b304fba66a399c8e506f3",
+  "scope": "仅供核对，不用于导入。每条记录适用于两个平台。",
+  "items": [
+    {
+      "id": 1,
+      "title": "A gentleman",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "A gentleman",
+      "current": "一位绅士",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "ordeal_penitent",
+            "100"
+          ],
+          "original": "A gentleman",
+          "translation": "一位绅士"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "endurance_penitent",
+            "100"
+          ],
+          "original": "A gentleman",
+          "translation": "一位男士"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "conversion_penitent",
+            "190"
+          ],
+          "original": "A gentleman",
+          "translation": "一位男士"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "inescapable_truth_penitent",
+            "100"
+          ],
+          "original": "A gentleman",
+          "translation": "一位男士"
+        }
+      ],
+      "recommendation": "同一属性 133374 的不同变量分别使用「一位绅士」和「一位男士」。按变量读取，先核对是否有刻意的称谓区分。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 2,
+      "title": "Ghost",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "Ghost",
+      "current": "幽灵",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "131142$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "幽灵"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131144$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "幽灵"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131145$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "幽灵"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131146$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "Ghost"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131147$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "Ghost"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131148$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "Ghost"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131155$VariableDescriptionText",
+          "path": [
+            "Ghost",
+            "0"
+          ],
+          "original": "Ghost",
+          "translation": "幽灵"
+        }
+      ],
+      "recommendation": "多个属性的 Ghost/0 分支同时存在英文和中文。先核实英文分支是否作为内部值使用，避免全局替换。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 3,
+      "title": "埃文村信号员新闻",
+      "category": "界面排版",
+      "table": "Text/ui.txt",
+      "runtime_key": "Horror in Port Avon as a senior Tackety signaller has been found dead, seemingly of stomach failure, as reported in the Oracle September 1921 edition. Leaked reports from the coroner indicate a sudden and lethal ingestion of a large quantity of Hybras fungus. The Windward Company have offered their condolences to the family, and a lifetime supply of mushroom soup.\n",
+      "current": "据1921年9月版《神谕报》报道，埃文村发生了一起骇人事件，当地发现了一具钉鞋党高级信号员的遗体，死因似乎是胃衰竭。泄露的尸检报告提示，他短期内摄入了致死量的海波拉真菌。迎风公司已向死者家属表示慰问，并承诺终身供应蘑菇汤。\n",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "2.0.7.0/qualities.json",
+          "key": "133438$VariableDescriptionText",
+          "path": [
+            "Gazette",
+            "8"
+          ],
+          "original": "Horror in Port Avon as a senior Tackety signaller has been found dead, seemingly of stomach failure, as reported in the Oracle September 1921 edition. Leaked reports from the coroner indicate a sudden and lethal ingestion of a large quantity of Hybras fungus. The Windward Company have offered their condolences to the family, and a lifetime supply of mushroom soup.\n",
+          "translation": "据1921年9月版《神谕报》报道，埃文村发生了一起骇人事件，当地发现了一具钉鞋党高级信号员的遗体，死因似乎是胃衰竭。泄露的尸检报告提示，他短期内摄入了致死量的海波拉真菌。迎风公司已向死者家属表示慰问，并承诺终身供应蘑菇汤。"
+        }
+      ],
+      "recommendation": "埃文村新闻的游戏原文和本地译文末尾都保留一个 LF，快照译文没有。同步正文时只补回末尾的一个 LF。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 4,
+      "title": "Mother",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "Mother",
+      "current": "母亲",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "132843$VariableDescriptionText",
+          "path": [
+            "Mother",
+            "0"
+          ],
+          "original": "Mother",
+          "translation": "Mother"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "138057$VariableDescriptionText",
+          "path": [
+            "Mother",
+            "0"
+          ],
+          "original": "Mother",
+          "translation": "母亲"
+        }
+      ],
+      "recommendation": "132843 保留英文，138057 使用「母亲」。分别核对两个属性的用途，保留已确认的显示译文。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 5,
+      "title": "QuestStart",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "QuestStart",
+      "current": "QuestStart",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "131797$VariableDescriptionText",
+          "path": [
+            "QuestStart",
+            "0"
+          ],
+          "original": "QuestStart",
+          "translation": "任务开始"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "131798$VariableDescriptionText",
+          "path": [
+            "QuestStart",
+            "0"
+          ],
+          "original": "QuestStart",
+          "translation": "QuestStart"
+        }
+      ],
+      "recommendation": "131797 使用「任务开始」，131798 保留英文。先核实 QuestStart 是否会直接显示给玩家，再决定是否需要中文。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 6,
+      "title": "The Signalman is finished with his labours.",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "The Signalman is finished with his labours.",
+      "current": "信号员已经完成了他的工作。",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "139873$ChangeDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "The Signalman is finished with his labours.",
+          "translation": "信号员已经完成了他的工作。"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "139880$ChangeDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "The Signalman is finished with his labours.",
+          "translation": "信号员已经完成了她的工作。"
+        }
+      ],
+      "recommendation": "139873 使用「他」，139880 使用「她」，英文均为 his。核对两个属性指向的人物，再决定是否修正代词。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 7,
+      "title": "探索机车残骸时的对话",
+      "category": "中文引号",
+      "table": "Text/ui.txt",
+      "runtime_key": "The wreck hangs in the sky, pocked with recent gunfire. You and the boarding party don your sky-suits: garments of waxed canvas, lined with felt to protect against the cold of the sky. Two of the crew are whispering as they dress. \"What business did Captain Whitlock have in the Blue Kingdom anyway? Why the devil did we trespass on the districts of the dead?\" You silence him. Now's not the time.",
+      "current": "这艘残骸悬挂在空中，遍布着新近的弹痕。你和探索队员穿上了潜天装：这种服装以打蜡帆布制成，内衬毡布，以抵御天野的寒冷。两名列车员一边穿戴一边低声私语：“惠特洛克车长当初为何要去蓝色王国？我们又为何要闯入亡者的辖域？”你止住了他。现在不是说这个的时候。",
+      "diagnostic": "与快照存在差异，本次没有对应源词条改译",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "138755$VariableDescriptionText",
+          "path": [
+            "Root",
+            "0"
+          ],
+          "original": "The wreck hangs in the sky, pocked with recent gunfire. You and the boarding party don your sky-suits: garments of waxed canvas, lined with felt to protect against the cold of the sky. Two of the crew are whispering as they dress. \"What business did Captain Whitlock have in the Blue Kingdom anyway? Why the devil did we trespass on the districts of the dead?\" You silence him. Now's not the time.",
+          "translation": "这艘残骸悬挂在空中，遍布着新近的弹痕。你和探索队员穿上了潜天装：这种服装以打蜡帆布制成，内衬毡布，以抵御天野的寒冷。两名列车员一边穿戴一边低声私语：\"惠特洛克车长当初为何要去蓝色王国？我们又为何要闯入亡者的辖域？\"你止住了他。现在不是说这个的时候。"
+        }
+      ],
+      "recommendation": "探索残骸时列车员的对话使用一对中文引号。保留对话边界，避免把其他标点一起替换。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 8,
+      "title": "旅游家园的两处招牌文字",
+      "category": "中文引号",
+      "table": "Text/ui.txt",
+      "runtime_key": "This homestead makes a living from tourism: an optimistic trade in the Reach. It has signs boasting of 'glittering wonders', 'open to all'.",
+      "current": "这个家园以旅游业为生：在外野是一个乐观的行业。它的招牌上写着 “闪亮的奇迹”，“向所有人开放”。",
+      "diagnostic": "与快照存在差异，本次没有对应源词条改译",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "132752$VariableDescriptionText",
+          "path": [
+            "Homestead",
+            "91"
+          ],
+          "original": "This homestead makes a living from tourism: an optimistic trade in the Reach. It has signs boasting of 'glittering wonders', 'open to all'.",
+          "translation": "这个家园以旅游业为生：在外野是一个乐观的行业。它的招牌上写着 \"闪亮的奇迹\"，\"向所有人开放\"。"
+        }
+      ],
+      "recommendation": "旅游家园招牌中的“闪亮的奇迹”和“向所有人开放”分别使用一对中文引号。保留两处引号和原有间距。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 9,
+      "title": "Travel",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "Travel",
+      "current": "Travel",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "133247$VariableDescriptionText",
+          "path": [
+            "Travel",
+            "0"
+          ],
+          "original": "Travel",
+          "translation": "Travel"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133248$VariableDescriptionText",
+          "path": [
+            "Travel",
+            "0"
+          ],
+          "original": "Travel",
+          "translation": "旅途中。"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133249$VariableDescriptionText",
+          "path": [
+            "Travel",
+            "0"
+          ],
+          "original": "Travel",
+          "translation": "旅途中"
+        }
+      ],
+      "recommendation": "三个属性分别使用英文、带句号的中文和不带句号的中文。先区分状态名、完整提示和内部值，按属性处理。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 10,
+      "title": "You Commingled your Choirs!",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "You Commingled your Choirs!",
+      "current": "你混合了你的合唱团！",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135948$ChangeDescriptionText",
+          "path": [
+            "25"
+          ],
+          "original": "You Commingled your Choirs!",
+          "translation": "你混合了你的合唱团！"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "135948$LevelDescriptionText",
+          "path": [
+            "25"
+          ],
+          "original": "You Commingled your Choirs!",
+          "translation": "你已混合了你的重唱之音！"
+        }
+      ],
+      "recommendation": "同一属性 135948 的变化说明与等级说明都位于 25 级，分别使用「合唱团」和「重唱之音」。结合两处剧情核对术语，避免混用字段。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 11,
+      "title": "[COMPLETE]Done",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]Done",
+      "current": "[COMPLETE]完成",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "133031$LevelDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]已完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133325$LevelDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "135358$LevelDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "136038$LevelDescriptionText",
+          "path": [
+            "1"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[完成]完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "138941$LevelDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "139299$LevelDescriptionText",
+          "path": [
+            "1"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]完成"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "139881$LevelDescriptionText",
+          "path": [
+            "1"
+          ],
+          "original": "[COMPLETE]Done",
+          "translation": "[COMPLETE]完成"
+        }
+      ],
+      "recommendation": "统一完成标记后仍有「完成」和「已完成」两种正文。按属性和等级核对，不能只按标记等价处理。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 12,
+      "title": "兴奋的颓废者的作品未能出版，他的注意力已经移向新的灵感",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Ebullient Decadent failed to get published, and has moved onto another muse",
+      "current": "[COMPLETE]兴奋的颓废者的作品未能出版，他的注意力已经移向新的灵感",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135223$LevelDescriptionText",
+          "path": [
+            "50"
+          ],
+          "original": "[COMPLETE]The Ebullient Decadent failed to get published, and has moved onto another muse",
+          "translation": "[完成]兴奋的颓废者的作品未能出版，他的注意力已经移向新的灵感"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 13,
+      "title": "兴奋的颓废者的作品出版了，但他从商神宫消失了",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Ebullient Decadent was published, but disappeared from Caduceus",
+      "current": "[COMPLETE]兴奋的颓废者的作品出版了，但他从商神宫消失了",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135223$LevelDescriptionText",
+          "path": [
+            "100"
+          ],
+          "original": "[COMPLETE]The Ebullient Decadent was published, but disappeared from Caduceus",
+          "translation": "[完成]兴奋的颓废者的作品出版了，但他从商神宫消失了"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 14,
+      "title": "悔过的魔鬼决定就此留在你的机车上",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Repentant Devil has become a permanent member of your crew",
+      "current": "[COMPLETE]悔过的魔鬼决定就此留在你的机车上",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "137187$LevelDescriptionText",
+          "path": [
+            "55"
+          ],
+          "original": "[COMPLETE]The Repentant Devil has become a permanent member of your crew",
+          "translation": "[完成]悔过的魔鬼决定就此留在你的机车上"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 15,
+      "title": "悔过的魔鬼成了你在空中巴尼特区最有用的熟人",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Repentant Devil has become your most useful contact at Sky Barnet",
+      "current": "[COMPLETE]悔过的魔鬼成了你在空中巴尼特区最有用的熟人",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "137187$LevelDescriptionText",
+          "path": [
+            "90"
+          ],
+          "original": "[COMPLETE]The Repentant Devil has become your most useful contact at Sky Barnet",
+          "translation": "[完成]悔过的魔鬼成了你在空中巴尼特区最有用的熟人"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 16,
+      "title": "悔过的魔鬼正满腹怨气地住在狼之井",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Repentant Devil is now unhappily housed at the Well of the Wolf",
+      "current": "[COMPLETE]悔过的魔鬼正满腹怨气地住在狼之井",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "137187$LevelDescriptionText",
+          "path": [
+            "80"
+          ],
+          "original": "[COMPLETE]The Repentant Devil is now unhappily housed at the Well of the Wolf",
+          "translation": "[完成]悔过的魔鬼正满腹怨气地住在狼之井"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 17,
+      "title": "悔过的魔鬼如今永久定居在商神宫",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The Repentant Devil now lives permanently at Caduceus",
+      "current": "[COMPLETE]悔过的魔鬼如今永久定居在商神宫",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "137187$LevelDescriptionText",
+          "path": [
+            "70"
+          ],
+          "original": "[COMPLETE]The Repentant Devil now lives permanently at Caduceus",
+          "translation": "[完成]悔过的魔鬼如今永久定居在商神宫"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 18,
+      "title": "陵墓运输总局训诫了车长",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The captain was reprimanded by the Necropolis Line",
+      "current": "[COMPLETE]陵墓运输总局训诫了车长",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135570$LevelDescriptionText",
+          "path": [
+            "10"
+          ],
+          "original": "[COMPLETE]The captain was reprimanded by the Necropolis Line",
+          "translation": "[完成]陵墓运输总局训诫了车长"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 19,
+      "title": "陵墓运输总局接受了车长的说法",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]The captain's account was accepted by the Necropolis Line",
+      "current": "[COMPLETE]陵墓运输总局接受了车长的说法",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135570$LevelDescriptionText",
+          "path": [
+            "15"
+          ],
+          "original": "[COMPLETE]The captain's account was accepted by the Necropolis Line",
+          "translation": "[完成]陵墓运输总局接受了车长的说法"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 20,
+      "title": "你给魔鬼带了一只蜜蜂。她现在也是其中之一了",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]You brought the devil a bee. She is one of them, now",
+      "current": "[COMPLETE]你给魔鬼带了一只蜜蜂。她现在也是其中之一了",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "2.0.7.0/qualities.json",
+          "key": "135949$LevelDescriptionText",
+          "path": [
+            "100"
+          ],
+          "original": "[COMPLETE]You brought the devil a bee. She is one of them, now",
+          "translation": "[完成]你给魔鬼带了一只蜜蜂。她现在也是其中之一了"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "135949$LevelDescriptionText",
+          "path": [
+            "100"
+          ],
+          "original": "[COMPLETE]You brought the devil a bee. She is one of them, now",
+          "translation": "[完成]你给魔鬼带了一只蜜蜂。她现在也是其中之一了"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "135950$LevelDescriptionText",
+          "path": [
+            "100"
+          ],
+          "original": "[COMPLETE]You brought the devil a bee. She is one of them, now",
+          "translation": "[COMPLETE]你给魔鬼带了一只蜜蜂。她现在也是其中之一了"
+        }
+      ],
+      "recommendation": "同一句关于蜜蜂的任务在三个来源中使用了两种完成标记，中文正文完全相同。按标记等价处理即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 21,
+      "title": "你找到了她",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]You found her",
+      "current": "[完成]你找到了她",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "138209$LevelDescriptionText",
+          "path": [
+            "0"
+          ],
+          "original": "[COMPLETE]You found her",
+          "translation": "[COMPLETE]你找到了她"
+        }
+      ],
+      "recommendation": "本地以 [完成] 开头，快照译文以 [COMPLETE] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 22,
+      "title": "你帮助了船夫号上知恩的活死人",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]You have assisted the grateful dead of the Boatman",
+      "current": "[COMPLETE]你帮助了船夫号上知恩的活死人",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "135568$LevelDescriptionText",
+          "path": [
+            "40"
+          ],
+          "original": "[COMPLETE]You have assisted the grateful dead of the Boatman",
+          "translation": "[完成]你帮助了船夫号上知恩的活死人"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 23,
+      "title": "你现在可以到达坚石神像了",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]You may now reach the Adamant Idol",
+      "current": "[COMPLETE]你现在可以到达坚石神像了",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "137398$LevelDescriptionText",
+          "path": [
+            "20"
+          ],
+          "original": "[COMPLETE]You may now reach the Adamant Idol",
+          "translation": "[完成]你现在可以到达坚石神像了"
+        }
+      ],
+      "recommendation": "本地以 [COMPLETE] 开头，快照译文以 [完成] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 24,
+      "title": "你说服了布拉巴宗的一些受压迫的工人加入犹大诗篇教会",
+      "category": "完成标记",
+      "table": "Text/ui.txt",
+      "runtime_key": "[COMPLETE]You persuaded some downtrodden workers at Brabazon to join the Church of the Judas Psalm",
+      "current": "[完成]你说服了布拉巴宗的一些受压迫的工人加入犹大诗篇教会",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "139126$LevelDescriptionText",
+          "path": [
+            "2"
+          ],
+          "original": "[COMPLETE]You persuaded some downtrodden workers at Brabazon to join the Church of the Judas Psalm",
+          "translation": "[COMPLETE]你说服了布拉巴宗的一些受压迫的工人加入犹大诗篇教会"
+        }
+      ],
+      "recommendation": "本地以 [完成] 开头，快照译文以 [COMPLETE] 开头。正文一致，按完成标记规则核对即可。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 25,
+      "title": "her",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "her",
+      "current": "她的",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "penitent_possessive",
+            "0"
+          ],
+          "original": "her",
+          "translation": "她的"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "133374$VariableDescriptionText",
+          "path": [
+            "penitent_object",
+            "0"
+          ],
+          "original": "her",
+          "translation": "她"
+        }
+      ],
+      "recommendation": "属性 133374 中 penitent_possessive 对应「她的」，penitent_object 对应「她」。保留两个变量的区别。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 26,
+      "title": "one",
+      "category": "按上下文核对",
+      "table": "Text/ui.txt",
+      "runtime_key": "one",
+      "current": "一",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/qualities.json",
+          "key": "121348$LevelDescriptionText",
+          "path": [
+            "1"
+          ],
+          "original": "one",
+          "translation": "一"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "132354$VariableDescriptionText",
+          "path": [
+            "test",
+            "1"
+          ],
+          "original": "one",
+          "translation": "one"
+        }
+      ],
+      "recommendation": "121348 的等级说明使用「一」，132354 的 test 分支保留 one。先核实测试分支是否面向玩家，避免全局替换。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 27,
+      "title": "Commingling of Radiances",
+      "category": "物品复数来源",
+      "table": "Text/ui.txt",
+      "runtime_key": "Commingling of Radiances",
+      "current": "辉光交映",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/events.json",
+          "key": "306276$Name",
+          "path": [],
+          "original": "A Commingling of Radiances",
+          "translation": "辉光交映"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "138919$Name",
+          "path": [],
+          "original": "A Commingling of Radiances",
+          "translation": "<b>辉 光 交 映</b>"
+        }
+      ],
+      "recommendation": "建议绑定 NEW/events.json 的 306276$Name，沿用「辉光交映」。属性 138919 的原有粗体与分字间距留在其自身语境。",
+      "suggested_source": "NEW/events.json#306276$Name",
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 28,
+      "title": "Firkin of Red Honeys",
+      "category": "物品复数来源",
+      "table": "Text/ui.txt",
+      "runtime_key": "Firkin of Red Honeys",
+      "current": "一小桶红蜂蜜",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/prospects.json",
+          "key": "138996$Name",
+          "path": [],
+          "original": "Firkin of Red Honey",
+          "translation": "一小桶红蜂蜜"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "138996$Name",
+          "path": [],
+          "original": "Firkin of Red Honey",
+          "translation": "小桶红蜂蜜"
+        }
+      ],
+      "recommendation": "建议绑定 NEW/prospects.json 的 138996$Name，保留「一小桶红蜂蜜」的数量和单位。属性名「小桶红蜂蜜」保持独立。",
+      "suggested_source": "NEW/prospects.json#138996$Name",
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 29,
+      "title": "Trunk of Illicit Literatures",
+      "category": "物品复数来源",
+      "table": "Text/ui.txt",
+      "runtime_key": "Trunk of Illicit Literatures",
+      "current": "一箱非法文学作品",
+      "diagnostic": "同一原文有多种译法",
+      "sources": [
+        {
+          "file": "NEW/prospects.json",
+          "key": "138995$Name",
+          "path": [],
+          "original": "Trunk of Illicit Literature",
+          "translation": "一箱非法文学作品"
+        },
+        {
+          "file": "NEW/qualities.json",
+          "key": "138995$Name",
+          "path": [],
+          "original": "Trunk of Illicit Literature",
+          "translation": "非法文学作品"
+        }
+      ],
+      "recommendation": "建议绑定 NEW/prospects.json 的 138995$Name，保留「一箱非法文学作品」的数量和包装。属性名「非法文学作品」保持独立。",
+      "suggested_source": "NEW/prospects.json#138995$Name",
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 30,
+      "title": "派出侦察兽的按键提示",
+      "category": "界面排版",
+      "table": "Text/ui.txt",
+      "runtime_key": "Press        to send out your scout\r\n(costs Supplies)",
+      "current": "按        派出你的侦察兽\r\n（需消耗补给）",
+      "diagnostic": "本地译法或排版与原有来源不同",
+      "sources": [
+        {
+          "file": "2.0.7.0/ui.json",
+          "key": "asset_d4a393f70ee6989a36dd",
+          "path": [],
+          "original": "Press        to send out your scout\n(costs Supplies)",
+          "translation": "按     派出你的侦察兽\n（需消耗补给）"
+        }
+      ],
+      "recommendation": "侦察兽提示中，游戏原文和现值均预留 8 个空格并使用 CRLF，快照译文有 5 个空格并使用 LF。保留按键间距与现有行尾，再检查不同按键提示是否遮挡正文。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 31,
+      "title": "Hide Advice",
+      "category": "界面排版",
+      "table": "Text/ui.txt",
+      "runtime_key": "Hide\r\nAdvice",
+      "current": "隐藏\n建议",
+      "diagnostic": "与快照存在差异，本次没有对应源词条改译",
+      "sources": [
+        {
+          "file": "2.0.7.0-Addenda/ui-code-steam-2.0.6.454aad8.json",
+          "key": "ui_code_steam_2.0.6.454aad8_61ec3c4260fe",
+          "path": [],
+          "original": "Hide\nAdvice",
+          "translation": "隐藏建议"
+        }
+      ],
+      "recommendation": "保留「隐藏」与「建议」之间的 LF。游戏原文键使用 CRLF，译文当前使用 LF，分别保留。若改译后无法判断断行位置，转人工核对。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    },
+    {
+      "id": 32,
+      "title": "Disable Advice",
+      "category": "界面排版",
+      "table": "Text/ui.txt",
+      "runtime_key": "Disable\r\nAdvice",
+      "current": "禁用\n建议",
+      "diagnostic": "与快照存在差异，本次没有对应源词条改译",
+      "sources": [
+        {
+          "file": "2.0.7.0-Addenda/ui-code-steam-2.0.6.454aad8.json",
+          "key": "ui_code_steam_2.0.6.454aad8_b4381bd62c77",
+          "path": [],
+          "original": "Disable\nAdvice",
+          "translation": "禁用建议"
+        }
+      ],
+      "recommendation": "保留「禁用」与「建议」之间的 LF。游戏原文键使用 CRLF，译文当前使用 LF，分别保留。若改译后无法判断断行位置，转人工核对。",
+      "suggested_source": null,
+      "status": "保留现值，建议尚未应用"
+    }
+  ]
+}

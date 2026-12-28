@@ -1,0 +1,397 @@
+[
+  {
+    "key": "132977$LevelDescriptionText",
+    "original": "{\"1\":\"The Parsimonious Chairman has a task for you\",\"5\":\"You are to travel to New Winchester and deliver a vial of honey to the Round Table\",\"10\":\"You have rejected the Parsimonious Chairman's proposal\",\"25\":\"You successfully sabotaged the Parsimonious Chairman's scheme\",\"15\":\"You were unable to reach the Ironical Reformist; report back to the Parsimonious Chairman\",\"20\":\"You successfully sabotaged the Ironical Reformist's rally; report back to the Parsimonious Chairman\",\"30\":\"[COMPLETE]The Parsimonious Chairman was pleased with your work\",\"35\":\"[COMPLETE]The Parsimonious Chairman was displeased with your work\"}",
+    "translation": "{\"1\":\"吝啬鬼主席有事找你\",\"5\":\"你要前往新温彻斯特，给圆桌会议送瓶蜂蜜\",\"10\":\"你拒绝了吝啬鬼主席的提议\",\"25\":\"你把吝啬鬼主席的计划搞砸了\",\"15\":\"没联系上尖酸刻薄的改革家\",\"20\":\"你成功搅黄了改革家的集会\",\"30\":\"[COMPLETE]吝啬鬼主席对你的工作挺满意\",\"35\":\"[COMPLETE]吝啬鬼主席对你的工作很不满意\"}"
+  },
+  {
+    "key": "133050$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought the wings of a Chorister Bee\",\"2\":\"You have collected the wings of a Chorister Bee for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要唱诗蜂的翅膀\",\"2\":\"你已经为淡漠的研究员收集了唱诗蜂的翅膀\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133051$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought the stomach of a Cantankeri\",\"2\":\"You have collected the stomach of a Cantankeri for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要顽固虱的胃\",\"2\":\"你已经为淡漠的研究员收集了顽固虱的胃\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133052$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought a pen of a Scrive Spinster\",\"2\":\"You have collected a pen of a Scrive Spinster for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要纺书人的一支笔\",\"2\":\"你已经为淡漠的研究员收集了纺书人的一支笔\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133053$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought some ligaments of a Guest\",\"2\":\"You have collected some ligaments of a Guest for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要一些寄客虫的韧带\",\"2\":\"你已经为淡漠的研究员收集了一些寄客虫的韧带\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133054$LevelDescriptionText",
+    "original": "{\"2\":\"You have collected ants for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\",\"1\":\"The Phlegmatic Researcher has requested that he be brought ants from a homestead\"}",
+    "translation": "{\"2\":\"你已经为淡漠的研究员收集了蚂蚁。\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品。\",\"1\":\"淡漠的研究员需要从宅地获得的蚂蚁。\"}"
+  },
+  {
+    "key": "133055$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought a Fungal Crinoline\",\"2\":\"You have collected a Fungal Crinoline for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要真菌的裙撑\",\"2\":\"你已经为淡漠的研究员收集了真菌的裙撑\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133057$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought ice from Old Tom's Well\",\"2\":\"You have collected ice from Old Tom's Well for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要老汤姆井的冰块\",\"2\":\"你已经为淡漠的研究员收集了老汤姆井的冰块\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133058$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought a Traitor's Wood mandrake\",\"2\":\"You have collected a Traitor's Wood mandrake for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要一株叛徒之林的曼德拉草\",\"2\":\"你已经为淡漠的研究员收集了一株叛徒之林的曼德拉草\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133059$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought Hybras Pus\",\"2\":\"You have collected Hybras Pus for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要海波拉脓液\",\"2\":\"你已经为淡漠的研究员收集了海波拉脓液\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133060$LevelDescriptionText",
+    "original": "{\"1\":\"The Phlegmatic Researcher has requested that he be brought a cutting of the Titanian petal\",\"2\":\"You have collected a cutting of the Titanian petal for the Phlegmatic Researcher\",\"3\":\"[COMPLETE]The Phlegmatic Researcher has what he needs for his research\"}",
+    "translation": "{\"1\":\"淡漠的研究员需要狄坦妮娅花瓣的切片\",\"2\":\"你已经为淡漠的研究员收集了狄坦妮娅花瓣的切片\",\"3\":\"[COMPLETE]淡漠的研究员获得了他研究所需的物品\"}"
+  },
+  {
+    "key": "133112$LevelDescriptionText",
+    "original": "{\"1\":\"Deliver Verdant Encouragement to New Winchester\",\"2\":\"Deliver Verdant Encouragement to Port Prosper\",\"3\":\"[COMPLETE]You have delivered the Verdant Encouragement. Return to the Reserve for more things to export\"}",
+    "translation": "{\"1\":\"将翠树催长剂交付到新温彻斯特。\",\"2\":\"将翠树催长剂交付到兴荣港。\",\"3\":\"[COMPLETE]你已交付了翠树催长剂。返回保护区获取更多出口物。\"}"
+  },
+  {
+    "key": "133333$LevelDescriptionText",
+    "original": "{\"0\":\"You are investigating\",\"20\":\"You should check on Melusine\",\"1\":\"Someone on Lustrum may know more about the Ambiguous Shard\",\"3\":\"Bring Melusine a Pane of Stained Glass, a Crate of Munitions and some Bronzewood\",\"5\":\"You can now explore the Singing Caves with Melusine\",\"25\":\"[COMPLETE]Your investigation is over\",\"10\":\"You have found something in the Mother of Mountains\"}",
+    "translation": "{\"0\":\"你正在调查\",\"20\":\"你应该去看看梅露齐娜\",\"1\":\"也许伍载镇里的某人对这块意义不明的碎片有更多了解\",\"3\":\"给梅露齐娜带去一块彩色玻璃、一箱弹药以及一些青铜木\",\"5\":\"你现在可以与梅露齐娜一起探索唱歌的洞穴\",\"25\":\"[COMPLETE]你的调查结束了\",\"10\":\"你在群山之母内部找到了一些东西\"}"
+  },
+  {
+    "key": "133356$LevelDescriptionText",
+    "original": "{\"1\":\"You have arrived at Carillon\",\"10\":\"You have met the Presiding Deviless\",\"40\":\"The Curate awaits in the Bell Garden\",\"20\":\"You have spoken with the Presiding Deviless\",\"35\":\"The Curate in the Gaslight Terrace needs freeing\",\"50\":\"The Curate has disclosed the secret of a Spirifer; find them in Carillon Centre, or return to the Deviless\",\"30\":\"You have learned what happens at Carillon; the Deviless would like you to find a Devil in the Gaslight Terrace\",\"70\":\"[COMPLETE]The Spirifer has joined your crew\",\"150\":\"[COMPLETE]The Spirifer has been cast out of Carillon\",\"80\":\"You have chosen to reveal the Spirifer to the Presiding Deviless\",\"60\":\"[COMPLETE]You have blackmailed a Spirifer\",\"100\":\"Watch the casting out of the Spirifer from Carillon\"}",
+    "translation": "{\"1\":\"你已抵达钟琴区\",\"10\":\"你已面见女魔鬼主管\",\"40\":\"教士正在鸣钟花园等候\",\"20\":\"你已与女魔鬼主管交谈\",\"35\":\"需要解救被困在煤气灯区的教士\",\"50\":\"司铎透露了灵贩的秘密。请前往钟琴中心搜寻，或返回女魔鬼主管处\",\"30\":\"你已了解钟琴区发生的事件；女魔鬼主管希望你前往煤气灯区寻找魔鬼\",\"70\":\"[COMPLETE]灵贩已加入你的列车员\",\"150\":\"[COMPLETE]灵贩已被逐出钟琴区\",\"80\":\"你已选择向女魔鬼主管揭露灵贩的身份\",\"60\":\"[COMPLETE]你成功勒索了一名灵贩\",\"100\":\"观看灵贩被驱逐出钟琴区的仪式\"}"
+  },
+  {
+    "key": "133361$LevelDescriptionText",
+    "original": "{\"1\":\"Assist a Penitent Ape by donating five Penance: Inescapable Truth or five Penance: Excess\",\"2\":\"[COMPLETE]You have assisted a Penitent Ape\"}",
+    "translation": "{\"1\":\"协助忏悔的猿猴，捐赠五个不可避真理的忏悔或是五个盈余的忏悔\",\"2\":\"[COMPLETE]你协助了忏悔的猿猴\"}"
+  },
+  {
+    "key": "133362$LevelDescriptionText",
+    "original": "{\"1\":\"Assist a Hellish Penitent by donating five Penance: Inescapable Truth, or five Penance: Endurance\",\"2\":\"[COMPLETE]You assisted a Hellish Penitent\"}",
+    "translation": "{\"1\":\"协助地狱忏悔者，捐赠五个不可避真理的忏悔或是五个忍耐的忏悔\",\"2\":\"[COMPLETE]你协助了地狱忏悔者\"}"
+  },
+  {
+    "key": "134285$LevelDescriptionText",
+    "original": "{\"10\":\"Visit Perdurance and locate the Presumptive Heiress\",\"100\":\"Return the Presumptive Heiress to her mother at the Serene Mausoleum\",\"13\":\"Approach the Heiress in the evening to plan her escape\",\"15\":\"The Heiress won't leave without her sister. Find the Counsellor's agent at Perdurance and seek advice\",\"30\":\"Make your escape at the end of the evening\",\"300\":\"Return the Luckless Sister to her mother at the Most Serene Mausoleum\",\"1300\":\"[COMPLETE]You have returned the Luckless Sister to the Macabre Counsellor\",\"1100\":\"[COMPLETE]You have returned the Presumptuous Heiress to the Macabre Counsellor\"}",
+    "translation": "{\"10\":\"前往琥珀宫并找到傲慢的女继承人\",\"100\":\"前往圣宁墓，将傲慢的女继承人送回她母亲身边\",\"13\":\"傍晚时分接近女继承人，规划她的逃跑计划\",\"15\":\"女继承人要求和她姐姐一起离开。找到恐怖顾问的密探并寻求建议\",\"30\":\"在傍晚结束时逃跑\",\"300\":\"前往圣宁墓，将不幸的姐姐送回她母亲身边\",\"1300\":\"[COMPLETE]你已将不幸的姐姐送回恐怖顾问处\",\"1100\":\"[COMPLETE]你已将傲慢的女继承人送回恐怖顾问处\"}"
+  },
+  {
+    "key": "134287$LevelDescriptionText",
+    "original": "{\"10\":\"Find a way to smuggle someone out of Perdurance\",\"20\":\"When passing through the tunnels after evening, look for a hidden passage\",\"30\":\"[COMPLETE]You have located an escape route through the Governesses' passages, between Evening and the Parlour\"}",
+    "translation": "{\"10\":\"想办法把人偷偷运出琥珀宫\",\"20\":\"在傍晚后通过隧道时，寻找一条隐藏的通道\",\"30\":\"[COMPLETE]你在傍晚和客厅之间找到了一条穿过宫廷特工密道的逃生路线\"}"
+  },
+  {
+    "key": "134814$LevelDescriptionText",
+    "original": "{\"1\":\"Present 3 Ministry-Stamped Permits to the Broken Steward on the Clockwork Sun\",\"2\":\"Wait until the Half-Glass Empty is ready to talk to you\",\"3\":\"Destroy the Half-Glass Empty\",\"4\":\"Deliver the Half-Glass Empty to Carillon\",\"5\":\"[COMPLETE]You delivered the Half-Glass Empty to Carillon\",\"6\":\"[COMPLETE]The Half-Glass Empty perished\"}",
+    "translation": "{\"1\":\"将三张公德部盖章的许可证交给发条太阳上的心力交瘁的总管\",\"2\":\"等待一段时间，直到半玻璃化的空壳人愿意与你交谈\",\"3\":\"摧毁半玻璃化的空壳人\",\"4\":\"将半玻璃化的空壳人带到钟琴区\",\"5\":\"[COMPLETE]你把半玻璃化的空壳人留在了钟琴区\",\"6\":\"[COMPLETE]半玻璃化的空壳人逝去了\"}"
+  },
+  {
+    "key": "135223$LevelDescriptionText",
+    "original": "{\"1\":\"The Ebullient Decadent wants you to take his poem to Storridges in London\",\"5\":\"Storridges was not amused by the poem\",\"15\":\"Storridges agreed to publish the poem! Return to the Ebullient Decadent on Caduceus to deliver the good news\",\"50\":\"[COMPLETE]The Ebullient Decadent failed to get published, and has moved onto another muse\",\"100\":\"[COMPLETE]The Ebullient Decadent was published, but disappeared from Caduceus\"}",
+    "translation": "{\"1\":\"兴奋的颓废者希望你把他的诗带到伦敦的斯托里奇那里去\",\"5\":\"斯托里奇并没有被这首诗所惊艳\",\"15\":\"斯托里奇同意出版这首诗！回到商神宫上的兴奋的颓废者那里去传达这个好消息！\",\"50\":\"[COMPLETE]兴奋的颓废者的作品未能出版，他的注意力已经移向新的灵感\",\"100\":\"[COMPLETE]兴奋的颓废者的作品出版了，但他从商神宫消失了\"}"
+  },
+  {
+    "key": "135229$LevelDescriptionText",
+    "original": "{\"1\":\"You are drawing closer to the roses. Give of yourself as they fade\",\"3\":\"You have given enough to the roses. Approach the Thorn-Maiden on your next visit\",\"2\":\"You have given more to the rose\",\"5\":\"[COMPLETE]You have pierced the heart of Caduceus and seen the garden behind the glass\"}",
+    "translation": "{\"1\":\"你离玫瑰越来越近了。在它们凋零时献出你自己\",\"3\":\"你已为玫瑰付出了够多的东西。在你的下一次拜访时接近荆棘处女\",\"2\":\"你已为玫瑰付出更多东西了\",\"5\":\"[COMPLETE]你已穿过商神宫的心脏并见到玻璃后的花园\"}"
+  },
+  {
+    "key": "135427$LevelDescriptionText",
+    "original": "{\"1\":\"Reach Port Prosper and return to the Rochester Club within 30 days\",\"2\":\"Reach Titania and return to the Rochester Club within 30 days\",\"3\":\"Reach Lustrum and return to the Rochester Club within 30 days\",\"4\":\"Reach the Clockwork Sun and return to the Rochester Club within 15 days\",\"5\":\"Reach Worlebury-juxta-Mare and return to the Rochester Club within 15 days\",\"6\":\"Reach the Floating Parliament and return to the Rochester Club within 15 days\",\"7\":\"Reach Caduceus and return to the Rochester Club within 60 days\",\"8\":\"Reach Langley Hall and return to the Rochester Club within 60 days\",\"9\":\"Reach the House of Rods and Chains and return to the Rochester Club within 60 days\",\"0\":\"[COMPLETE]Your race is over\"}",
+    "translation": "{\"1\":\"在30天内，抵达兴荣港并返回罗切斯特俱乐部\",\"2\":\"在30天内，抵达狄坦妮娅并返回罗切斯特俱乐部\",\"3\":\"在30天内，抵达伍载镇并返回罗切斯特俱乐部\",\"4\":\"在15天内，抵达发条太阳并返回罗切斯特俱乐部\",\"5\":\"在15天内，抵达滨海沃伯瑞并返回罗切斯特俱乐部\",\"6\":\"在15天内，抵达浮空议院并返回罗切斯特俱乐部\",\"7\":\"在60天内，抵达商神宫并返回罗切斯特俱乐部\",\"8\":\"在60天内，抵达兰利厅并返回罗切斯特俱乐部\",\"9\":\"在60天内，抵达链杆之屋并返回罗切斯特俱乐部\",\"0\":\"[COMPLETE]你的赛程结束了\"}"
+  },
+  {
+    "key": "135432$LevelDescriptionText",
+    "original": "{\"10\":\"The cult has another task for you\",\"11\":\"Take leaflets to the Stair to the Sea, near Avid Horizon. You will need to be embraced by the Displeased for any to accept the cult's word\",\"20\":\"The cult has one more task for you\",\"1\":\"The cult seeks new blood from Worlebury-juxta-Mare\",\"5\":\"Return to the church in the Off Season for your reward\",\"15\":\"Return to the cult in the Off Season to report your success\",\"25\":\"Commune with the Fluke in the mists\",\"99\":\"[COMPLETE]You've done as the Parson, as the Scorn Fluke wished. Somehow this will help the cult prosper\"}",
+    "translation": "{\"10\":\"邪教还有另一项任务交给你\",\"11\":\"将传单带往渴求之地平线\",\"20\":\"邪教还有另一项任务交给你。\",\"1\":\"邪教正从滨海沃伯瑞寻找新信众\",\"5\":\"在淡季返回教堂领取你的报酬\",\"15\":\"在淡季返回邪教，汇报你的成果\",\"25\":\"在迷雾中与锚虫共鸣\",\"99\":\"[COMPLETE]你已如牧师所愿，如藐视锚虫所愿地完成了任务。这将以某种方式协助邪教繁荣昌盛\"}"
+  },
+  {
+    "key": "135435$LevelDescriptionText",
+    "original": "{\"11\":\"Visit the Clockwork Sun and request assistance from the Dazzled Sequencer\",\"99\":\"You unleashed a Clockwork Bomb on the Scorn Fluke\",\"25\":\"Chase the Fluke away from Worlebury-juxta-Mare\",\"1\":\"The Bureau would like you to take steps to combat the cult in the Off Season\",\"10\":\"The Bureau has another task for you\",\"5\":\"Return to the Bureau in Worlebury-juxta-Mare to collect your reward\",\"100\":\"[COMPLETE]You helped the Bureau of Entertainments devastate the Off Season's cult\",\"15\":\"Return to the Bureau of Entertainments with your... assistance\",\"20\":\"The Bureau of Entertainments has one more task for you\"}",
+    "translation": "{\"11\":\"前往发条太阳，请求目眩的新秩序者的协助\",\"99\":\"你对藐视锚虫使用了一个发条炸弹\",\"25\":\"将锚虫驱逐出滨海沃伯瑞\",\"1\":\"娱乐局希望你采取措施，打击淡季的邪教\",\"10\":\"娱乐局还有另一项任务给你\",\"5\":\"返回滨海沃伯瑞的娱乐局，领取你的奖励\",\"100\":\"[COMPLETE]你帮助娱乐局摧毁了淡季的邪教\",\"15\":\"带着你的……援助返回事务局\",\"20\":\"娱乐局还有最后一项任务给你\"}"
+  },
+  {
+    "key": "135447$LevelDescriptionText",
+    "original": "{\"1\":\"Assist the cult with their ritual on the Worlebury beach\",\"0\":\"[COMPLETE]The ritual is complete. But there will always be others to be performed\"}",
+    "translation": "{\"1\":\"协助邪教组织在滨海沃伯瑞海滩举行仪式\",\"0\":\"[COMPLETE]仪式已经完成。但总是会有其他的仪式要进行\"}"
+  },
+  {
+    "key": "135568$LevelDescriptionText",
+    "original": "{\"1\":\"You have entered the Wreck of the Boatman\",\"20\":\"The dead walk on the Boatman, and crew it yet\",\"6\":\"You have discovered the fate of the Boatman's crew\",\"7\":\"You are not alone\",\"10\":\"You have discovered the dead that walk the Boatman\",\"5\":\"You have entered the hold\",\"40\":\"[COMPLETE]You have assisted the grateful dead of the Boatman\"}",
+    "translation": "{\"1\":\"你已进入船夫号的残骸\",\"20\":\"活死人在船夫号中徘徊，并接管了机车\",\"6\":\"你发现了船夫号成员的经历\",\"7\":\"附近还有别人。\",\"10\":\"你发现了在船夫号里徘徊的活死人\",\"5\":\"你已进入货舱\",\"40\":\"[COMPLETE]你帮助了船夫号上知恩的活死人\"}"
+  },
+  {
+    "key": "135569$LevelDescriptionText",
+    "original": "{\"1\":\"You are escorting the Boatman's passengers home to London\",\"10\":\"[COMPLETE]The dead have passed on to resume their lives in London\",\"20\":\"[COMPLETE]The dead have passed on to resume their lives in London, though many were vitrified during the journey\"}",
+    "translation": "{\"1\":\"你已将船夫号的成员送回了伦敦\",\"10\":\"[COMPLETE]活死人们在伦敦重新开始了自己的生活\",\"20\":\"[COMPLETE]尽管许多活死人在旅途中化为了玻璃，余下的人在伦敦重新开始了自己的生活\"}"
+  },
+  {
+    "key": "135570$LevelDescriptionText",
+    "original": "{\"1\":\"You are escorting the crew of the Boatman to the Most Serene Mausoleum\",\"10\":\"[COMPLETE]The captain was reprimanded by the Necropolis Line\",\"15\":\"[COMPLETE]The captain's account was accepted by the Necropolis Line\"}",
+    "translation": "{\"1\":\"你正护送船夫号的成员前往圣宁墓\",\"10\":\"[COMPLETE]陵墓运输总局训诫了车长\",\"15\":\"[COMPLETE]陵墓运输总局接受了车长的说法\"}"
+  },
+  {
+    "key": "135754$LevelDescriptionText",
+    "original": "{\"1\":\"You have entered the Wreck of the Parzifal\",\"5\":\"You must reach the engine room of the Parzifal\",\"10\":\"You must enter the engine room\",\"30\":\"You have entered the engine room\",\"40\":\"Speak to the Lt Commander to discover the fate of the Parzifal\",\"60\":\"[COMPLETE]You have uncovered the mystery of the Wreck of the Parzifal\"}",
+    "translation": "{\"1\":\"你已进入帕西法尔号的残骸\",\"5\":\"你需要抵达帕西法尔号的引擎室\",\"10\":\"你必须进入引擎室\",\"30\":\"你已经进入了引擎室\",\"40\":\"与上尉交谈，揭示帕西法尔的命运\",\"60\":\"[COMPLETE]你已揭开帕西法尔号残骸之谜\"}"
+  },
+  {
+    "key": "135932$LevelDescriptionText",
+    "original": "{\"11\":\"One of the Ringbreaker Urchins wants you to steal some chocolate from the Valkyrie, Sigrid\",\"13\":\"You have been asked to find a lost lover in the monastery of Achlys\",\"1\":\"You are on the look-out for work in town\",\"12\":\"You have been asked to find a Captain in the marsh\",\"20\":\"[COMPLETE]But you have no more odd-jobs in Achlys\"}",
+    "translation": "{\"11\":\"其中一个破戒者顽童想要你从女武神西格丽德那里偷一些巧克力\",\"13\":\"有人要你在埃克吕斯修道院寻找一位失落的爱人\",\"1\":\"你正在城里寻找工作\",\"12\":\"有人要你在沼泽地里寻找一位车长\",\"20\":\"[COMPLETE]但你在埃克吕斯已经找不到零工了\"}"
+  },
+  {
+    "key": "135949$LevelDescriptionText",
+    "original": "{\"10\":\"You have agreed to take her there\",\"20\":\"She has asked you to bring her a chorister bee. You'll need to defeat a swarm in battle, lure one into a cage with nectar and return to the Well of the Wolf\",\"100\":\"[COMPLETE]You brought the devil a bee. She is one of them, now\",\"30\":\"You have captured a live chorister bee for the Abstemious Devil. Return to the Well of the Wolf\"}",
+    "translation": "{\"10\":\"你已同意将她带往那里\",\"20\":\"她要求你带给她一只唱诗蜂。你需要在战斗中击败蜂群，用唱诗蜂蜜将其中一只诱入笼中，然后返回狼之井\",\"100\":\"[COMPLETE]你给魔鬼带了一只蜜蜂。她现在也是其中之一了\",\"30\":\"你已为禁欲的魔鬼捕获一只活体唱诗蜂。返回狼之井\"}"
+  },
+  {
+    "key": "136038$LevelDescriptionText",
+    "original": "{\"1\":\"[COMPLETE]Done\"}",
+    "translation": "{\"1\":\"[COMPLETE]完成\"}"
+  },
+  {
+    "key": "136057$LevelDescriptionText",
+    "original": "{\"1\":\"Find the kitchen of Langley Hall\",\"10\":\"[COMPLETE]The cook has given you a pair of dancing shoes given to her by Lord Langley\"}",
+    "translation": "{\"1\":\"找到兰利厅的厨房\",\"10\":\"[COMPLETE]厨师将兰利勋爵送给她的舞鞋给了你\"}"
+  },
+  {
+    "key": "136062$LevelDescriptionText",
+    "original": "{\"1\":\"You'll need to find the Laundry Cupboard in Langley Hall\",\"10\":\"[COMPLETE]You found a painting of Lord Langley and another man dancing\"}",
+    "translation": "{\"1\":\"你需要找到兰利厅的洗衣房\",\"10\":\"[COMPLETE]你发现了一幅兰利勋爵和另一个人跳舞的画\"}"
+  },
+  {
+    "key": "136063$LevelDescriptionText",
+    "original": "{\"1\":\"Lord Langley was known to favour a particular armchair in the Lounge\",\"10\":\"[COMPLETE]You discovered a map leading to the Study on the sixtieth stair\"}",
+    "translation": "{\"1\":\"众所周知，兰利勋爵喜欢坐在休息室的某张扶手椅上\",\"10\":\"[COMPLETE]你发现了一张通向第六十级台阶上的书房的地图\"}"
+  },
+  {
+    "key": "136065$LevelDescriptionText",
+    "original": "{\"1\":\"To find the friend, you'll need to find the Drawing Room\",\"10\":\"[COMPLETE]Langley's friend holds his soul\"}",
+    "translation": "{\"1\":\"要找到这位朋友，你需要找到客厅\",\"10\":\"[COMPLETE]兰利的友人令他魂牵梦萦\"}"
+  },
+  {
+    "key": "136708$LevelDescriptionText",
+    "original": "{\"1\":\"Mr Menagerie has left New Winchester\",\"2\":\"Mr Menagerie has left Polmear & Plenty's Inconceivable Circus\",\"3\":\"Mr Menagerie has left Port Avon\",\"4\":\"Mr Menagerie has left the Royal Society\",\"5\":\"Mr Menagerie has left London\",\"6\":\"Mr Menagerie has left the House of Rods and Chains\",\"7\":\"Mr Menagerie has left Caduceus\",\"8\":\"[COMPLETE]Mr Menagerie has settled at New Winchester\"}",
+    "translation": "{\"1\":\"百兽先生已离开新温彻斯特\",\"2\":\"百兽先生已离开波尔梅尔&普伦蒂的不可思议马戏团\",\"3\":\"百兽先生已离开埃文村\",\"4\":\"百兽先生已离开皇家学会\",\"5\":\"百兽先生已离开伦敦\",\"6\":\"百兽先生已离开链杆之屋\",\"7\":\"百兽先生已离开商神宫\",\"8\":\"[COMPLETE]百兽先生已定居在新温彻斯特\"}"
+  },
+  {
+    "key": "136827$LevelDescriptionText",
+    "original": "{\"1\":\"Travel to Port Avon\",\"10\":\"[COMPLETE]You drove the Tacketies out of the ruins of Port Avon\",\"5\":\"[COMPLETE]You warned the Tacketies, so that they can dig at Port Avon with impunity\"}",
+    "translation": "{\"1\":\"前往埃文村\",\"10\":\"[COMPLETE]你把钉鞋党赶出了埃文村的废墟\",\"5\":\"[COMPLETE]你警告了钉鞋党人，使他们在挖掘埃文村后逃脱惩罚\"}"
+  },
+  {
+    "key": "136996$LevelDescriptionText",
+    "original": "{\"10\":\"The Horological Office at London may be able to tell you more\",\"20\":\"[COMPLETE]The Horological Office will reward you for closing Wefts of Unravelling Time. You can requisition the necessary equipment from them for a small deposit\"}",
+    "translation": "{\"10\":\"伦敦的时计部或许能告诉你更多信息\",\"20\":\"[COMPLETE]时计部会为你修复的解开时间纬线提供奖励。只需支付少量押金，你便可以向他们索取所需的设备\"}"
+  },
+  {
+    "key": "137014$LevelDescriptionText",
+    "original": "{\"0\":\"You need to bring back a Chorister trophy to the hunting club in Port Avon\",\"1\":\"You need to bring back a Chorister trophy to the hunting club in Port Avon\",\"3\":\"[COMPLETE]You have delivered a Chorister trophy\",\"2\":\"You have collected a Chorister trophy. Take it back to Port Avon\"}",
+    "translation": "{\"0\":\"你需要将一个唱诗蜂战利品带给埃文村的狩猎俱乐部\",\"1\":\"你需要将一个唱诗蜂战利品带给埃文村的狩猎俱乐部\",\"3\":\"[COMPLETE]你已交出一个唱诗蜂战利品\",\"2\":\"你取得了一个唱诗蜂战利品。将它带到埃文村\"}"
+  },
+  {
+    "key": "137015$LevelDescriptionText",
+    "original": "{\"0\":\"You need to bring back a Scrive-Spinster trophy to the hunting club in Port Avon\",\"1\":\"You need to bring back a Scrive-Spinster trophy to the hunting club in Port Avon\",\"2\":\"You have collected a Scrive-Spinster trophy. Take it back to Port Avon\",\"3\":\"[COMPLETE]You have delivered a Scrive-Spinster trophy\"}",
+    "translation": "{\"0\":\"你需要将一个纺书人战利品带给埃文村的狩猎俱乐部\",\"1\":\"你需要将一个纺书人战利品带给埃文村的狩猎俱乐部\",\"2\":\"你取得了一个纺书人战利品。将它带到埃文村\",\"3\":\"[COMPLETE]你已交出一个纺书人战利品\"}"
+  },
+  {
+    "key": "137065$LevelDescriptionText",
+    "original": "{\"70\":\"Somehow, the Signalman has vanished. A newspaper clipping left in his cabin refers to a previously undiscovered fifth signal box in the vicinity of Hybras\",\"60\":\"The Signalman needs nothing from you at the moment. Be patient\",\"10\":\"The Signalman wants to go on a lengthy tour of the Reach. Accumulate six Reach port reports and speak to him again\",\"20\":\"The Signalman wants to visit an old friend at London's Steam & Sapphire yards\",\"30\":\"The Signalman wants you to show him Albion. Accumulate five Albion port reports and speak to him again\",\"40\":\"The Signalman wants to visit a Quixotic Squire, near the Ministry of Public Decency in London\",\"45\":\"The Signalman is in search of a Quixotic Squire, who retired to Port Avon\",\"55\":\"The Signalman has been away from his duty for a long time. He would like to visit each of the four signal boxes of the Isambard Line, in the Reach\",\"100\":\"[COMPLETE]The story of the Signalman is concluded\",\"50\":\"The Signalman has sunk into surliness. Speak to him to try to find a way to raise his spirits\"}",
+    "translation": "{\"70\":\"信号员不知所踪。他的车舱里留下一张报纸剪报，提到海波拉附近尚未发现的第五座信号箱\",\"60\":\"信号员目前不需要任何帮助。请耐心等待\",\"10\":\"信号员希望进行一次漫长的外野巡游。收集六份外野的车站报告后，再与他交谈\",\"20\":\"信号员想前往伦敦的蒸汽&蓝宝石机车场，探望一位老朋友\",\"30\":\"信号员想看看阿尔比恩的风景。收集五份阿尔比恩的车站报告后，再与他交谈\",\"40\":\"信号员想拜访一位异想天开的乡绅，他位于伦敦的公德部附近\",\"45\":\"信号员正在寻找那位异想天开的乡绅，他已经退隐至埃文村\",\"55\":\"信号员离岗已久。他希望走访位于外野的伊桑巴德航线上的四座信号箱\",\"100\":\"[COMPLETE]信号员的故事已经落幕\",\"50\":\"信号员变得郁郁寡欢。与你交谈或许能让他振作起来\"}"
+  },
+  {
+    "key": "137176$LevelDescriptionText",
+    "original": "{\"20\":\"[COMPLETE]There was no sign of it in Worlebury-juxta-Mare\",\"1\":\"[COMPLETE]There was no sign of it in Worlebury-juxta-Mare\"}",
+    "translation": "{\"20\":\"[COMPLETE]滨海沃伯瑞没有任何踪迹\",\"1\":\"[COMPLETE]滨海沃伯瑞没有任何踪迹\"}"
+  },
+  {
+    "key": "137187$LevelDescriptionText",
+    "original": "{\"5\":\"He's killed someone on board your locomotive. You need to understand why\",\"10\":\"He's killed someone on board your locomotive. You've had words\",\"20\":\"The Repentant Devil wishes to visit Carillon, London, and the Well of the Wolf to discover who is after him\",\"40\":\"The Repentant Devil has decided to retire, ideally to Caduceus\",\"50\":\"The Repentant Devil has decided to remain a fugitive on your locomotive, and take action for the Liberation\",\"25\":\"Your occasional lover the Repentant Devil wishes to discover who is after him\",\"30\":\"The Judgement of the Blue Kingdom is pursuing the Repentant Devil. Now you must discuss the matter\",\"70\":\"[COMPLETE]The Repentant Devil now lives permanently at Caduceus\",\"80\":\"[COMPLETE]The Repentant Devil is now unhappily housed at the Well of the Wolf\",\"90\":\"[COMPLETE]The Repentant Devil has become your most useful contact at Sky Barnet\",\"55\":\"[COMPLETE]The Repentant Devil has become a permanent member of your crew\",\"60\":\"The Repentant Devil has decided to serve at Sky Barnet. Drop him at the Toll Tower\"}",
+    "translation": "{\"5\":\"他在你的机车上杀了人。你需要了解原因\",\"10\":\"他在你的机车上杀了人。你已和他讨论过此事\",\"20\":\"悔过的魔鬼希望访问钟琴区、伦敦和狼之井，从而找出是谁在跟踪他\",\"40\":\"悔过的魔鬼决定退休，最好能去商神宫\",\"50\":\"悔过的魔鬼决定在你的机车上继续流亡，为黑夜解放事业而行动\",\"25\":\"你的临时情人，悔过的魔鬼，希望能找出是谁在跟踪他\",\"30\":\"蓝色王国的司命正在追寻悔过的魔鬼。现在，你们得谈谈\",\"70\":\"[COMPLETE]悔过的魔鬼如今永久定居在商神宫\",\"80\":\"[COMPLETE]悔过的魔鬼正满腹怨气地住在狼之井\",\"90\":\"[COMPLETE]悔过的魔鬼成了你在空中巴尼特区最有用的熟人\",\"55\":\"[COMPLETE]悔过的魔鬼决定就此留在你的机车上\",\"60\":\"悔过的魔鬼决定在空中巴尼特区任职。把他送到渡灵塔\"}"
+  },
+  {
+    "key": "137190$LevelDescriptionText",
+    "original": "{\"10\":\"Visit the Well of the Wolf with the Repentant Devil\",\"20\":\"[COMPLETE]You have visited the Well of the Wolf with the Repentant Devil\"}",
+    "translation": "{\"10\":\"与悔过的魔鬼一同访问狼之井\",\"20\":\"[COMPLETE]你已经和悔过的魔鬼一起访问了狼之井\"}"
+  },
+  {
+    "key": "137191$LevelDescriptionText",
+    "original": "{\"10\":\"Visit the Baroness of Hell with the Repentant Devil\",\"20\":\"[COMPLETE]You've visited a Baroness of Hell with the Repentant Devil\"}",
+    "translation": "{\"10\":\"与悔过的魔鬼一起拜访地狱的男爵夫人.\",\"20\":\"[COMPLETE]你已经与悔过的魔鬼一起拜访了地狱的男爵夫人\"}"
+  },
+  {
+    "key": "137398$LevelDescriptionText",
+    "original": "{\"1\":\"Recover the means of reaching the Idol in Piranesi or Caduceus\",\"20\":\"[COMPLETE]You may now reach the Adamant Idol\",\"10\":\"You have the means. Return to the Brazen Brigade\"}",
+    "translation": "{\"1\":\"找到到达皮拉内西或商神宫神像的方法\",\"20\":\"[COMPLETE]你现在可以到达坚石神像了\",\"10\":\"你有办法了。返回黄铜大队\"}"
+  },
+  {
+    "key": "137400$LevelDescriptionText",
+    "original": "{\"1\":\"Find the Drummer in Caduceus. Learn its mysteries first\",\"10\":\"[COMPLETE]You have learned the dance of the Drummer's beat. Return to the Brazen Brigade\"}",
+    "translation": "{\"1\":\"在商神宫中找到鼓手。先习得它的奥秘。\",\"10\":\"[COMPLETE]你已习得鼓手的节拍之舞。返回黄铜大队。\"}"
+  },
+  {
+    "key": "137405$LevelDescriptionText",
+    "original": "{\"3\":\"You have been asked to deliver Christmas Cards: to Polmear and Plenty's and to London\",\"2\":\"You have been asked to deliver Christmas Cards: to Polmear and Plenty's and to London\",\"4\":\"[COMPLETE]You have delivered all the Christmas Council's cards\",\"0\":\"You have delivered all the Christmas Council's cards\",\"1\":\"There is one card left\"}",
+    "translation": "{\"3\":\"你接到任务要求递送圣诞贺卡：送至波尔梅尔&普伦蒂马戏团与伦敦\",\"2\":\"你接到任务要求递送圣诞贺卡：送至波尔梅尔&普伦蒂马戏团与伦敦\",\"4\":\"[COMPLETE]你已完成所有圣诞委员会的贺卡递送\",\"0\":\"你已完成所有圣诞委员会的贺卡递送\",\"1\":\"还剩一张贺卡尚未递送\"}"
+  },
+  {
+    "key": "137800$LevelDescriptionText",
+    "original": "{\"15\":\"Beware! You are in the Giggling Place\",\"20\":\"You have heard the words they speak in the Giggling Place. Return to the scholars to discuss your evidence\",\"16\":\"Enter the cleft\",\"10\":\"Take an expedition to the Giggling Place\",\"1\":\"The scholars wish you to take an expedition to the Steward's Font\",\"30\":\"Enter the Barrows of Silence\",\"35\":\"Step into the circle\",\"36\":\"Leave the Barrows\",\"40\":\"Return to the scholars\",\"45\":\"Speak with the scholars about what you learn in the Barrows\",\"50\":\"Travel to the Regent's Grave to open the tomb\",\"100\":\"[COMPLETE]You broke the seals, closing the Regent's Grave forevermore\",\"60\":\"Burn away the wax that seals the Traitor's mouth\",\"70\":\"Listen to the Traitor's words\",\"80\":\"Return to Traitor's Wood to take up the mantle of the Tamer\",\"5\":\"You have found a blade in the Steward's Font. Return to the scholars\",\"90\":\"Return to the Parting Glade in Traitor's Wood in a year and a day to speak to the scholar again\",\"110\":\"[COMPLETE]You have paid the Traitor's debt. Traitor's Wood has been tamed\",\"120\":\"[COMPLETE]The Dismal Paleographer has paid the Traitor's debt. Traitor's Wood has been tamed\",\"130\":\"[COMPLETE]The Vituperative Classicist has paid the Traitor's debt. Traitor's Wood has been tamed\",\"140\":\"[COMPLETE]The Feckless Theologian has paid the Traitor's debt. Traitor's Wood has been tamed\",\"25\":\"Embark on an expedition to the Barrows of Silence to continue investigating\"}",
+    "translation": "{\"15\":\"小心！你现在身处痴笑之地\",\"20\":\"你已听闻他们于痴笑之地的言语。返回学者处，讨论你的发现\",\"16\":\"进入裂缝\",\"10\":\"前往痴笑之地进行探险\",\"1\":\"学者希望你前往总管的洗礼台进行探险\",\"30\":\"进入静默荒冢\",\"35\":\"进入圆圈\",\"36\":\"离开荒冢\",\"40\":\"返回学者处\",\"45\":\"与学者交谈，讲述你在荒冢中的所见所闻\",\"50\":\"前往森林深处的摄政王之墓，打开墓穴\",\"100\":\"[COMPLETE]你打破了印章，摄政王之墓从此永久关闭\",\"60\":\"烧掉封住叛徒之口的蜡\",\"70\":\"聆听叛徒的话语\",\"80\":\"回到叛徒之林，接过驯师的衣钵\",\"5\":\"你在总管的洗礼台的探险中发现了一柄刀剑，返回学者处\",\"90\":\"一年零一天后，返回叛徒之林的林隙空地 ，再次与学者对话\",\"110\":\"[COMPLETE]你已经偿还了叛徒的债务。叛徒之林已被驯服\",\"120\":\"[COMPLETE]阴郁的古物学家已经偿还了叛徒的债务。叛徒之林已被驯服\",\"130\":\"[COMPLETE]挑剔的古典学者已经偿还了叛徒的债务。叛徒之林已被驯服\",\"140\":\"[COMPLETE]软弱的神学家已经偿还了叛徒的债务。叛徒之林已被驯服\",\"25\":\"踏上远征之路，前往静默荒冢，继续调查\"}"
+  },
+  {
+    "key": "138057$LevelDescriptionText",
+    "original": "{\"1700\":\"The Fortunate Navigator wishes to give their friend a sky burial on the Mother of Mountains, at Lustrum\",\"2100\":\"[COMPLETE]The Navigator's friend was given a sky burial at the Mother of Mountains\",\"2000\":\"[COMPLETE]The Navigator's friend was given a sky burial in a Weft of Unravelling Time\",\"10\":\"The Navigator has requested that you visit London\",\"50\":\"The Navigator would like you to help him steal his friend's body from a graveyard in Eagle's Empyrean\",\"1300\":\"The Fortunate Navigator wants to take his friend to Death's Door, in the Blue Kingdom\",\"1200\":\"You glimpsed a moment in Parabola, where every cat is a Big Cat\",\"20\":\"The Navigator has been welcomed home by his friend's mother\",\"60\":\"Altan's body rests in the Navigator's cabin. The crew seem largely unperturbed by this\",\"80\":\"The Navigator got to show Altan a battle with a monster of the skies\",\"90\":\"The Fortunate Navigator wishes to show his friend a tiger. The magician in Polmear and Plenty's might help. You'll need to go behind the big tent to speak with him\",\"100\":\"You'll need to find the travelling magician, if you wish to see a tiger\",\"1100\":\"The travelling magician requires a cat\",\"1000\":\"The travelling magician will meet you back at Polmear and Plenty's Inconceivable Circus. She will charge 200 Sovereigns\",\"1400\":\"The Fortunate Navigator shrank from Death's Door\",\"70\":\"The Fortunate Navigator wants to defeat a Scorn Fluke, Senior Spinster or Undeparted. He has suggested you search Eleutheria for the monsters\",\"30\":\"The Navigator has been given the key to Altan's family tomb, in the Eagle's Empyrean. Speak to him aboard your engine to continue\",\"1350\":\"The Fortunate Navigator has spoken with the Sedulous Devil. He knows which is the correct line for Altan to pass through Death's Door\",\"1600\":\"The Fortunate Navigator wishes to give their friend a sky burial in a Weft of Unravelling Time, found in Albion\"}",
+    "translation": "{\"1700\":\"走运的领航员希望在伍载镇的群山之母为朋友进行天葬\",\"2100\":\"[COMPLETE]走运的领航员的朋友在伍载镇的群山之母被天葬\",\"2000\":\"[COMPLETE]走运的领航员的朋友在解开的时间纬线被天葬\",\"10\":\"领航员请求你去伦敦\",\"50\":\"领航员希望你能帮助他从鹰之苍天上国的一个墓地中偷出他朋友的尸体\",\"1300\":\"走运的领航员想带他朋友去蓝色王国的死亡之门\",\"1200\":\"你匆匆瞥过帕布拉，那里的每一只猫都是巨猫\",\"20\":\"领航员受到了他朋友母亲的欢迎\",\"60\":\"阿尔坦的遗体安放在领航员的车厢里。列车员们似乎大部分对此无动于衷\",\"80\":\"领航员向阿尔坦展示了一场与天空怪物的战斗\",\"90\":\"走运的领航员想让他的朋友看看老虎。波尔梅尔&普伦蒂的魔术师也许能帮得上忙。你得去大帐篷后面跟他谈谈\",\"100\":\"如果想看到老虎，得找到巡回魔术师\",\"1100\":\"巡回魔术师需要一只猫咪\",\"1000\":\"巡回魔术师将在波尔梅尔&普伦蒂不可思议马戏团与你会面，要价200金镑\",\"1400\":\"走运的领航员从死亡之门退缩了\",\"70\":\"走运的领航员想要击败一只高级纺书人，轻蔑锚虫，或是形影不离。他建议你在厄琉忒里亚搜寻怪物\",\"30\":\"领航员获得了阿尔坦家族陵墓的钥匙，位于雄鹰之苍天上国。到机车上和他继续谈谈\",\"1350\":\"走运的领航员和兢兢业业的魔鬼谈过了，他知道了阿尔坦通过死亡之门的正确路线\",\"1600\":\"走运的领航员希望在解开的时间纬线为朋友进行天葬，在阿尔比恩找找\"}"
+  },
+  {
+    "key": "138454$LevelDescriptionText",
+    "original": "{\"1\":\"The Ombudsman has asked to meet you in secret at a coffee-house in Urd\",\"2\":\"The Ombudsman wants you to acquire an invitation to the Chorea Machabaeorum\",\"3\":\"Attend the Chorea Machabaeorum and find the truth about the Watcher from the Jewelled Judge\",\"4\":\"Either find the truth about the Watcher, or confess to the Judge about the Ombudsman's investigation\",\"5\":\"Tell the Ombudsman the truth about the Watcher, or lie to him and end his investigation now\",\"6\":\"Tell the Judge that you have ended the Ombudsman's prying\",\"7\":\"Meet the Ombudsman at Wellmouth\",\"10\":\"Meet the Ombudsman at the Forge of Souls\",\"11\":\"Lure the Ombudsman to his death, or warn him that he is in danger\",\"12\":\"Meet the Ombudsman at Wellmouth\",\"13\":\"Return to the Lamentation at the Forge of Souls, and tell her that the Ombudsman has been dealt with\",\"14\":\"[COMPLETE]The Ombudsman's investigation is over\",\"15\":\"Tell the Judge that you have ended the Ombudsman's prying\"}",
+    "translation": "{\"1\":\"监察员要求在昔日城的一家咖啡馆秘密会见你\",\"2\":\"监察员想让你去拿到一张死亡之舞的邀请函\",\"3\":\"参加死亡之舞，从珠玉法官那里找到关于守望者的真相\",\"4\":\"要么找出关于守望者的真相，要么向法官坦白监察员的调查\",\"5\":\"告诉监察员关于守望者的真相，或者对他撒谎并立即结束他的调查\",\"6\":\"告诉法官你已经结束了监察员的探查\",\"7\":\"去井口见监察员\",\"10\":\"去灵魂铸炉见监察员\",\"11\":\"引诱监察员去死，或者警告他有危险\",\"12\":\"去井口见监察员\",\"13\":\"回到灵魂铸炉的哀歌，告诉她监察员已经被解决了\",\"14\":\"[COMPLETE]监察员的调查结束了\",\"15\":\"告诉法官你已经结束了监察员的探查\"}"
+  },
+  {
+    "key": "138783$LevelDescriptionText",
+    "original": "{\"1\":\"Visit the Promise of Days at New Winchester to learn of a profitable trading prospect\",\"5\":\"Accept the Prospect 'Seeds for Magdalene's' at the Bazaar (accessible from the area list on the left)\",\"7\":\"Purchase three sacks of Verdant seeds from the bazaar at Port Avon. Sell them in the bazaar at Magdalene's. [dir:89aff93f-4b2e-4e03-bb41-d6054a84c5ee], while [dir:21004c53-ad6e-43e4-8df4-0230da3e87e6]\",\"10\":\"[COMPLETE]You have successfully completed the trading prospect you learned of from the seasoned captains\"}",
+    "translation": "{\"1\":\"访问新温彻斯特的时日之约，了解一个有利可图的贸易前景\",\"5\":\"在巴扎接受前景‘给抹大拉之家送种子’（可从左侧的区域列表前往）\",\"7\":\"从埃文村的巴扎上购买三袋青翠的种子。在抹大拉之家的巴扎上出售它们。 [dir:89aff93f-4b2e-4e03-bb41-d6054a84c5ee]，同时[dir:21004c53-ad6e-43e4-8df4-0230da3e87e6]\",\"10\":\"[COMPLETE]你已经成功完成了从经验丰富的车长那里得知的交易前景\"}"
+  },
+  {
+    "key": "138883$LevelDescriptionText",
+    "original": "{\"2\":\"You must take the Mesmeric Orator to establish an embassy in Hybras\",\"1\":\"You can meet her chosen diplomat, the Mesmeric Orator, in Death's Doorstop\",\"3\":\"[COMPLETE]You have helped the Orator establish an embassy in Hybras. Now you can help him expand it\"}",
+    "translation": "{\"2\":\"你必须带上煽惑人心的演说家去海波拉建立大使馆。\",\"1\":\"你可以在死亡之门见到她选择的外交官，煽惑人心的演说家\",\"3\":\"[COMPLETE]你已经帮演说家在海波拉建立了一个大使馆。现在你可以帮忙发展它。\"}"
+  },
+  {
+    "key": "138896$LevelDescriptionText",
+    "original": "{\"1\":\"Find a way to the Forge of Souls\",\"5\":\"You have found the Forge of Souls. Now, to repair it\",\"10\":\"Petition the Lamentation of Mists for permission to repair the Forge\",\"15\":\"You have permission. Find Jumbles of Undistinguished Souls, Bronzewood and Condemned Experiments to repair the Forge\",\"20\":\"[COMPLETE]The Forge is repaired!\"}",
+    "translation": "{\"1\":\"找到通往灵魂铸炉的路\",\"5\":\"你已经找到了灵魂铸炉。现在，去修复它\",\"10\":\"向迷雾哀歌请愿，请求修理铸炉\",\"15\":\"你有许可。找些平庸的灵魂，青铜木和违背伦理的实验品来修复铸炉\",\"20\":\"[COMPLETE]锻造被修复!\"}"
+  },
+  {
+    "key": "138929$LevelDescriptionText",
+    "original": "{\"30\":\"[COMPLETE]You gave the Clerk of Sevens the sigils she requested\",\"7\":\"Return to the Forge of Souls\",\"1\":\"The Clerk of Sevens gave you a note with three clues: 'Lustrum? And what about the Logoi? Or – \\\"Swallowed by the past in a place where the weft of time had frayed\\\" – What does this mean?'\"}",
+    "translation": "{\"30\":\"[COMPLETE]你为七之书记官提供了她所需要的符印\",\"7\":\"返回灵魂铸炉\",\"1\":\"七之书记官给了你一张纸条，上面写着三条线索：‘伍载镇里？那圣言里面呢？或者\\\"于时间纬线的磨损处被过去吞噬\\\"，这句话什么意思？’\"}"
+  },
+  {
+    "key": "138932$LevelDescriptionText",
+    "original": "{\"1\":\"You found a piece of a sigil at a Blind Hermitage. You need two more\",\"2\":\"You found a piece of a sigil at a Blind Hermitage. You need one more\",\"3\":\"[COMPLETE]You found a piece of a sigil at a Blind Hermitage. You have enough to put together\"}",
+    "translation": "{\"1\":\"你在盲者隐居地找到了一个符印的碎片，你还需要两个\",\"2\":\"你在盲者隐居地找到了一个符印的碎片，你还需要1个\",\"3\":\"[COMPLETE]你在盲者隐居地找到了一个符印的碎片，现在可以把它们拼合在一起\"}"
+  },
+  {
+    "key": "138936$LevelDescriptionText",
+    "original": "{\"1\":\"You took a piece of a sigil from the body of a Logoi. You need two more\",\"2\":\"You took a piece of a sigil from the body of a Logoi. You need one more\",\"3\":\"[COMPLETE]You took a piece of a sigil from the body of a Logoi. You have enough to put together\"}",
+    "translation": "{\"1\":\"你在圣言的尸体上取下了一个符印碎片。你还需要两个\",\"2\":\"你在圣言的尸体上取下了一个符印碎片。你还需要一个\",\"3\":\"[COMPLETE]你在圣言的尸体上取下了一个符印碎片。你现在可以把它们拼合在一起了\"}"
+  },
+  {
+    "key": "139067$LevelDescriptionText",
+    "original": "{\"20\":\"Visit the Midnight Rose at Titania to learn why there have been no deliveries from them recently\",\"10\":\"Speak to the Gloomy Middleman at the Admiral Benbow Inn in London to learn more about smuggling\",\"30\":\"Return to the Gloomy Middleman at London to complete his task and become a smuggler\",\"40\":\"Accept the prospect at London to carry Illicit Literature to the Gentlemen\",\"50\":\"Talk to the Gentlemen at Pan. They have a task for you\",\"45\":\"Complete your smuggling prospect by acquiring Illicit Literature and carrying it to Pan in Eleutheria\",\"5\":\"You are aware that contraband is smuggled in and out of London. Perhaps you could find out more\",\"33\":\"Speak to the Gloomy Middleman's employer. He can be found at the platform of the Wit & Vinegar Lumber Company\",\"39\":\"[COMPLETE]You may now engage in smuggling. Find smuggling prospects at Titania in the Reach, at the Wit & Vinegar Company in London, and with the Gentlemen at Pan\",\"100\":\"[COMPLETE]You are an experienced smuggler, now\",\"25\":\"Ask the Midnight Rose why their export of honey has slowed\",\"28\":\"Assist the Midnight Rose with their Revenue Men problem\"}",
+    "translation": "{\"20\":\"访问狄坦妮娅上的午夜玫瑰以了解它们近期为何没有交付\",\"10\":\"与位于伦敦的海军上将本保的旅馆内的阴沉的中间商交谈，了解更多与走私相关的内容\",\"30\":\"回到伦敦向阴沉的中间商交付任务，成为走私者\",\"40\":\"接受在伦敦的机遇，将非法文学作品带给绅士帮\",\"50\":\"与潘城的绅士帮交谈，它们有个任务要给你\",\"45\":\"获取非法文学作品并交给厄琉忒里的潘城的绅士帮以完成你的走私机遇\",\"5\":\"你已经知悉了违禁品通过走私在伦敦内流通，或许你可以发现更多\",\"33\":\"与阴沉的中间商的雇主交谈，你可以在尖酸&狡黠木材公司的平台上找到他\",\"39\":\"[COMPLETE]你现在可以从事走私了。你可以在外野的狄坦妮娅，伦敦的尖酸&狡黠木材公司或潘城的绅士帮获取走私机遇\",\"100\":\"[COMPLETE]你已成为一名经验丰富的走私者\",\"25\":\"询问午夜玫瑰的蜂蜜出口为何放缓\",\"28\":\"帮助午夜玫瑰，解决税务官给他们带来的问题\"}"
+  },
+  {
+    "key": "139102$LevelDescriptionText",
+    "original": "{\"5\":\"Visit the Marketplace of Litigators in the Toll-Tower to learn about matters of status\",\"10\":\"Go to the White Well north-northwest of Sky Barnet to pursue Antedeceased status\",\"20\":\"[COMPLETE]You have received Antedeceased status at the White Well\"}",
+    "translation": "{\"5\":\"拜访渡灵塔中的诉讼代表市场，了解有关身份的事宜\",\"10\":\"前往空中巴尼特区北偏西北方向的白井，寻求质亡灵身份\",\"20\":\"[COMPLETE]你已在白井取得质亡灵身份\"}"
+  },
+  {
+    "key": "139143$LevelDescriptionText",
+    "original": "{\"8\":\"[COMPLETE]You discovered the fate of the Dismal Chamberlain, and relayed it to the Engraved Mourner\",\"2\":\"You have learned that the Dismal Chamberlain was last seen descending into the vaults beneath the Most Serene Mausoleum. You can follow him from the Nave\",\"7\":\"The Chamberlain has become a quester for the Martyr-King's Cup, and abandoned his duties. Return to the Mausoleum and inform them of the Dismal Chamberlain's dismal fate\",\"1\":\"The Dismal Chamberlain is missing. Perhaps this merits further investigation\",\"3\":\"The Chamberlain's Journal merits further study. Gather 3 Sky Stories, and you will work on translating the code while you travel\"}",
+    "translation": "{\"8\":\"[COMPLETE]你发掘了阴沉的宫廷内侍的命运，并将其告知了铭刻送葬者\",\"2\":\"你得知，最后有人见到阴沉的宫廷内侍时，他正走进圣宁墓下方的地下室。你可以在中殿追随他的足迹\",\"7\":\"这位宫廷内侍已成为寻找殉道王圣杯的探寻者，并放弃了他的职责。回到圣宁墓去，告诉他们那位阴沉的宫廷内侍的悲惨命运\",\"1\":\"阴沉的宫廷内侍失踪了。也许这值得进一步调查\",\"3\":\"宫廷内侍的日志值得深入研究。收集3个高天轶事，你将在旅途中着手破解其密码\"}"
+  },
+  {
+    "key": "139276$LevelDescriptionText",
+    "original": "{\"1\":\"Travel to Pan and prove you are worthy of the Martyr-King's Cup by recovering the Cloak of the Lion\",\"2\":\"You will need a Searing Enigma in order to cross the Falchion Bridge in Pan; or alternatively, a strong stomach to cross the narrow beam\",\"3\":\"In order to retrieve the Cloak, you will need to pay tribute before the great antlers at Pan; or alternatively, somehow collect it from the precarious weather-vane\",\"7\":\"[COMPLETE]The cloak has been brought before the Unseen Queen\",\"6\":\"You have acquired the Cloak of the Lion, and should return it to the Unseen Queen in London\"}",
+    "translation": "{\"1\":\"前往潘城，取回狮子斗篷，以证明你有资格获得殉道王圣杯\",\"2\":\"你需要一个灼热的谜团才能穿过潘城的弯刀桥；或者，你需要一个强大的胃才能穿过狭窄的横梁\",\"3\":\"为了取回斗篷，你需要在潘城的大鹿角前献上贡品；或者，你也可以通过某种方式从摇摇欲坠的风向标上收取贡品\",\"7\":\"[COMPLETE]斗篷已被带到无形女王面前\",\"6\":\"你已获得狮子斗篷，应将其归还给伦敦的无形女王\"}"
+  },
+  {
+    "key": "139304$LevelDescriptionText",
+    "original": "{\"2\":\"Advance your standings in the Grand Tournament\",\"5\":\"Finish the Tournament by defeating the Final Champion in single combat\",\"1\":\"Begin the Tournament by competing in the melee\",\"6\":\"[COMPLETE]You defeated Isery and proved yourself as the Unseen Queen's champion\"}",
+    "translation": "{\"2\":\"在大骑士会武中提升你的排名\",\"5\":\"通过在单挑中击败最终的冠军来完成锦标赛\",\"1\":\"加入混战，开始会武\",\"6\":\"[COMPLETE]你击败了伊瑟琳，证明了自己是无形女王的冠军\"}"
+  },
+  {
+    "key": "139310$LevelDescriptionText",
+    "original": "{\"10\":\"Help 'Spatchcocker' Meg investigate the Fire that Follows\",\"30\":\"You have 'Spatchcocker' Meg aboard. Accompany her to St Jude's at London\",\"20\":\"Collect Meg from New Winchester. You may want to collect four Caged Catches first. If you have another captain aboard, you will have to finish your business with them first\",\"25\":\"You have 'Spatchcocker' Meg aboard. Take her to find Mr Menagerie. You will need four Caged Catches to secure his aid\\t\",\"50\":\"You have 'Spatchcocker' Meg aboard. Return her to New Winchester\",\"100\":\"[COMPLETE]Meg has turned her attention to finding your mutual friend\"}",
+    "translation": "{\"10\":\"协助“褪骨厨师”梅格调查追杀之火\",\"30\":\"“褪骨厨师”梅格已登上你的机车。陪她前往伦敦的圣犹达之屋\",\"20\":\"在新温彻斯特接梅格上车。你可能会想先收集四份笼中猎获。如果你的车上有另一位车长，你必须先处理完那人的事情\",\"25\":\"“褪骨厨师”梅格已登上你的机车。带她去找百兽先生。你需要四份笼中猎获以换取百兽先生的帮助\",\"50\":\"“褪骨厨师”梅格已登上你的机车。把她带回新温彻斯特\",\"100\":\"[COMPLETE]梅格会协助寻找你们共同的朋友\"}"
+  },
+  {
+    "key": "139323$LevelDescriptionText",
+    "original": "{\"2\":\"[COMPLETE]You have used the flames of the Logoi to enter the Arbiter's vault\",\"1\":\"You must take the flames from three differently-coloured Logoi\"}",
+    "translation": "{\"2\":\"[COMPLETE]你已经用圣言的火焰进入了仲裁者的金库\",\"1\":\"你必须从三个不同颜色的圣言上取下火焰\"}"
+  },
+  {
+    "key": "139324$LevelDescriptionText",
+    "original": "{\"3\":\"[COMPLETE]You have acquired all three flames, and should now travel to the Shadow of the Sun\",\"2\":\"You have stolen the fire from a Blue Logos\"}",
+    "translation": "{\"3\":\"[COMPLETE]你已经获得了所有三种火焰，现在应该前往日影殿\",\"2\":\"你已经偷了蓝圣言的火种\"}"
+  },
+  {
+    "key": "139325$LevelDescriptionText",
+    "original": "{\"3\":\"[COMPLETE]You have acquired all three flames, and should now travel to the Shadow of the Sun\",\"2\":\"You have stolen the fire from an Aureate Logos\"}",
+    "translation": "{\"3\":\"[COMPLETE]你已经获得了所有三种火焰，现在应该前往日影殿\",\"2\":\"你已经偷了金圣言的火种\"}"
+  },
+  {
+    "key": "139326$LevelDescriptionText",
+    "original": "{\"2\":\"You have stolen the fire from a Red Logos\",\"3\":\"[COMPLETE]You have acquired all three flames, and should now travel to the Shadow of the Sun\"}",
+    "translation": "{\"2\":\"你已经偷了红圣言的火种\",\"3\":\"[COMPLETE]你已经获得了所有三种火焰，现在应该前往日影殿\"}"
+  },
+  {
+    "key": "139336$LevelDescriptionText",
+    "original": "{\"1\":\"Perhaps someone at Brabazon, where you saw him last, or the Mausoleum, his old haunt, can tell you the Chamberlain's current whereabouts\",\"2\":\"The Dismal Chamberlain has been sent to Carillon, in the hope he can be cured of his questing obsession\",\"3\":\"[COMPLETE]You have found the Dismal Chamberlain\"}",
+    "translation": "{\"1\":\"也许在你最后一次见到他的布拉巴宗，或者他的老地方——圣宁墓，有人可以告诉你宫廷内侍目前的下落\",\"2\":\"阴沉的宫廷内侍已被送往钟琴区，希望他能治好他的探寻癖好\",\"3\":\"[COMPLETE]你找到了阴沉的宫廷内侍\"}"
+  },
+  {
+    "key": "139337$LevelDescriptionText",
+    "original": "{\"1\":\"Track down Isery at their home in London\",\"2\":\"Survive Isery's betrayal\",\"3\":\"You have defeated Isery\",\"4\":\"[COMPLETE]Isery will accompany you to relive the King's final hours\",\"10\":\"[COMPLETE]You've decided not to take Isery to their doom\"}",
+    "translation": "{\"1\":\"在伦敦的家中追踪伊瑟琳\",\"2\":\"在伊瑟琳的背叛中存活\",\"3\":\"你已击败伊瑟琳\",\"4\":\"[COMPLETE]伊瑟琳将陪同你重温王的最后时光\",\"10\":\"[COMPLETE]你已决定不带伊瑟琳走向灭亡\"}"
+  },
+  {
+    "key": "139453$LevelDescriptionText",
+    "original": "{\"20\":\"[COMPLETE]You are prepared to blind the Watcher on the Left\",\"10\":\"Gather two Condemned Experiments and seven casks of Navaratine Gemstones to blind the Watcher on the Left\"}",
+    "translation": "{\"20\":\"[COMPLETE]你准备让左边的看守失明\",\"10\":\"收集两个违背伦理的实验品和七桶曩缚咤宝石，弄瞎左边的看守\"}"
+  },
+  {
+    "key": "139463$LevelDescriptionText",
+    "original": "{\"10\":\"[COMPLETE]You founded a spider-council at the Empyrean\",\"20\":\"[COMPLETE]You founded a spider-council at Langley Hall\",\"1\":\"Establish a spider-council at the Empyrean or Langley Hall, in Eleutheria\"}",
+    "translation": "{\"10\":\"[COMPLETE]你在苍天上国建立了一个蜘蛛议会\",\"20\":\"[COMPLETE]你在兰利厅建立了一个蜘蛛议会\",\"1\":\"在厄琉忒里亚的苍天上国或是兰利厅建立一个蜘蛛议会\"}"
+  },
+  {
+    "key": "139501$LevelDescriptionText",
+    "original": "{\"20\":\"[COMPLETE]Beleth has departed\",\"10\":\"Convince Beleth to leave by taking him to the Floating Parliament, or drive him away by acquiring Impossible Roses at Caduceus\"}",
+    "translation": "{\"20\":\"[COMPLETE]布锐斯已经离开\",\"10\":\"通过带布锐斯前往浮空议院说服他离开，或凭借获得商神宫上的不可能之玫瑰赶走他\"}"
+  },
+  {
+    "key": "139857$LevelDescriptionText",
+    "original": "{\"1\":\"Your Aunt has gone to Worlebury Juxta-Mare\",\"0\":\"[COMPLETE]You have recovered your aunt\"}",
+    "translation": "{\"1\":\"你的姨妈已经去了滨海沃伯瑞\",\"0\":\"[COMPLETE]你已经找回了你的姨妈\"}"
+  },
+  {
+    "key": "140254$LevelDescriptionText",
+    "original": "{\"10\":\"The Auroral Sommelier spoke fondly of a drink from a shop in London that changed his life for the worse\",\"20\":\"[COMPLETE]You found Mr Apples\"}",
+    "translation": "{\"10\":\"曙光品酒师一厢情愿地讲起来自伦敦一家商店的饮品，那饮品让他的生活更糟了\",\"20\":\"[COMPLETE]你找到了苹果先生\"}"
+  },
+  {
+    "key": "140597$LevelDescriptionText",
+    "original": "{\"10\":\"Speak to the Diabolical Contriver at the Wreck of the Berrenger. The Berrenger can be found in the rough environs of Langley Hall, not far from Wolf's Manse\",\"20\":\"The Diabolical Contriver requires a number of things in order to complete the engine\",\"50\":\"[COMPLETE]You helped the Diabolical Contriver create the Devourer of Distance. May God have mercy on your soul\",\"15\":\"You have introduced yourself to the Diabolical Contriver, at the Berrenger. She is building an experimental engine. Perhaps you can help\"}",
+    "translation": "{\"10\":\"在贝伦格号的残骸和魔鬼发明家交谈。贝伦格号可以在兰利厅周围找到，离狼井的牧师宅不远\",\"20\":\"恶魔发明家需要一些东西来完成引擎\",\"50\":\"[COMPLETE]你帮助魔鬼发明家创造了路距食客。愿上帝保佑你的灵魂\",\"15\":\"你在贝伦格号残骸上向恶魔发明家介绍了自己。她正在制造一个实验性引擎。也许你可以帮忙\"}"
+  },
+  {
+    "key": "140601$LevelDescriptionText",
+    "original": "{\"10\":\"Deliver seven casks of Navaratine gemstones\",\"20\":\"[COMPLETE]You have delivered seven casks of Navaratine gemstones\"}",
+    "translation": "{\"10\":\"提供七桶曩缚咤宝石\",\"20\":\"[COMPLETE]你已经交付了七桶曩缚咤宝石\"}"
+  },
+  {
+    "key": "140602$LevelDescriptionText",
+    "original": "{\"10\":\"Provide a Searing Enigma\",\"20\":\"[COMPLETE]You have provided the Contriver with a Searing Enigma\"}",
+    "translation": "{\"10\":\"提供一个灼热的谜团\",\"20\":\"[COMPLETE]你已经为发明家提供了一个灼热的谜团\"}"
+  },
+  {
+    "key": "136056$LevelDescriptionText",
+    "original": "{\"10\":\"You must find the Ballroom of Langley Hall\",\"15\":\"You have found Lord Langley\",\"30\":\"Lord Langley wants you to find his lost love somewhere in the High Wilderness\",\"40\":\"Bring the Amenable Host to Langley Hall\",\"50\":\"Bring the Illuminated Archivist to Langley Hall\",\"1\":\"Search Langley Hall to find clues to the lost Lord's location\",\"100\":\"[COMPLETE]You have found Lord Langley in his ballroom, and there you left him\",\"70\":\"[COMPLETE]Lord Langley has taken the Amenable Host as his lost love\",\"80\":\"[COMPLETE]Lord Langley has taken the Illuminated Archivist as his lost love\",\"90\":\"[COMPLETE]Lord Langley has taken you for his long lost love\"}",
+    "translation": "{\"10\":\"你需要找到兰利厅的宴会厅\",\"15\":\"你找到了兰利勋爵\",\"30\":\"兰利勋爵想要你在天野寻找他失落的爱人\",\"40\":\"把随和的主管带到兰利厅\",\"50\":\"把明光档案员带到兰利厅\",\"1\":\"搜索兰利厅，寻找兰利勋爵去向的线索\",\"100\":\"[COMPLETE]你在宴会厅里找到了兰利勋爵，随后把他留在了那里\",\"70\":\"[COMPLETE]兰利勋爵把随和的主管当成了他失落的爱人\",\"80\":\"[COMPLETE]兰利勋爵把明光档案员当成了他失落的爱人\",\"90\":\"[COMPLETE]兰利勋爵把你当成了他失落的爱人\"}"
+  }
+]
