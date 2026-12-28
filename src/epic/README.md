@@ -8,7 +8,7 @@
 
 游戏接口不提供词条 ID，所以相同原文的语境歧义仍遵循合并表的冲突选择。缺失原文、缺失译文、措辞变化以及绕过这些入口的文本不属于本插件能自动解决的范围。
 
-安装说明和验证状态见 [Epic 补丁说明](../../patch-epic/README.md)。当前插件版本 0.4.8，发布时与仓库同名 tag 保持一致。
+安装说明和验证状态见 [Epic 补丁说明](../../patch-epic/README.md)。当前插件版本 0.4.2，发布时与仓库同名 tag 保持一致。
 
 两版共用 `../shared/PatchUpdateCheck.cs` 中的版本号和更新检查逻辑。Epic 构建需引用游戏自带的 `UnityEngine.UnityWebRequestModule.dll` 和 `Newtonsoft.Json.dll`。
 
