@@ -122,8 +122,6 @@ def documentation(after, version, counts, stamp, today):
     path = Path("README.md")
     readme = path.read_text(encoding="utf-8")
     # Keep the optional diagnostic download pinned to the release that contains it.
-    readme = re.sub(r"(?<=\*\*汉化补丁 )" + VERSION + r"(?=\*\*)", version, readme)
-    readme = re.sub(r"(?<=/releases/tag/)" + VERSION + r"(?=\) · \[最新正式版\])", version, readme)
     readme = re.sub(r"/releases/download/" + VERSION + r"/SunlessSkies-(Steam|Epic)-CN-" + VERSION + r"\.zip",
                     lambda m: f"/releases/download/{version}/SunlessSkies-{m[1]}-CN-{version}.zip", readme)
     readme = re.sub(r"^(\| \[下载 (?:Steam|Epic) 版.*\| )已通过实机游戏验证( \|)$",

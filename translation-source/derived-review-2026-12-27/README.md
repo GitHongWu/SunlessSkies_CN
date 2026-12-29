@@ -4,6 +4,25 @@
 
 **本次仅整理，全部保留现值。** 这份清单记录的是自动同步时无法直接决定的差异，不能据此认定游戏中有 32 处漏译。没有改写运行词表、同步规则或 ParaTranz 项目。
 
+## 另存待审的区域跳转指令（39 条）
+
+[NEW/events.json](placeholder-mismatch/NEW/events.json) 从 2026-12-26 修正批次移出，留待下次审校。当前 Steam 和 Epic 汉化补丁均不替换 `ExoticEffects` 字段。这 39 条单独保存，不计入下方 32 条衍生译文记录。
+
+底稿为 ParaTranz 2026-12-28 快照，已核对游戏数据和 2026-12-15 快照。游戏按英文逗号拆分指令，将区域参数传给 `PlayerController.Warp`。12 月 28 日快照使用中文逗号和中文地名，待审文件按原文保留英文逗号和区域参数。
+
+| 原文及建议保留的指令 | 词条数 |
+| --- | ---: |
+| `[MOVE_TO_REGION],Albion` | 10 |
+| `[MOVE_TO_REGION],The Reach` | 12 |
+| `[MOVE_TO_REGION],Eleutheria` | 11 |
+| `[MOVE_TO_REGION],The Blue Kingdom` | 6 |
+
+下次审校前，按文件、键和完整原文核对最新译文，跳过已修正的词条。
+
+## 另存待审的任务完成标记（81 个词条，102 处）
+
+[完整词条、修复方案和等级核对表](placeholder-mismatch/README.md) 来自 2026-12-26 修正批次，已按 2026-12-28 快照核对。Steam 和 Epic 均兼容 `[完成]` 与 `[COMPLETE]`，统一写法留待下次审校。这批词条单独统计，不计入下方 32 条衍生译文记录。
+
 ## 处理优先级
 
 | 建议 | 条数 | 对应编号 |
@@ -23,7 +42,7 @@
 - 下方按处理方式列出每条的完整游戏原文、补丁现值、来源和建议。来源依次为 ParaTranz 文件、词条键以及可能存在的变量和等级路径。
 - [结构化明细](review.json) 保存全部 32 个游戏键及其 60 处来源，包含来源英文、原始译文和分支路径。该文件仅供核对，不可直接导入 ParaTranz。
 - 代码块使用 JSON 字符串表示文本。外层双引号只表示字符串边界，`\n` 代表 LF，`\r\n` 代表 CRLF，`\"` 代表英文双引号。空格按原数量保留。所有运行键均位于两版的 `Text/ui.txt`。
-- 标记处理可对照[补丁中的完成标记逻辑](../../src/shared/RemainingCompositionLocalization.cs#L323)。译文由 ParaTranz 项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 整理。
+- 标记处理可对照[补丁中的完成标记逻辑](../../src/shared/RemainingCompositionLocalization.cs#L395)。译文由 ParaTranz 项目贡献者提供，按 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) 整理。
 
 ## 建议的验收方法
 

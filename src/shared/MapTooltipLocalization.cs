@@ -53,10 +53,21 @@ namespace SunlessSkiesCN.Shared
             // individual descriptions. The catalog resolves source priority and
             // legacy fallback separately for each text node below.
             string[] parts = Parts.Split(text);
+            bool trading = false;
+            int item = -1;
             for (int i = 0; i < parts.Length; i++)
             {
                 string part = parts[i];
+                if (part == "\r" || part == "\n" || part == "\r\n") trading = false;
                 if (String.IsNullOrWhiteSpace(part) || part[0] == '<') continue;
+                // ShowTooltip emits the list comma and final period as separate italic runs.
+                if (trading && item >= 0 && (part == ", " || part == "."))
+                {
+                    parts[i] = RemainingCompositionLocalization.LocalizedSeparator(ref parts[item], part == "." ? "。" : "、");
+                    if (part == ".") trading = false;
+                    item = -1;
+                    continue;
+                }
                 string translated = translate(part);
                 if (translated == part)
                 {
@@ -69,6 +80,12 @@ namespace SunlessSkiesCN.Shared
                     }
                 }
                 parts[i] = translated;
+                if (part == "This port sells " || part == "This port exports ")
+                {
+                    trading = Regex.IsMatch(translated, @"[\u3400-\u9fff]");
+                    item = -1;
+                }
+                else if (trading) item = i;
             }
             // Apply spacing after lookup so dictionary keys remain unchanged.
             for (int i = 0; i < parts.Length; i++)

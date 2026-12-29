@@ -91,7 +91,10 @@ namespace SunlessSkiesCN.Shared
                         else if (target.Contains(".InteractionPrompt."))
                             harmony.Patch(method, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "InteractionEnter"), finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "InteractionLeave"));
                         else if (DisplayTargets.Contains(target))
-                            harmony.Patch(method, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Enter"), finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Leave"));
+                            harmony.Patch(method, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Enter"),
+                                postfix: target.EndsWith(".Journal.QuestPresenter::Init", StringComparison.Ordinal)
+                                    ? new HarmonyMethod(typeof(RemainingCompositionLocalization), "QuestDisplayPostfix") : null,
+                                finalizer: new HarmonyMethod(typeof(RemainingCompositionLocalization), "Leave"));
                         else throw new MissingMethodException("Non-string formatter: " + target);
                         count++;
                     }
@@ -131,6 +134,9 @@ namespace SunlessSkiesCN.Shared
                 foreach (var bind in tooltip.GetMethods().Where(m => m.Name.StartsWith("Bind", StringComparison.Ordinal) && m.GetParameters().Length >= 3 && m.GetParameters()[1].ParameterType == typeof(string) && m.GetParameters()[2].ParameterType == typeof(string)))
                     harmony.Patch(bind, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "TooltipPrefix"));
                 var possession = game.GetType("Failbetter.Presentation.PresentationData.PossessionPresentation", true);
+                var status = game.GetType("Skyless.Assets.Code.Skyless.UI.Presenters.Generic.Qualities.StatusWithWordsTitle", true);
+                harmony.Patch(AccessTools.Method(status, "Setup", new[] { possession, typeof(bool) }),
+                    postfix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "PeculiarityPostfix"));
                 var quest = AccessTools.Method(possession, "AssignQuestValues");
                 if (quest == null) throw new MissingMethodException("AssignQuestValues");
                 harmony.Patch(quest, prefix: new HarmonyMethod(typeof(RemainingCompositionLocalization), "QuestFactoryPrefix"),
@@ -244,7 +250,7 @@ namespace SunlessSkiesCN.Shared
                 }
                 if (categoryDepth > 0 && !String.IsNullOrEmpty(__0))
                 {
-                    string direct = Safe(__0, lookup);
+                    string direct = CategoryTitle(__0);
                     if (direct != __0) __0 = direct;
                     else
                     {
@@ -262,13 +268,22 @@ namespace SunlessSkiesCN.Shared
                         else
                         {
                             var suffix = Regex.Match(__0, @":\s*\z");
-                            if (suffix.Success) __0 = Safe(__0.Substring(0, suffix.Index), lookup) + suffix.Value;
+                            if (suffix.Success) __0 = CategoryTitle(__0.Substring(0, suffix.Index)) + suffix.Value;
                         }
                     }
                 }
                 if (interactionDepth > 0 || displayDepth > 0) __0 = Localize(__0, lookup, variables);
             }
             catch (Exception e) { Error(e); }
+        }
+        static string CategoryTitle(string title)
+        {
+            string result = Safe(title, lookup);
+            if (result != title || title != "Correspondence Sigils – Once Lost, Now Found") return result;
+            // The older ParaTranz key omitted the en dash but retained both spaces.
+            const string legacy = "Correspondence Sigils  Once Lost, Now Found";
+            string fallback = Safe(legacy, lookup);
+            return fallback == legacy ? title : fallback;
         }
         static string LocalizeSaveCard(string text, Func<string,string> translate)
         {
@@ -298,6 +313,57 @@ namespace SunlessSkiesCN.Shared
             }
             catch (Exception e) { Error(e); }
         }
+        // Init writes Description twice. Only correct the final, token-expanded label.
+        static void QuestDisplayPostfix(object __instance, bool __state)
+        {
+            if (__state) FixAppendedPeriod(__instance, "Description");
+        }
+
+        static void PeculiarityPostfix(object __instance, bool __1)
+        {
+            // Only forceLevelDescription splits the title and appends a dot to the second part.
+            if (__1 && enabled()) FixAppendedPeriod(__instance, "QualityText");
+        }
+
+        static void FixAppendedPeriod(object presenter, string member)
+        {
+            try
+            {
+#if STEAM
+                var label = presenter.GetType().GetProperty(member).GetValue(presenter, null) as TMPro.TMP_Text;
+#else
+                var label = presenter.GetType().GetField(member).GetValue(presenter) as TMPro.TMP_Text;
+#endif
+                if (label == null) return;
+                string text = label.text, corrected = NormalizeAppendedPeriod(text);
+                if (corrected != text) label.text = corrected;
+            }
+            catch (Exception e) { Error(e); }
+        }
+
+        static string NormalizeAppendedPeriod(string text)
+        {
+            if (String.IsNullOrEmpty(text) || !text.EndsWith(".", StringComparison.Ordinal) ||
+                !Regex.IsMatch(text, @"[\u3400-\u9fff]")) return text;
+            string body = text.Substring(0, text.Length - 1).TrimEnd(' ', '\t');
+            string suffix = LocalizedSeparator(ref body, "。");
+            return suffix.Length == 0 ? body : body.Insert(body.TrimEnd().Length, suffix);
+        }
+
+        // Map separators have their own styled run. Keep existing punctuation in its original run.
+        internal static string LocalizedSeparator(ref string body, string separator)
+        {
+            // Look through closing tags, quotes and brackets for punctuation already in the text.
+            var ending = Regex.Match(body, @"[。！？!?…⋯．.，、：；,:;—](?:</[^<>]+>|\[/[\w-]+\]|[\s\p{Pe}\p{Pf}""'])*\z");
+            if (!ending.Success) return separator;
+            int i = ending.Index;
+            if (body[i] == '.' && (i == 0 || body[i - 1] != '.'))
+                body = body.Remove(i, 1).Insert(i, "。");
+            else if (separator == "、" && (body[i] == ',' || body[i] == '，'))
+                body = body.Remove(i, 1).Insert(i, separator);
+            return "";
+        }
+
         static void QuestPrefix(out bool __state) { __state = enabled(); if (__state) questDepth++; }
         static Exception QuestFinalizer(Exception __exception, bool __state) { if (__state) { if (questQualityIds != null) questQualityIds.Remove(questDepth); questDepth--; } return __exception; }
 

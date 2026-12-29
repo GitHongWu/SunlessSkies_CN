@@ -1,23 +1,25 @@
-# Steam IL2CPP 模板适配
+# Steam 版模板与界面适配
 
-TemplateLocalization.Steam.cs 对应 patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll，插件版本 0.4.2。
+[安装与验证状态](../../patch-steam/README.md) · [Steam 入口](TemplateLocalization.Steam.cs) · [共享源码](../shared/)
 
-两版共用 `../shared/PatchUpdateCheck.cs` 中的版本号和更新检查逻辑。Steam 构建需引用本平台的 `UnityEngine.UnityWebRequestModule.dll`、`Il2CppSystem.dll` 和 .NET 6 的 `System.Text.Json.dll`。
+插件版本 0.4.2。入口为 `TemplateLocalization.Steam.cs` 的 `BasePlugin.Load`，输出到 `patch-steam/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.Steam.dll`。玩家只需安装 Steam 补丁包。
 
-沿用 Epic 的模板词典、占位符校验和方向处理，入口改为 BepInEx.Unity.IL2CPP.BasePlugin.Load。使用 .NET 6 编译，引用 Steam 包中的 BepInEx.Core.dll、BepInEx.Unity.IL2CPP.dll、0Harmony.dll；不引用 Epic 的 Mono 插件。
+## 编译依赖
 
-编译加载画面和开场日志的汉化时，将 `../shared/LoadingLabel.png` 和 `../shared/OpeningLog.png` 编入插件，内嵌资源名分别为 `SunlessSkiesCN.LoadingLabel.png` 和 `SunlessSkiesCN.OpeningLog.png`，并引用本平台的 Unity 视频和图片转换模块。Epic 插件使用相同的源图和资源名。
+使用 .NET 6 和 `STEAM` 编译符号。引用 Steam 包的 `BepInEx.Core.dll`、`BepInEx.Unity.IL2CPP.dll`、`0Harmony.dll`、Il2CppInterop 和 XUnity 组件。先启动安装补丁后的 Steam 版生成 `BepInEx/interop/`。从这里引用游戏、Unity、`Il2CppSystem.dll` 和 `Rewired_Core.dll` 等互操作程序集。更新检查使用 `UnityEngine.UnityWebRequestModule.dll` 和 .NET 6 的 `System.Text.Json.dll`。
 
-主菜单的 `../shared/TitleSovereign.png` 和 `../shared/TitleClassic.png` 也编入两版插件，内嵌资源名为 `SunlessSkiesCN.TitleSovereign.png` 和 `SunlessSkiesCN.TitleClassic.png`。
+将本平台入口与 `src/shared/` 中的 C# 文件一起编译。两版都使用本平台的 `XUnity.AutoTranslator.Plugin.Core.dll` 读取词表并注册报告表单的按钮翻译回调。[PatchUpdateCheck.cs](../shared/PatchUpdateCheck.cs) 定义共享版本号和更新检查，[TutorialPromptLocalization.cs](../shared/TutorialPromptLocalization.cs) 读取当前按键绑定。
 
-编译 Steam 和 Epic 插件时，分别引用各自补丁包中的 `XUnity.AutoTranslator.Plugin.Core.dll`，报告表单的按钮译文通过该组件的翻译回调设置。
+开场日志、载入画面和标题需要 Unity 视频、图片转换模块及四张内嵌图片。将 `src/shared/` 下的 `OpeningLog.png`、`LoadingLabel.png`、`TitleSovereign.png` 和 `TitleClassic.png` 分别以 `SunlessSkiesCN.` 加原文件名作为资源名，例如 `SunlessSkiesCN.OpeningLog.png`。
 
-运行时读取相邻的 BepInEx/Translation/zh/Text/ui.txt，启动前检查五个游戏方法签名。
+## 运行时查找顺序
 
-本分支已完成离线核对。安装说明见 [Steam 补丁说明](../../patch-steam/README.md)。
+词表位于 `BepInEx/Translation/zh/`。安装模板挂钩前检查下列五个方法的参数和返回类型。日志中出现 `Template localization ready` 表示模板挂钩已安装，各界面模块另行记录加载结果。
 
-## 动态分支描述
+- `BaseStoryFormatter.ReplaceAllTokens`、`ReplaceFormattingTokens` 和 `DynamicTokenReplacement.ReplaceDynamicVariableNameTokens` 在展开前按完整原文匹配 `Text/ui.txt`。统一 CRLF 与 LF，核对识别出的占位符及其出现次数。带方括号的普通说明也可提前匹配。
+- `GetQualityVariableForToken` 在游戏选定分支后翻译显示文本。先按上下文和原文查 `qvd-context.txt`，再按原文查 `qvd-branches.txt`，最后尝试 `Text/ui.txt` 的独立句子。上下文表末尾保留少量临时补译。两份分支表均在 `Text/` 之外。完成标记和按属性字段查找的逻辑见 [RemainingCompositionLocalization.cs](../shared/RemainingCompositionLocalization.cs)。
+- `GetDirectionForToken` 只在中文模板展开期间转换方向。仅含 `qvd` 占位符、空白及允许标点的正文也会启用分支翻译。两种作用域分别维护，嵌套调用结束或异常退出时恢复。
 
-模板插件在游戏选出 qvd 分支后翻译返回的显示文本，不修改属性数值或分支条件。分支表位于 BepInEx/Translation/zh/qvd-branches.txt，随补丁安装；它从现有译文的 JSON 字符串分支按相同键路径提取，不由 XUnity 当作普通全文译文加载。
+[EventSummaryLocalization.cs](../shared/EventSummaryLocalization.cs) 优先用 `事件ID$Description:英文原文` 查找事件正文，未命中再查通用译文。预览优先使用独立译文，缺少可用译文时尝试从正文生成摘要。分支结果仍显示完整正文。上述适配仅改变显示，不改动游戏数据、分支条件和存档。
 
-优先使用 ParaTranz 分支译文，无对应映射时尝试词表中的独立句子译文，仍未命中则保留原文。在已包含中文的模板，或仅含 qvd 占位符和空白的正文展开期间生效。分支翻译与方向翻译分别管理作用范围；纯 qvd 正文不会额外启用方向翻译，嵌套调用与异常退出均恢复各自状态。
+两版的 [译文来源与同步规则](../../translation-source/README.md) 相同。独立漏译诊断使用 [src/diagnostics](../diagnostics/) 中的源码，另行安装。

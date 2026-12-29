@@ -1,7 +1,0 @@
-[
-  {
-    "key": "ui_runtime_2a76cadce995",
-    "original": "You need exactly {value1} [q-name]{value2}[/q-name] [em](you have {value3})[/em]",
-    "translation": "你需要恰好{value1}[q-name]{value2}[/q-name][em]（你当前有{value3}）[/em]"
-  }
-]

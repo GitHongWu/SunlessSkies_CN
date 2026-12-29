@@ -1,19 +1,25 @@
-# 通用显示模板适配
+# Epic 版模板与界面适配
 
-`TemplateLocalization.cs` 是随 patch-epic/ 发布的插件的最终源码。它读取合并后的 ui.txt，不保存另一份译文。词表只使用 ParaTranz 译文及可核实的显示变体。
+[安装与验证状态](../../patch-epic/README.md) · [Epic 入口](TemplateLocalization.cs) · [共享源码](../shared/)
 
-安装时不需要此目录。已编译的 DLL 位于 patch-epic/BepInEx/plugins/SunlessSkies.TemplateLocalization/。本目录仅保留对应源码，不附带构建、测试或调试脚本。
+插件版本 0.4.2。入口为 `TemplateLocalization.cs` 的 `Awake`，输出到 `patch-epic/BepInEx/plugins/SunlessSkies.TemplateLocalization/SunlessSkies.TemplateLocalization.dll`。玩家只需安装 Epic 补丁包。
 
-插件对游戏的 BaseStoryFormatter.ReplaceAllTokens、ReplaceFormattingTokens 和 DynamicTokenReplacement.ReplaceDynamicVariableNameTokens 添加前置匹配；只对已有占位符且译文占位符集合相同的原文进行替换。GetDirectionForToken 的后置处理仅在中文模板展开期间生效。异常退出时通过 Harmony finalizer 恢复作用域。
+## 编译依赖
 
-游戏接口不提供词条 ID，所以相同原文的语境歧义仍遵循合并表的冲突选择。缺失原文、缺失译文、措辞变化以及绕过这些入口的文本不属于本插件能自动解决的范围。
+使用 Epic 的 Mono 环境，不定义 `STEAM`。引用 Epic 包的 `BepInEx.dll`、`0Harmony.dll` 和 XUnity 组件，以及该版 `Sunless Skies_Data/Managed/` 中的游戏、Unity 和 `Rewired_Core.dll` 等程序集。更新检查引用游戏自带的 `UnityEngine.UnityWebRequestModule.dll` 和 `Newtonsoft.Json.dll`。安装包另在 `BepInEx/unstripped/` 提供运行时库，请勿覆盖游戏的 `Managed/`。
 
-安装说明和验证状态见 [Epic 补丁说明](../../patch-epic/README.md)。当前插件版本 0.4.2，发布时与仓库同名 tag 保持一致。
+将本平台入口与 `src/shared/` 中的 C# 文件一起编译。两版都使用本平台的 `XUnity.AutoTranslator.Plugin.Core.dll` 读取词表并注册报告表单的按钮翻译回调。[PatchUpdateCheck.cs](../shared/PatchUpdateCheck.cs) 定义共享版本号和更新检查，[TutorialPromptLocalization.cs](../shared/TutorialPromptLocalization.cs) 读取当前按键绑定。
 
-两版共用 `../shared/PatchUpdateCheck.cs` 中的版本号和更新检查逻辑。Epic 构建需引用游戏自带的 `UnityEngine.UnityWebRequestModule.dll` 和 `Newtonsoft.Json.dll`。
+开场日志、载入画面和标题需要 Unity 视频、图片转换模块及四张内嵌图片。将 `src/shared/` 下的 `OpeningLog.png`、`LoadingLabel.png`、`TitleSovereign.png` 和 `TitleClassic.png` 分别以 `SunlessSkiesCN.` 加原文件名作为资源名，例如 `SunlessSkiesCN.OpeningLog.png`。
 
-## 动态分支描述
+## 运行时查找顺序
 
-模板插件在游戏选出 qvd 分支后翻译返回的显示文本，不修改属性数值或分支条件。分支表位于 BepInEx/Translation/zh/qvd-branches.txt，随补丁安装；它从现有译文的 JSON 字符串分支按相同键路径提取，不由 XUnity 当作普通全文译文加载。
+词表位于 `BepInEx/Translation/zh/`。安装模板挂钩前检查下列五个方法的参数和返回类型。日志中出现 `Template localization ready` 表示模板挂钩已安装，各界面模块另行记录加载结果。
 
-优先使用 ParaTranz 分支译文，无对应映射时尝试词表中的独立句子译文，仍未命中则保留原文。在已包含中文的模板，或仅含 qvd 占位符和空白的正文展开期间生效。分支翻译与方向翻译分别管理作用范围；纯 qvd 正文不会额外启用方向翻译，嵌套调用与异常退出均恢复各自状态。
+- `BaseStoryFormatter.ReplaceAllTokens`、`ReplaceFormattingTokens` 和 `DynamicTokenReplacement.ReplaceDynamicVariableNameTokens` 在展开前按完整原文匹配 `Text/ui.txt`。统一 CRLF 与 LF，核对识别出的占位符及其出现次数。带方括号的普通说明也可提前匹配。
+- `GetQualityVariableForToken` 在游戏选定分支后翻译显示文本。先按上下文和原文查 `qvd-context.txt`，再按原文查 `qvd-branches.txt`，最后尝试 `Text/ui.txt` 的独立句子。上下文表末尾保留少量临时补译。两份分支表均在 `Text/` 之外。完成标记和按属性字段查找的逻辑见 [RemainingCompositionLocalization.cs](../shared/RemainingCompositionLocalization.cs)。
+- `GetDirectionForToken` 只在中文模板展开期间转换方向。仅含 `qvd` 占位符、空白及允许标点的正文也会启用分支翻译。两种作用域分别维护，嵌套调用结束或异常退出时恢复。
+
+[EventSummaryLocalization.cs](../shared/EventSummaryLocalization.cs) 优先用 `事件ID$Description:英文原文` 查找事件正文，未命中再查通用译文。预览优先使用独立译文，缺少可用译文时尝试从正文生成摘要。分支结果仍显示完整正文。上述适配仅改变显示，不改动游戏数据、分支条件和存档。
+
+两版的 [译文来源与同步规则](../../translation-source/README.md) 相同。独立漏译诊断使用 [src/diagnostics](../diagnostics/) 中的源码，另行安装。

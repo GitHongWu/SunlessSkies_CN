@@ -176,6 +176,8 @@ namespace SunlessSkiesCNSteam
                         Config, MetadataHelper.GetMetadata(this).Version.ToString());
                 }
                 catch (Exception e) { Log.LogWarning("Title screen localization unavailable: " + e.Message); }
+                try { SunlessSkiesCN.Shared.TutorialPromptLocalization.Install(game, Enabled, message => Log.LogWarning(message)); }
+                catch (Exception e) { Log.LogWarning("Tutorial prompt localization unavailable: " + e.Message); }
                 try { SunlessSkiesCN.Shared.OpeningLogLocalization.Install(game, Enabled, message => Log.LogWarning(message)); }
                 catch (Exception e) { Log.LogWarning("Opening log localization unavailable: " + e.Message); }
                 try { SunlessSkiesCN.Shared.ShopNumericGuard.Install(core, game, message => Log.LogInfo(message)); }

@@ -16,6 +16,7 @@ namespace SunlessSkiesCN.Shared
         static int errors;
         static readonly Regex Number = new Regex(@"\A(?:-?[0-9]+| \(-?[0-9]+\))\z");
         static readonly Regex Markup = new Regex(@"<[^>]*>|\[[^\]]*\]|\{[^}]*\}");
+        static readonly Regex SpacedSigil = new Regex(@"\A<b>([\u4e00-\u9fff](?: [\u4e00-\u9fff，])+)</b>\z");
 
         public static void Install(Assembly game, Func<string, string> translate, Func<string, string> translateVariable, Func<bool> active, Action<string> logger)
         {
@@ -39,9 +40,22 @@ namespace SunlessSkiesCN.Shared
             {
                 if (!enabled() || __0 == null) return;
                 var quality = associatedQuality.GetValue(__0, null);
-                if (quality != null) __result = Localize(__result, qualityName.GetValue(quality, null) as string, lookup, source => RemainingCompositionLocalization.TranslateBranch(quality, "LevelDescriptionText", source, variables));
+                if (quality != null) __result = Localize(__result, qualityName.GetValue(quality, null) as string,
+                    source => LookupTitle(quality, source),
+                    source => RemainingCompositionLocalization.TranslateBranch(quality, "LevelDescriptionText", source, variables));
             }
             catch (Exception e) { if (errors++ < 4) log("Quality title fallback: " + e.Message); }
+        }
+
+        static string LookupTitle(object quality, string source)
+        {
+            string result = lookup(source);
+            if (result == null || !result.StartsWith("<b>", StringComparison.Ordinal)) return result;
+            // Only the 18 collectible sigils use spaced bold lettering in the shared story text.
+            var match = SpacedSigil.Match(result);
+            if (!match.Success) return result;
+            int id = (int)quality.GetType().GetProperty("Id").GetValue(quality, null);
+            return id >= 138911 && id <= 138928 ? match.Groups[1].Value.Replace(" ", "") : result;
         }
 
         public static string Localize(string text, string name, Func<string, string> translate, Func<string, string> translateVariable)

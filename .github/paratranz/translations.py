@@ -10,6 +10,8 @@ from inspect_snapshot import INDEX, TAG, decode_field, fingerprints, require, to
 PLATFORMS = ("steam", "epic")
 TABLES = ("Text/ui.txt", "qvd-branches.txt", "qvd-context.txt")
 RUNTIME_TABLES = (*TABLES, "Text/display-compatibility.txt")
+# XUnity ignores this comment. Keep patch-only overrides at the end of qvd-context.
+TEMPORARY = "// Temporary context translations pending ParaTranz"
 ALIASES = json.loads(INDEX.with_name("aliases.json").read_bytes())
 # Keep a prompt's own translation without embedding the translator's key binding.
 PROMPT = re.compile(r"(\[<#FFD27C>[^<>\r\n]{1,256}</color>\]) ([^<>\[\]{}\r\n]{1,512})")
@@ -66,6 +68,9 @@ def mappings(name, key, source, text, changed):
         if "\r\n" in source:
             text = text.replace(r"\r\n", "\r\n")
     event = name in ("NEW/events.json", "2.0.7.0/events.json")
+    if event and key.endswith("$ExoticEffects") and source.startswith("[MOVE_TO_REGION],"):
+        # The game splits on an ASCII comma and passes the region ID to Warp.
+        text = source
     lookup = key + ":" + source if event and re.fullmatch(r"\d+\$Teaser", key) else source
     prompt = PROMPT.fullmatch(lookup)
     if prompt:
@@ -83,7 +88,11 @@ def mappings(name, key, source, text, changed):
         require(source.strip() and not source.lstrip().startswith(("r:", "sr:", "#", "//")),
                 "特殊规则须单独审核。")
     if not STRUCTURED.match(source):
-        yield 0, lookup, align(source, text) if changed else text
+        value = align(source, text) if changed else text
+        yield 0, lookup, value
+        if event and re.fullmatch(r"\d+\$Description", key):
+            # Keep the shared lookup for displays without the event ID.
+            yield 0, key + ":" + source, value
         return
     original, translated = json.loads(source), json.loads(text)
     if changed:
@@ -143,27 +152,61 @@ def candidates(after, changes):
     return selected, skipped
 
 
-def read_table(path):
+def read_table(path, temporary=None):
     rows = {}
+    local = False
     for raw in path.read_text(encoding="utf-8").split("\n"):
         if not raw:
+            continue
+        if raw == TEMPORARY:
+            require(path.name == TABLES[2] and not local, f"{path} 临时补译分区异常。")
+            local = True
             continue
         left, right = re.split(r"(?<!\\)=", raw, maxsplit=1)
         key = decode_field(left)
         require(key not in rows, f"{path} 中存在重复映射。")
         rows[key] = left, right
+        if local and temporary is not None:
+            temporary.add(key)
     return rows
 
 
 def merge(platform, selected):
     used = set()
+    previous_branches = {}
     for table, name in enumerate(RUNTIME_TABLES):
         path = folder(platform) / name
-        rows = read_table(path)
+        temporary = set()
+        rows = read_table(path, temporary)
         edits = {}
+        retired = False
+        if name == "qvd-branches.txt":
+            previous_branches = rows.copy()
         for (idx, key), (value, refs) in selected.items():
             if idx != table:
                 continue
+            if table == 0 and key not in rows and re.match(r"^\d+\$Description:", key):
+                # Only add a new scoped row if the generic import cannot serve it.
+                # Existing rows must still track later edits, including convergence.
+                common = selected.get((0, key.split(":", 1)[1]))
+                if common and common[0] == value:
+                    continue
+            # Only an unambiguous translation in this exact context may replace a
+            # temporary one. An unrelated edit in the same JSON can re-emit the
+            # original bad generic translation (e.g. the lark at water level 60).
+            if key in temporary:
+                src = key.split("\t", 1)[1]
+                require(re.search(r"[\u3400-\u9fff]", value), "临时补译不能替换为非中文，请复核。")
+                previous = decode_field(previous_branches[src][1]) if src in previous_branches else None
+                if value == previous and value != decode_field(rows[key][1]):
+                    continue
+                temporary.remove(key)
+                retired = True
+                used.update(refs)
+                common = selected.get((1, src))
+                if value == (common[0] if common else previous):
+                    del rows[key]
+                    continue
             if table == 2 and key not in rows:
                 common = selected.get((1, key.split("\t", 1)[1]))
                 if common and common[0] == value:
@@ -182,10 +225,16 @@ def merge(platform, selected):
             rows[key] = left, encode(value)
             edits[key] = value
             used.update(refs)
-        if edits:
-            path.write_bytes("".join(a + "=" + b + "\n" for a, b in rows.values()).encode())
-            saved = read_table(path)
-            require(len(saved) == len(rows) and all(decode_field(saved[k][1]) == v for k, v in edits.items()),
+        if edits or retired:
+            lines = [a + "=" + b for k, (a, b) in rows.items() if k not in temporary]
+            if temporary:
+                lines.append(TEMPORARY)
+                lines.extend(a + "=" + b for k, (a, b) in rows.items() if k in temporary)
+            path.write_bytes(("\n".join(lines) + "\n").encode())
+            remaining = set()
+            saved = read_table(path, remaining)
+            require(saved.keys() == rows.keys() and remaining == temporary
+                    and all(decode_field(saved[k][1]) == v for k, v in edits.items()),
                     f"{path} 回读不一致。")
     return used
 

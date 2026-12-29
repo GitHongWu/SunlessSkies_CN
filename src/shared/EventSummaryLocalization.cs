@@ -8,10 +8,10 @@ using HarmonyLib;
 
 namespace SunlessSkiesCN.Shared
 {
-    // Translate display summaries without patching the event's own teaser or description.
+    // Only change the presentation. Event data is also read by the game and its serializer.
     public static class EventSummaryLocalization
     {
-        static PropertyInfo rootEvent, eventId, description, eventTeaser, presentationTeaser, previewDescription;
+        static PropertyInfo rootEvent, eventId, description, eventTeaser, presentationBody, presentationTeaser, previewDescription;
         static MethodInfo format;
 #if STEAM
         static MethodInfo castFormatter;
@@ -36,6 +36,7 @@ namespace SunlessSkiesCN.Shared
             eventId = eventType.GetProperty("Id");
             description = eventType.GetProperty("Description");
             eventTeaser = eventType.GetProperty("Teaser");
+            presentationBody = presentation.GetProperty("Description");
             presentationTeaser = presentation.GetProperty("Teaser");
             previewDescription = preview.GetProperty("Description");
             format = tokenFormatter.GetMethod("ReplaceAllTokens", new[] { typeof(string), character });
@@ -51,7 +52,8 @@ namespace SunlessSkiesCN.Shared
                 description?.PropertyType != typeof(string) ||
                 eventTeaser?.PropertyType != typeof(string) || getter?.ReturnType != typeof(string) ||
                 generate?.ReturnType != typeof(string) || format?.ReturnType != typeof(string) ||
-                presentationTeaser?.GetSetMethod(true) == null || previewDescription?.GetSetMethod(true) == null ||
+                presentationBody?.GetSetMethod(true) == null || presentationTeaser?.GetSetMethod(true) == null ||
+                previewDescription?.GetSetMethod(true) == null ||
                 present == null || previewEvent == null)
                 throw new MissingMemberException("Unsupported event summary API");
             translate = lookup; enabled = active; log = logger;
@@ -63,17 +65,17 @@ namespace SunlessSkiesCN.Shared
                 harmony.Patch(previewEvent, postfix: new HarmonyMethod(typeof(EventSummaryLocalization), "PreviewPostfix"));
             }
             catch { harmony.UnpatchSelf(); throw; }
-            log("Event summary localization ready: explicit teasers and translated body fallback.");
+            log("Event localization ready: scoped descriptions, explicit teasers and body fallback.");
         }
         static bool GeneratePrefix(string __0, ref string __result)
         {
             try { return Localize(__0, ref __result); }
             catch (Exception e) { if (traces++ < 6) log("Generated summary fallback: " + e.Message); return true; }
         }
-        static bool Localize(string original, ref string result)
+        static bool Localize(string original, ref string result, string scoped = null)
         {
             if (!enabled() || String.IsNullOrEmpty(original)) return true;
-            var translated = translate(original);
+            var translated = scoped ?? translate(original);
             string summary;
             if (String.IsNullOrEmpty(translated) || !HasChinese(translated) ||
                 !TrySummarize(translated, Int32.MaxValue, out summary)) return true;
@@ -89,7 +91,11 @@ namespace SunlessSkiesCN.Shared
                 var ev = rootEvent.GetValue(__instance, null);
                 if (ev == null) return true;
                 var teaser = ExplicitTeaser(ev);
-                if (teaser == null) return Localize(description.GetValue(ev, null) as string, ref __result);
+                if (teaser == null)
+                {
+                    var original = description.GetValue(ev, null) as string;
+                    return Localize(original, ref __result, ScopedBody((int)eventId.GetValue(ev, null), original));
+                }
                 __result = teaser;
                 return false;
             }
@@ -101,34 +107,51 @@ namespace SunlessSkiesCN.Shared
         }
         static void PresentationPostfix(object __instance, object __0, object __1, object __2)
         {
-            SetPresentationTeaser(presentationTeaser, __instance, __0, __1, __2);
+            SetPresentation(presentationBody, presentationTeaser, __instance, __0, __1, __2);
         }
 
         static void PreviewPostfix(object __instance, object __0, object __1, object __2)
         {
-            SetPresentationTeaser(previewDescription, __instance, __0, __1, __2);
+            SetPresentation(null, previewDescription, __instance, __0, __1, __2);
         }
 
-        static void SetPresentationTeaser(PropertyInfo field, object presentation, object ev, object character, object formatter)
+        static string ScopedBody(int id, string original)
+        {
+            if (String.IsNullOrWhiteSpace(original)) return null;
+            var key = id.ToString(CultureInfo.InvariantCulture) + "$Description:" + original;
+            var value = translate(key);
+            return String.IsNullOrWhiteSpace(value) || value == key || !HasChinese(value) ? null : value;
+        }
+
+        static string FormatDisplay(string text, object character, object formatter)
+        {
+            if (text == null || text.IndexOf('[') < 0) return text;
+            if (formatter == null) return null;
+#if STEAM
+            formatter = castFormatter.Invoke(formatter, null);
+            if (formatter == null) return null;
+#endif
+            return format.Invoke(formatter, new[] { text, character }) as string;
+        }
+
+        static void SetPresentation(PropertyInfo bodyField, PropertyInfo teaserField, object presentation,
+            object ev, object character, object formatter)
         {
             try
             {
                 if (!enabled() || ev == null) return;
+                // A miss leaves the usual template and XUnity lookups intact.
+                var original = description.GetValue(ev, null) as string;
+                var scoped = ScopedBody((int)eventId.GetValue(ev, null), original);
+                var body = FormatDisplay(scoped, character, formatter);
+                if (bodyField != null && !String.IsNullOrWhiteSpace(body))
+                    bodyField.SetValue(presentation, body, null);
                 var teaser = ExplicitTeaser(ev);
-                if (teaser == null) return;
-                if (teaser.IndexOf('[') >= 0)
-                {
-                    // Use the same character and formatter as the presentation for dynamic tokens.
-                    if (formatter == null) return;
-#if STEAM
-                    formatter = castFormatter.Invoke(formatter, null);
-                    if (formatter == null) return;
-#endif
-                    teaser = format.Invoke(formatter, new[] { teaser, character }) as string;
-                }
-                if (!String.IsNullOrWhiteSpace(teaser)) field.SetValue(presentation, teaser, null);
+                if (teaser != null) teaser = FormatDisplay(teaser, character, formatter);
+                else if (!TrySummarize(body, Int32.MaxValue, out teaser)) return;
+                if (!String.IsNullOrWhiteSpace(teaser)) teaserField.SetValue(presentation, teaser, null);
             }
-            catch (Exception e) { if (traces++ < 6) log("Explicit event summary fallback: " + e.Message); }
+            catch (Exception e) { if (traces++ < 6) log("Event presentation fallback: " + e.Message); }
         }
 
         static string ExplicitTeaser(object ev)

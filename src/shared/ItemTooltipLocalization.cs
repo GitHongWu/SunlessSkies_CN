@@ -14,6 +14,9 @@ namespace SunlessSkiesCN.Shared
         static readonly Regex Weight = new Regex(@"(?<prefix>\A|[\r\n])Weight: (?<number>[0-9]+)(?=\r|\n|\z)", RegexOptions.CultureInvariant);
         static readonly Regex Markup = new Regex(@"<[^>]*>|\[(?:/?[A-Za-z][A-Za-z0-9_-]*(?:=[^\]\r\n]*)?|(?:q|qvd|d|df|dl|dir|train):[^\]\r\n]+|#[A-Fa-f0-9]+)\]|\{[^{}]*\}", RegexOptions.CultureInvariant);
         static readonly Regex Pieces = new Regex(@"(<[^>]*>|\r\n|\r|\n)");
+        static readonly Regex StyledNote = new Regex(@"<style=""descriptive"">((?:[^<>\[\]]|</?i>)+)</style>");
+        static readonly Regex BracketNote = new Regex(@"\[([^\[\]]+)\]");
+        static readonly Regex LineBreak = new Regex(@"\r\n?|\n");
         static readonly Regex EngineStat = new Regex(@"(?m)^(?<label><b>(?:Movement Speed|Fuel Consumption|Full Steam Speed):</b> )(?<n>[+-]?[0-9]+(?:[.,][0-9]+)?)%(?<end>\r\n|\n|\z)", RegexOptions.CultureInvariant);
         static readonly Regex Stat = new Regex(@"\A(?<label>Damage: |Blast Damage: |Range: |Heat: |Tier )(?<n>[+-]?[0-9]+(?:[.,][0-9]+)?)\z");
         static readonly Regex Effect = new Regex(@"\A(?<n>[+-]?[0-9]+) (?<name>[^<>\r\n]+)\z");
@@ -131,7 +134,37 @@ namespace SunlessSkiesCN.Shared
             return Regex.Replace(result, @"\{value([0-9]+)\}", m => values[Int32.Parse(m.Groups[1].Value) - 1]);
         }
 
+        static bool SameMarkup(string source, string result)
+        {
+            return Markup.Matches(source).Cast<Match>().Select(m => m.Value)
+                .SequenceEqual(Markup.Matches(result).Cast<Match>().Select(m => m.Value));
+        }
+
         static string TranslateDescription(string source, Func<string,string> translate)
+        {
+            string direct = LookupDescription(source, translate);
+            if (direct != source || !source.Contains("<style=\"descriptive\">") ||
+                source.Contains("[") || source.Contains("]")) return direct;
+
+            // PossessionPresentation applies ReplaceSimpleTokens before the tooltip
+            // hook. Undo descriptive notes for a whole-description lookup. Some
+            // notes contain italic emphasis, but never interpret controls as prose.
+            string raw = StyledNote.Replace(source, "[$1]");
+            if (raw == source || Markup.IsMatch(raw.Replace("<i>", "").Replace("</i>", ""))) return source;
+            string translated = LookupDescription(raw, translate);
+            if (translated == raw) return source;
+
+            string rendered = BracketNote.Replace(translated, "<style=\"descriptive\">$1</style>");
+            if (rendered.Contains("[") || rendered.Contains("]") || !SameMarkup(source, rendered)) return source;
+
+            // The catalog normalizes CRLF to LF. Retain the game's paragraph breaks.
+            var breaks = LineBreak.Matches(source);
+            if (breaks.Count != LineBreak.Matches(rendered).Count) return source;
+            int index = 0;
+            return LineBreak.Replace(rendered, m => breaks[index++].Value);
+        }
+
+        static string LookupDescription(string source, Func<string,string> translate)
         {
             string core = source.Trim();
             if (core.Length == 0) return source;
@@ -141,8 +174,7 @@ namespace SunlessSkiesCN.Shared
             {
                 string result = translate(candidate);
                 if (String.IsNullOrWhiteSpace(result) || result == candidate) continue;
-                if (!Markup.Matches(source).Cast<Match>().Select(m => m.Value)
-                    .SequenceEqual(Markup.Matches(result).Cast<Match>().Select(m => m.Value))) continue;
+                if (!SameMarkup(source, result)) continue;
                 int start = source.IndexOf(core, StringComparison.Ordinal);
                 return source.Substring(0, start) + result.Trim() + source.Substring(start + core.Length);
             }

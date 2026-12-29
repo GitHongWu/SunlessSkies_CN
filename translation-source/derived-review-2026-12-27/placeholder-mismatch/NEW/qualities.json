@@ -262,7 +262,7 @@
   {
     "key": "138783$LevelDescriptionText",
     "original": "{\"1\":\"Visit the Promise of Days at New Winchester to learn of a profitable trading prospect\",\"5\":\"Accept the Prospect 'Seeds for Magdalene's' at the Bazaar (accessible from the area list on the left)\",\"7\":\"Purchase three sacks of Verdant seeds from the bazaar at Port Avon. Sell them in the bazaar at Magdalene's. [dir:89aff93f-4b2e-4e03-bb41-d6054a84c5ee], while [dir:21004c53-ad6e-43e4-8df4-0230da3e87e6]\",\"10\":\"[COMPLETE]You have successfully completed the trading prospect you learned of from the seasoned captains\"}",
-    "translation": "{\"1\":\"访问新温彻斯特的时日之约，了解一个有利可图的贸易前景\",\"5\":\"在巴扎接受前景‘给抹大拉之家送种子’（可从左侧的区域列表前往）\",\"7\":\"从埃文村的巴扎上购买三袋青翠的种子。在抹大拉之家的巴扎上出售它们。 [dir:89aff93f-4b2e-4e03-bb41-d6054a84c5ee]，同时[dir:21004c53-ad6e-43e4-8df4-0230da3e87e6]\",\"10\":\"[COMPLETE]你已经成功完成了从经验丰富的车长那里得知的交易前景\"}"
+    "translation": "{\"1\":\"访问新温彻斯特的时日之约，了解一个有利可图的贸易机会\",\"5\":\"在巴扎（从左侧的区域列表前往）接受机会‘给抹大拉之家送种子’\",\"7\":\"从埃文村的巴扎上购买三袋青翠的种子。在抹大拉之家的巴扎售出。[dir:89aff93f-4b2e-4e03-bb41-d6054a84c5ee]，而[dir:21004c53-ad6e-43e4-8df4-0230da3e87e6]\",\"10\":\"[COMPLETE]你已经成功完成了从经验丰富的车长那里得知的贸易机会\"}"
   },
   {
     "key": "138883$LevelDescriptionText",
@@ -318,6 +318,11 @@
     "key": "139310$LevelDescriptionText",
     "original": "{\"10\":\"Help 'Spatchcocker' Meg investigate the Fire that Follows\",\"30\":\"You have 'Spatchcocker' Meg aboard. Accompany her to St Jude's at London\",\"20\":\"Collect Meg from New Winchester. You may want to collect four Caged Catches first. If you have another captain aboard, you will have to finish your business with them first\",\"25\":\"You have 'Spatchcocker' Meg aboard. Take her to find Mr Menagerie. You will need four Caged Catches to secure his aid\\t\",\"50\":\"You have 'Spatchcocker' Meg aboard. Return her to New Winchester\",\"100\":\"[COMPLETE]Meg has turned her attention to finding your mutual friend\"}",
     "translation": "{\"10\":\"协助“褪骨厨师”梅格调查追杀之火\",\"30\":\"“褪骨厨师”梅格已登上你的机车。陪她前往伦敦的圣犹达之屋\",\"20\":\"在新温彻斯特接梅格上车。你可能会想先收集四份笼中猎获。如果你的车上有另一位车长，你必须先处理完那人的事情\",\"25\":\"“褪骨厨师”梅格已登上你的机车。带她去找百兽先生。你需要四份笼中猎获以换取百兽先生的帮助\",\"50\":\"“褪骨厨师”梅格已登上你的机车。把她带回新温彻斯特\",\"100\":\"[COMPLETE]梅格会协助寻找你们共同的朋友\"}"
+  },
+  {
+    "key": "139311$LevelDescriptionText",
+    "original": "{\"10\":\"Help the Masked Citizen investigate 'the Courtesy'\",\"15\":\"The Masked Citizen wants you to take them to Pan, when you're ready. If you have another captain aboard, you will have to finish your business with them first\",\"20\":\"You have the Masked Citizen aboard. Travel to Pan and consult the Cypress King about 'the Courtesy'\",\"50\":\"Return to the Masked Citizen at King's Idyll Station\",\"30\":\"Speak to the Masked Citizen at King's Idyll Station\",\"70\":\"You have learned the truth of the Courtesy. Return the Citizen to New Winchester\",\"40\":\"Join one of Pan's factions, advance within them to access to their inner mysteries, and ask about the Courtesy\",\"60\":\"Consult the Halved about the Courtesy, at the Spire of Inches. The Spire can be found at the House of Rods and Chains\",\"100\":\"[COMPLETE]You have completed the Masked Citizen's investigation into the Courtesy\"}",
+    "translation": "{\"10\":\"帮助蒙面公民调查'仪节'\",\"15\":\"蒙面公民希望你准备好后带这人去潘城。如果你的车上有另一位车长，你必须先处理完那人的事情\",\"20\":\"蒙面公民在你车上。去潘城旅行，向柏树王咨询‘仪节’问题\",\"50\":\"回到国王牧歌站的蒙面公民身边\",\"30\":\"在国王牧歌站与蒙面公民交谈\",\"70\":\"你已经了解了仪节的真相。将公民送回新温彻斯特\",\"40\":\"加入潘城的一个派系，进入他们最深处的秘密，并询问仪节\",\"60\":\"\",\"100\":\"[COMPLETE]你已经完成了蒙面公民对仪节的调查\"}"
   },
   {
     "key": "139323$LevelDescriptionText",
@@ -388,10 +393,5 @@
     "key": "140602$LevelDescriptionText",
     "original": "{\"10\":\"Provide a Searing Enigma\",\"20\":\"[COMPLETE]You have provided the Contriver with a Searing Enigma\"}",
     "translation": "{\"10\":\"提供一个灼热的谜团\",\"20\":\"[COMPLETE]你已经为发明家提供了一个灼热的谜团\"}"
-  },
-  {
-    "key": "136056$LevelDescriptionText",
-    "original": "{\"10\":\"You must find the Ballroom of Langley Hall\",\"15\":\"You have found Lord Langley\",\"30\":\"Lord Langley wants you to find his lost love somewhere in the High Wilderness\",\"40\":\"Bring the Amenable Host to Langley Hall\",\"50\":\"Bring the Illuminated Archivist to Langley Hall\",\"1\":\"Search Langley Hall to find clues to the lost Lord's location\",\"100\":\"[COMPLETE]You have found Lord Langley in his ballroom, and there you left him\",\"70\":\"[COMPLETE]Lord Langley has taken the Amenable Host as his lost love\",\"80\":\"[COMPLETE]Lord Langley has taken the Illuminated Archivist as his lost love\",\"90\":\"[COMPLETE]Lord Langley has taken you for his long lost love\"}",
-    "translation": "{\"10\":\"你需要找到兰利厅的宴会厅\",\"15\":\"你找到了兰利勋爵\",\"30\":\"兰利勋爵想要你在天野寻找他失落的爱人\",\"40\":\"把随和的主管带到兰利厅\",\"50\":\"把明光档案员带到兰利厅\",\"1\":\"搜索兰利厅，寻找兰利勋爵去向的线索\",\"100\":\"[COMPLETE]你在宴会厅里找到了兰利勋爵，随后把他留在了那里\",\"70\":\"[COMPLETE]兰利勋爵把随和的主管当成了他失落的爱人\",\"80\":\"[COMPLETE]兰利勋爵把明光档案员当成了他失落的爱人\",\"90\":\"[COMPLETE]兰利勋爵把你当成了他失落的爱人\"}"
   }
 ]

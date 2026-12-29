@@ -4,7 +4,7 @@ Sunless Skies Chinese Localization RE / Project 5731
 Authors: InstantComet and the project translation contributors.
 Source: https://paratranz.cn/projects/5731
 Contributors: https://paratranz.cn/projects/5731/members
-Snapshot: 2026-12-15
+Snapshot: 2026-12-29
 License: Creative Commons Attribution-NonCommercial 4.0 International
 https://creativecommons.org/licenses/by-nc/4.0/
 Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode

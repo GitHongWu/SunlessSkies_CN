@@ -14,12 +14,16 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 选择版本
 
+[**汉化补丁最新正式版**](https://github.com/GitHongWu/SunlessSkies_CN/releases/latest)
+
+下表的验证记录仅适用于对应的正式版安装包。安装后可在主菜单「汉化说明」中确认补丁版本。
+
 | 直接下载 | 适用游戏版本 | 运行环境 | 验证状态 |
 | --- | --- | --- | --- |
-| [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.1/SunlessSkies-Steam-CN-0.4.1.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过实机游戏验证 |
-| [下载 Epic 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.1/SunlessSkies-Epic-CN-0.4.1.zip) | 2.0.7.0 · [Epic 安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过实机游戏验证 |
+| [下载 Steam 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.2/SunlessSkies-Steam-CN-0.4.2.zip) | 2.0.6.454aad8（Build ID 20365930） · [Steam 安装说明](patch-steam/README.md) | x86 / IL2CPP，Unity 2019.4.2f1 | 已通过离线回归，安装包已核对 |
+| [下载 Epic 版（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.2/SunlessSkies-Epic-CN-0.4.2.zip) | 2.0.7.0 · [Epic 安装说明](patch-epic/README.md) | x64 / Mono，Unity 2019.4.2f1 | 已通过离线回归，安装包已核对 |
 
-**可选下载** · [独立漏译诊断工具（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-MissingTranslations.zip) 供 Steam 和 Epic 两版共用。仅在需要记录疑似漏译时，按[诊断安装步骤](#漏译报告与反馈)单独安装。
+**可选下载** · [独立漏译诊断工具（ZIP）](https://github.com/GitHongWu/SunlessSkies_CN/releases/download/0.4.0/SunlessSkies-MissingTranslations.zip) 随 0.4.0 单独发布，压缩包内含 Steam 和 Epic 各自的插件。仅在需要记录疑似漏译时，按[诊断安装步骤](#漏译报告与反馈)单独安装。
 
 > [!IMPORTANT]
 > **只安装与你的游戏平台对应的一个汉化包。** 两版的 DLL、配置和运行库不能混用。无需下载 GitHub 自动生成的 `Source code`（源码）。
@@ -76,18 +80,20 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 译文与审核进度
 
-本分支的游戏词表仅使用 [ParaTranz 项目 5731](https://paratranz.cn/projects/5731) 的 **2026-12-15 官方快照**，包含 31 个文件。保留能从快照核实的属性分支、复数名称、机车名和日期等显示变体。找不到可用译文时保留原文，部分界面会比旧版多显示英文。项目自制的中文图片和代码中的界面适配继续生效。
+本分支使用 [ParaTranz 项目 5731](https://paratranz.cn/projects/5731) 的 **2026-12-29 官方快照**，包含 31 个文件。下表只统计上游词条，阶段 5 和 9 计入已审核。
 
 | 源项目统计 | 数量 | 比例 |
 | --- | ---: | ---: |
-| 总词条 | 43,839 | 100% |
-| 已翻译 | 43,839 | 100% |
-| 已审核 | 23,226 | 52.98% |
-| 尚未审核 | 20,613 | 47.02% |
+| 总词条 | 43,838 | 100% |
+| 已翻译 | 43,837 | 99.998% |
+| 已审核 | 23,309 | 53.17% |
+| 尚未审核 | 20,529 | 46.83% |
 
-已翻译仅表示词条有译文，不代表游戏文本全部收录或译文全部审核。
+快照中唯一的空译文对应零宽空格。一个词条可能包含多个等级或分支，外层已有译文仍可能有分支缺译。详见[逐文件统计和译文选用规则](translation-source/README.md)。
 
-本项目每周从 ParaTranz 拉取最新译文，将通过检查的译文加入补丁。上表统计以本页标注的快照为准，[译文来源说明](translation-source/README.md)中的逐文件统计来自旧快照。最新进度请查看 [ParaTranz 项目](https://paratranz.cn/projects/5731)。
+0.4.2 正式版使用上述快照，已移除旧词典回退，验证范围见[更新日志](CHANGELOG.md)。两版保留有快照依据的显示变体、自制中文图片和界面适配。少数属性分支暂用本地补译，待对应语境有唯一可用的上游译文后随补丁更新替换。这些补译不计入上表。
+
+[GitHub Actions](.github/workflows/paratranz.yml) 每周检查一次译文变化。人工批准后，工作流会复核快照、导入通过检查的变化，并在有可发布更新时生成两版安装包和正式版。玩家需自行下载安装。线上进度见 [ParaTranz](https://paratranz.cn/projects/5731)。
 
 ## 漏译报告与反馈
 
@@ -96,13 +102,13 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 1. 先安装对应平台的汉化补丁，确认汉化生效后完全退出游戏。
 2. 从[下载区](#选择版本)下载独立漏译诊断工具，将 `SunlessSkies-MissingTranslations.zip` 完整解压到单独的文件夹。保留 `diagnostics.cmd`、`diagnostics.ps1` 和 `plugins` 的相对位置。
 3. 双击 `diagnostics.cmd`，输入 `1` 选择「安装漏译诊断」，按回车，再输入游戏目录对应的编号。若列表中没有你的游戏，输入 `M`，按提示填写 `Sunless Skies.exe` 所在文件夹的路径。
-4. 如果曾手动开启旧版补丁的内置诊断，请先按[诊断工具说明](diagnostics/README.md)关闭它。重新启动游戏后，独立诊断会自动开启。
+4. 如果仍在使用 0.3.11 且启用了内置诊断，请先关闭它。重启游戏，在 `BepInEx/LogOutput.log` 中搜索 `Missing translation monitor ready` 确认加载。Steam 版曾遇到依赖冲突，排查方法见[诊断工具说明](diagnostics/README.md)。
 
 ### 查看报告与反馈
 
 生成报告后，双击 `diagnostics.cmd`，输入 `3` 选择「打开报告目录」，再选择对应的游戏目录。
 
-开启后，插件会记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录的 `BepInEx/reports/MissingTranslations/` 下打开最新子目录中的 `missing-translations.md`，同目录的 `missing-translations.json` 提供详细信息。报告仅保存在本机。图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
+开启后，插件会记录稳定显示的疑似漏译，约每 15 秒保存一次。在游戏目录的 `BepInEx/reports/MissingTranslations/` 下，按日志中记录的子目录打开 `missing-translations.md`，同目录的 `missing-translations.json` 提供详细信息。报告仅保存在本机。图片文字和短暂显示的文字可能漏记，专有名词也可能被误判。
 
 发现漏译时，请在 [GitHub 提交 Issue](https://github.com/GitHongWu/SunlessSkies_CN/issues/new)，注明 Steam 或 Epic、补丁版本和发生场景，并附截图及相关报告片段；插件异常时可附 `BepInEx/LogOutput.log`。报告可能包含玩家名称，请先检查再分享。
 
@@ -110,9 +116,9 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 
 ## 停用与卸载
 
-退出游戏，把游戏目录 doorstop_config.ini 中 `[General]` 的 `enabled = true` 改为 `enabled = false`，重启即可停用。恢复为 true 后重启即可启用。
+退出游戏，打开游戏目录中的 `doorstop_config.ini`，把 `[General]` 下的 `enabled = true` 改为 `enabled = false`，重启即可停用。此开关会同时停用该加载器启动的其他插件。恢复为 `true` 后重启即可启用。
 
-卸载只移除补丁新增文件，不删除游戏 EXE、游戏数据和存档。若共用 BepInEx 加载器运行其他插件，不要直接删除整个 BepInEx/。
+卸载只移除补丁新增文件，不删除游戏 EXE、游戏数据和存档。若共用 BepInEx 加载器运行其他插件，不要直接删除整个 `BepInEx/`。
 
 游戏更新后出现异常时，可先停用补丁检查原版运行情况。
 
@@ -124,15 +130,18 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | [patch-steam/](patch-steam/README.md) | Steam 安装文件 |
 | [src/epic/](src/epic/README.md) | Epic 自有插件源码 |
 | [src/steam/](src/steam/README.md) | Steam 自有插件源码 |
-| [diagnostics/](diagnostics/README.md) | 独立漏译诊断安装工具和使用说明 |
-| [translation-source/](translation-source/README.md) | 译文来源地址与日期、审核统计及旧版补充资料 |
+| [src/shared/](src/shared/) | 两版共享的显示适配、图片和更新检查 |
+| [src/diagnostics/](src/diagnostics/) | 可选漏译诊断插件源码 |
+| [.github/paratranz/](.github/paratranz/) | 快照比对、译文导入、审校与发布脚本 |
+| [diagnostics/](diagnostics/README.md) | 诊断安装脚本和说明，插件 DLL 见独立 ZIP |
+| [translation-source/](translation-source/README.md) | 译文来源、审核统计、历史导出与审校记录 |
 
-## TODO
+## 维护进度
 
-- [x] 移除旧仓库词典回退，仅使用 ParaTranz 词表
+- [x] 移除旧仓库词典回退，按属性分支管理临时补译
 - [ ] 适配 macOS
-- [ ] 合并Paratranz文件夹，移除现有补丁文件夹读取顺序逻辑
-- [ ] 自动化更新译文
+- [ ] 合并 ParaTranz 文件分组，移除按目录选择译文的优先级
+- [x] 每周检查 ParaTranz 变化，审批后自动更新和发布
 - [x] 添加汉化补丁更新提醒（Steam / Epic，0.4.1 起）
 
 ## 来源与许可
@@ -149,6 +158,6 @@ Windows 版《Sunless Skies》的离线汉化，分别提供 Epic 和 Steam 补�
 | Epic JSON 运行库修复 | [Newtonsoft.Json 8.0.3](https://www.nuget.org/packages/Newtonsoft.Json/8.0.3)，net45；去除强名称以匹配游戏程序集身份，程序集版本 8.0.0.0 |
 | 方案参考 | [tinygrox/SunlessSeaCN](https://github.com/tinygrox/SunlessSeaCN) |
 
-许可证见所选补丁目录中的 `THIRD_PARTY_LICENSES/` 和各上游项目。各资源权利归对应作者或权利人所有，本项目不是 Failbetter Games 或 Epic Games 官方汉化。
+许可证见所选补丁目录中的 `THIRD_PARTY_LICENSES/` 和各上游项目。各资源权利归对应作者或权利人所有，本项目为非官方汉化。
 
 译文采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh)：使用、改编和分发时保留来源署名及许可链接，注明修改，不得用于商业用途。此许可仅针对 ParaTranz 译文，不替代旧版补充来源或其他组件的许可。

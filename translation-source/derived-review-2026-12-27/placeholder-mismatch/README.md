@@ -1,27 +1,21 @@
-# 控制标记与界面标签
+# 任务完成标记统一方案（待审）
 
-[返回批次说明](../README.md)
+[返回待审目录](../README.md)
 
-本类只修改程序读取的标记及配对标签，保留原有中文和参数。请在 ParaTranz 打开与文件路径一致的版本。同一 ID 在不同版本下可能有不同的原文和等级，不要跨版本替换。
+Steam 和 Epic 补丁均能将译文开头的 `[完成]` 转为原文的 `[COMPLETE]`。以下修订仅统一上游标记写法，暂缓合入。底稿为 ParaTranz 2026-12-28 快照，保留原有中文正文。
 
-## 任务完成标记
+| 文件 | 完整词条 | 建议替换的标记 |
+| --- | ---: | ---: |
+| [NEW/qualities.json](NEW/qualities.json) | 79 | 99 |
+| [2.0.7.0/qualities.json](2.0.7.0/qualities.json) | 2 | 3 |
 
-游戏英文用 `[COMPLETE]` 标出已完成分支。当前补丁也接受 `[完成]`。为使上游数据保留原文语法，本批按确认方案改回英文标记，不改后面的中文。另有一处完全漏标。
+下次审校时，按文件路径、`key` 和完整 `original` 核对最新译文。同一 ID 在不同版本下可能对应不同等级。仅在原文标明完成的分支开头将 `[完成]` 替换为 `[COMPLETE]`，保留一次标记。跳过已修正的分支，保留后续审校的正文。
 
-| 文件 | 修改 |
-| --- | --- |
-| [NEW/qualities.json](NEW/qualities.json) | 98 处恢复英文标记。另在 `136056$LevelDescriptionText/80` 的「兰利勋爵把明光档案员当成了他失落的爱人」之前补上缺失的 `[COMPLETE]`，与原文及同组 70、90 级一致。 |
-| [2.0.7.0/qualities.json](2.0.7.0/qualities.json) | 恢复 `134814$LevelDescriptionText` 的 5、6 级和 `135949$LevelDescriptionText` 的 100 级，共 3 处。 |
-
-另有 1 处在[缺少等级译文](../missing-translation/README.md)的 `139311$LevelDescriptionText/100`，与同词条 60 级合并保存。总计替换 102 处，补回 1 处。核对时只在原文标明完成的分支开头保留一次标记。
-
-## 界面提示的强调范围
-
-[2.0.7.0-Addenda/ui-runtime.json](2.0.7.0-Addenda/ui-runtime.json) 的 `ui_runtime_2a76cadce995` 缺少 `[em]`，原译只有结尾的 `[/em]`。请将当前持有量写成 `[em]（你当前有{value3}）[/em]`。确认 `{value1}`、`{value2}`、`{value3}` 各出现一次，且 `[q-name]` 仍只包住 `{value2}`。
+`139311$LevelDescriptionText` 只审 100 级。60 级空值是[原批次的待译项](../../steam-game-export-2026-12-26/README.md)，不要用空值覆盖上游译文。2026-12-29 快照已补回 136056 第 80 级的 `[COMPLETE]`，本表的 102 处标记仍待审。
 
 ## 完成标记核对表
 
-下表均为 `LevelDescriptionText`。除另注之外，操作均为恢复英文标记。
+下表均为 `LevelDescriptionText`。所列等级仅调整开头的完成标记。
 
 | ParaTranz 文件 | 属性 ID | 等级 | 备注 |
 | --- | ---: | --- | --- |
@@ -59,7 +53,6 @@
 | `NEW/qualities.json` | 135932 | 20 |  |
 | `NEW/qualities.json` | 135949 | 100 |  |
 | `NEW/qualities.json` | 136038 | 1 |  |
-| `NEW/qualities.json` | 136056 | 80 | 补回缺失标记 |
 | `NEW/qualities.json` | 136057 | 10 |  |
 | `NEW/qualities.json` | 136062 | 10 |  |
 | `NEW/qualities.json` | 136063 | 10 |  |
@@ -80,7 +73,7 @@
 | `NEW/qualities.json` | 137800 | 100、110、120、140 |  |
 | `NEW/qualities.json` | 138057 | 2100、2000 |  |
 | `NEW/qualities.json` | 138454 | 14 |  |
-| `NEW/qualities.json` | 138783 | 10 |  |
+| `NEW/qualities.json` | 138783 | 10 | 保留 12 月 28 日快照中的「贸易机会」等新译，只恢复完成标记 |
 | `NEW/qualities.json` | 138883 | 3 |  |
 | `NEW/qualities.json` | 138896 | 20 |  |
 | `NEW/qualities.json` | 138929 | 30 |  |
@@ -92,7 +85,7 @@
 | `NEW/qualities.json` | 139276 | 7 |  |
 | `NEW/qualities.json` | 139304 | 6 |  |
 | `NEW/qualities.json` | 139310 | 100 |  |
-| `NEW/qualities.json` | 139311 | 100 | 见缺译分类 |
+| `NEW/qualities.json` | 139311 | 100 | 仅审 100 级，60 级另列待译 |
 | `NEW/qualities.json` | 139323 | 2 |  |
 | `NEW/qualities.json` | 139324 | 3 |  |
 | `NEW/qualities.json` | 139325 | 3 |  |
